@@ -150,7 +150,6 @@ import { WiFiRouterIcon as SolarWiFiRouterIcon } from '@solar-icons/react/linear
 import { CardSearchIcon as SolarCardSearchIcon } from '@solar-icons/react/linear/card-search';
 import { ClipboardClockIcon as SolarClipboardClockIcon } from '@solar-icons/react/linear/clipboard-clock';
 import { ChatRoundWarningIcon as SolarChatRoundWarningIcon } from '@solar-icons/react/linear/chat-round-warning';
-import { ChatSquareWarningIcon as SolarChatSquareWarningIcon } from '@solar-icons/react/linear/chat-square-warning';
 import { PinListIcon as SolarPinListIcon } from '@solar-icons/react/linear/pin-list';
 import { EyeIcon as SolarEyeIcon } from '@solar-icons/react/linear/eye';
 import { SignpostIcon as SolarSignpostIcon } from '@solar-icons/react/linear/signpost';
@@ -256,7 +255,7 @@ export const MailIcon = adapt(SolarLetterIcon);
 export const FileChartIcon = adapt(SolarFileChartIcon);
 export const MapPinned = adapt(SolarMapPointIcon);
 export const PhoneIcon = adapt(SolarPhoneIcon);
-/** Evidence kinds on the public Tip-off and Complaint forms. */
+/** Evidence kinds on public submission forms. */
 export const PhotoIcon = adapt(SolarCameraMinimalisticIcon);
 export const VideoIcon = adapt(SolarVideocameraRecordIcon);
 export const MicIcon = adapt(SolarMicrophoneIcon);
@@ -323,7 +322,6 @@ export const WifiRouterIcon = adapt(SolarWiFiRouterIcon);
 export const CardSearchIcon = adapt(SolarCardSearchIcon);
 export const ClipboardClockIcon = adapt(SolarClipboardClockIcon);
 export const GrievanceIcon = adapt(SolarChatRoundWarningIcon);
-export const ComplaintIcon = adapt(SolarChatSquareWarningIcon);
 export const PinListIcon = adapt(SolarPinListIcon);
 export const EyeIcon = adapt(SolarEyeIcon);
 export const SignpostIcon = adapt(SolarSignpostIcon);

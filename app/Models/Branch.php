@@ -50,11 +50,6 @@ class Branch extends Model
         return $this->hasMany(User::class);
     }
 
-    public function complaints(): HasMany
-    {
-        return $this->hasMany(Complaint::class);
-    }
-
     public function departments(): HasMany
     {
         return $this->hasMany(Department::class);

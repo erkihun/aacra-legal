@@ -105,11 +105,6 @@ class User extends Authenticatable implements MustVerifyEmail, HasLocalePreferen
         return $this->hasMany(LegalCase::class, 'registered_by_id');
     }
 
-    public function complaints(): HasMany
-    {
-        return $this->hasMany(Complaint::class, 'complainant_user_id');
-    }
-
     public function assignedCases(): HasMany
     {
         return $this->hasMany(LegalCase::class, 'assigned_legal_expert_id');

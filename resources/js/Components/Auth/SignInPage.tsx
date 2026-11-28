@@ -36,7 +36,8 @@ const ICONS = {
     advisory: 'M8 10h8m-8 4h5m-7 6 3-3h9a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H6a3 3 0 0 0-3 3v7a3 3 0 0 0 3 3',
     // A gavel (Lucide).
     litigation: 'm14.5 12.5-8 8a2.119 2.119 0 1 1-3-3l8-8M16 16l6-6M8 8l6-6M9 7l8 8M21 11l-8-8',
-    complaints: 'M5 21V4m0 0h11l-2 4 2 4H5',
+    // A document with lines (Lucide file-text).
+    lawsuit: 'M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Zm-1 0v5h6M16 13H8m8 4H8m2-8H8',
     mail: 'M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75',
     lock: 'M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z',
 };
@@ -111,7 +112,7 @@ export default function SignInPage({ headTitle, subtitle, status, action, resetH
     const services: Array<{ key: keyof typeof ICONS; label: string }> = [
         { key: 'advisory', label: t('auth.stage.services.advisory') },
         { key: 'litigation', label: t('auth.stage.services.litigation') },
-        { key: 'complaints', label: t('auth.stage.services.complaints') },
+        { key: 'lawsuit', label: t('auth.stage.services.lawsuit') },
     ];
 
     const fieldClass = (invalid: boolean) =>

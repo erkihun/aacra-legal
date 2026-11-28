@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 use App\Http\Controllers\Admin\AdvisoryCategoryController as AdminAdvisoryCategoryController;
 use App\Http\Controllers\Admin\BranchController as AdminBranchController;
-use App\Http\Controllers\Admin\ComplaintCategoryController as AdminComplaintCategoryController;
 use App\Http\Controllers\Admin\CourtController as AdminCourtController;
 use App\Http\Controllers\Admin\DepartmentController as AdminDepartmentController;
 use App\Http\Controllers\Admin\LegalCaseTypeController as AdminLegalCaseTypeController;
@@ -22,8 +21,6 @@ use App\Http\Controllers\AttachmentController;
 use App\Http\Controllers\LawsuitFilingRequestController;
 use App\Http\Controllers\AuditLogController;
 use App\Http\Controllers\BrandingAssetController;
-use App\Http\Controllers\ComplaintController;
-use App\Http\Controllers\ComplaintReportController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\LegalCaseController;
 use App\Http\Controllers\LocaleController;
@@ -64,14 +61,6 @@ Route::middleware('auth:web')->group(function () {
     Route::get('/advisory/{advisoryRequest}/responses/{advisoryResponse}', [AdvisoryRequestController::class, 'showResponse'])->name('advisory.responses.show');
     Route::get('/advisory/{advisoryRequest}', [AdvisoryRequestController::class, 'show'])->name('advisory.show');
 
-    Route::get('/complaints', [ComplaintController::class, 'index'])->name('complaints.index');
-    Route::get('/complaints/create', [ComplaintController::class, 'create'])->name('complaints.create');
-    Route::get('/complaints/{complaint}/edit', [ComplaintController::class, 'edit'])->whereUuid('complaint')->name('complaints.edit');
-    Route::get('/complaints/{complaint}/print', [ComplaintController::class, 'print'])->whereUuid('complaint')->name('complaints.print');
-    Route::get('/complaints/settings', [ComplaintController::class, 'settings'])->name('complaints.settings');
-    Route::get('/complaints/reports', [ComplaintReportController::class, 'index'])->name('complaints.reports');
-    Route::get('/complaints/{complaint}', [ComplaintController::class, 'show'])->whereUuid('complaint')->name('complaints.show');
-
     Route::get('/lawsuit-requests', [LawsuitFilingRequestController::class, 'index'])->name('lawsuit-requests.index');
     Route::get('/lawsuit-requests/create', [LawsuitFilingRequestController::class, 'create'])->name('lawsuit-requests.create');
     Route::get('/lawsuit-requests/{lawsuitFilingRequest}/edit', [LawsuitFilingRequestController::class, 'edit'])->name('lawsuit-requests.edit');
@@ -111,9 +100,6 @@ Route::middleware('auth:web')->group(function () {
     Route::resource('advisory-categories', AdminAdvisoryCategoryController::class)
         ->parameters(['advisory-categories' => 'advisoryCategory'])
         ->except([]);
-    Route::resource('complaint-categories', AdminComplaintCategoryController::class)
-        ->parameters(['complaint-categories' => 'complaintCategory'])
-        ->except([]);
     Route::resource('courts', AdminCourtController::class)->except([]);
     Route::resource('legal-case-types', AdminLegalCaseTypeController::class)
         ->parameters(['legal-case-types' => 'caseType'])
@@ -151,14 +137,6 @@ Route::middleware('auth:web')->group(function () {
         
         Route::post('/advisory/{advisoryRequest}/comments', [AdvisoryRequestController::class, 'addComment'])->name('advisory.comments.store');
         Route::post('/advisory/{advisoryRequest}/attachments', [AdvisoryRequestController::class, 'addAttachment'])->name('advisory.attachments.store');
-
-        Route::post('/complaints', [ComplaintController::class, 'store'])->name('complaints.store');
-        Route::patch('/complaints/{complaint}', [ComplaintController::class, 'update'])->whereUuid('complaint')->name('complaints.update');
-        Route::post('/complaints/{complaint}/response', [ComplaintController::class, 'respondDepartment'])->whereUuid('complaint')->name('complaints.respond');
-        Route::post('/complaints/{complaint}/forward', [ComplaintController::class, 'forwardToCommittee'])->whereUuid('complaint')->name('complaints.forward');
-        Route::post('/complaints/{complaint}/decision', [ComplaintController::class, 'recordCommitteeDecision'])->whereUuid('complaint')->name('complaints.decide');
-        Route::post('/complaints/{complaint}/attachments', [ComplaintController::class, 'addAttachment'])->whereUuid('complaint')->name('complaints.attachments.store');
-        Route::put('/complaints/settings', [ComplaintController::class, 'updateSettings'])->name('complaints.settings.update');
         Route::post('/letters', [AdminLetterController::class, 'store'])->name('letters.store');
         Route::patch('/letters/{letter}', [AdminLetterController::class, 'update'])->whereUuid('letter')->name('letters.update');
         Route::patch('/letters/{letter}/approve', [AdminLetterController::class, 'approve'])->whereUuid('letter')->name('letters.approve');

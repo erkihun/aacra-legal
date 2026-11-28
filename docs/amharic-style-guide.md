@@ -80,7 +80,6 @@ mix forms within one screen.
 | auditor | ኦዲተር |
 | requester | ጠያቂ |
 | applicant | አመልካች |
-| complainant | ቅሬታ አቅራቢ |
 | user | ተጠቃሚ |
 | employee | ሠራተኛ |
 
@@ -114,8 +113,6 @@ mix forms within one screen.
 | outcome | ውጤት |
 | evidence | ማስረጃ |
 | statement of claim | የክስ ማመልከቻ |
-| complaint | ቅሬታ |
-| complaint category | የቅሬታ ዓይነት |
 | escalation | ለበላይ አካል ማስተላለፍ |
 | letter | ደብዳቤ |
 | letter template | የደብዳቤ አብነት |

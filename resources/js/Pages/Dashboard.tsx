@@ -30,12 +30,9 @@ type DashboardProps = {
         overdue_advisory_requests: number;
         judgments_recorded_this_month: number;
         closed_matters_this_month: number;
-        open_complaints: number;
-        escalated_complaints: number;
         monthly_completions: {
             advisory: number;
             cases: number;
-            complaints: number;
         };
     };
     cases_by_status: Array<{
@@ -44,8 +41,7 @@ type DashboardProps = {
         total: number;
     }>;
     advisories_by_status: Array<{ key: string; total: number }>;
-    complaints_by_status: Array<{ key: string; total: number }>;
-    monthly_trend: Array<{ month: string; advisory: number; cases: number; complaints: number }>;
+    monthly_trend: Array<{ month: string; advisory: number; cases: number }>;
     work_by_expert: Array<{
         id: string;
         name: string;
@@ -65,13 +61,6 @@ type DashboardProps = {
         plaintiff: string;
         status: string;
         next_hearing_date?: string | null;
-    }>;
-    recent_complaints: Array<{
-        id: string;
-        complaint_number: string;
-        subject: string;
-        status: string;
-        department_response_deadline_at?: string | null;
     }>;
     recently_updated_matters: Array<{
         id: string;
@@ -98,12 +87,10 @@ export default function Dashboard({
     metrics,
     cases_by_status,
     advisories_by_status = [],
-    complaints_by_status = [],
     monthly_trend = [],
     work_by_expert,
     recent_advisories,
     recent_cases,
-    recent_complaints,
     recently_updated_matters,
 }: DashboardProps) {
     const { t, locale } = useI18n();
@@ -113,11 +100,6 @@ export default function Dashboard({
     const canViewReports = permissions.includes('reports.view');
     const canViewAdvisory = permissions.includes('advisory.view_any') || permissions.includes('advisory.view_own') || permissions.includes('advisory-requests.view');
     const canViewCases = permissions.includes('cases.view_any') || permissions.includes('cases.view_own') || permissions.includes('legal-cases.view');
-    const canViewComplaints =
-        permissions.includes('complaints.view') ||
-        permissions.includes('complaints.view_all') ||
-        permissions.includes('complaints.view_department') ||
-        permissions.includes('complaints.view_own');
     const canCreateAdvisory = permissions.includes('advisory.create') || permissions.includes('advisory-requests.create');
     const monthFormat = new Intl.DateTimeFormat(locale === 'am' ? 'am-ET' : 'en-GB', { month: 'short', year: '2-digit', timeZone: 'UTC' });
     const trendData = monthly_trend.map((item) => ({
@@ -127,7 +109,6 @@ export default function Dashboard({
     const trendSeries = [
         canViewAdvisory && { key: 'advisory', label: t('dashboard.advisory_label'), color: SERIES.advisory },
         canViewCases && { key: 'cases', label: t('dashboard.cases_label'), color: SERIES.cases },
-        canViewComplaints && { key: 'complaints', label: t('dashboard.complaints_label'), color: SERIES.complaints },
     ].filter(Boolean) as Array<{ key: string; label: string; color: string }>;
     const statusLabel = (key?: string | null) => (key ? t(`status.${key}`) : t('common.not_available'));
     const toSlices = (rows: Array<{ key?: string | null; total: number }>) =>
@@ -136,12 +117,10 @@ export default function Dashboard({
     const completions = [
         canViewAdvisory && { key: 'advisory', label: t('dashboard.advisory_label'), value: metrics.monthly_completions.advisory, color: SERIES.advisory },
         canViewCases && { key: 'cases', label: t('dashboard.cases_label'), value: metrics.monthly_completions.cases, color: SERIES.cases },
-        canViewComplaints && { key: 'complaints', label: t('dashboard.complaints_label'), value: metrics.monthly_completions.complaints, color: SERIES.complaints },
     ].filter(Boolean) as Array<{ key: string; label: string; value: number; color: string }>;
     const distributions = [
         canViewCases && { key: 'cases', title: t('dashboard.cases_by_status'), href: route('cases.index'), slices: toSlices(cases_by_status), empty: t('dashboard.no_case_data') },
         canViewAdvisory && { key: 'advisory', title: t('dashboard.advisories_by_status'), href: route('advisory.index'), slices: toSlices(advisories_by_status), empty: t('dashboard.no_advisory_data') },
-        canViewComplaints && { key: 'complaints', title: t('dashboard.complaints_by_status'), href: route('complaints.index'), slices: toSlices(complaints_by_status), empty: t('dashboard.no_complaint_data') },
     ].filter(Boolean) as Array<{ key: string; title: string; href: string; slices: Array<{ key: string; label: string; value: number }>; empty: string }>;
     const isRequesterDashboard = role_context.key === 'department_requester' && requester_summary !== null;
     const requesterSummary = requester_summary ?? {
@@ -225,7 +204,7 @@ export default function Dashboard({
                         </div>
                     </>
                 ) : (
-                    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-6">
+                    <div className="stat-grid xl:grid-cols-4">
                         <MetricCard
                             label={t('dashboard.metrics.open_cases')}
                             value={metrics.open_cases}
@@ -248,18 +227,6 @@ export default function Dashboard({
                             label={t('dashboard.metrics.overdue_advisory_requests')}
                             value={metrics.overdue_advisory_requests}
                             icon={dashboardIcon('M12 7v5m0 4h.01M5.8 19h12.4c1.1 0 1.8-1.2 1.3-2.15L13.3 6.2c-.55-1-1.95-1-2.5 0L4.5 16.85C4 17.8 4.7 19 5.8 19Z')}
-                        />
-                        <MetricCard
-                            tone="neutral"
-                            label={t('dashboard.open_complaints')}
-                            value={metrics.open_complaints}
-                            icon={dashboardIcon('M6.5 6.5h11A1.5 1.5 0 0 1 19 8v8a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 16V8a1.5 1.5 0 0 1 1.5-1.5Zm2.5 3h6m-6 3h6')}
-                        />
-                        <MetricCard
-                            tone={metrics.escalated_complaints > 0 ? 'warning' : 'neutral'}
-                            label={t('dashboard.escalated_complaints')}
-                            value={metrics.escalated_complaints}
-                            icon={dashboardIcon('M12 6v12m0-12 4 4m-4-4-4 4')}
                         />
                     </div>
                 )}
@@ -287,7 +254,7 @@ export default function Dashboard({
                 ) : null}
 
                 {distributions.length > 0 ? (
-                    <div className={`grid gap-4 ${distributions.length === 1 ? '' : distributions.length === 2 ? 'lg:grid-cols-2' : 'md:grid-cols-2 xl:grid-cols-3'}`}>
+                    <div className={`grid gap-4 ${distributions.length > 1 ? 'lg:grid-cols-2' : ''}`}>
                         {distributions.map((item) => (
                             <ChartCard key={item.key} title={item.title} href={item.href} linkLabel={t('common.view_all')}>
                                 <DonutChart data={item.slices} totalLabel={t('dashboard.total')} emptyLabel={item.empty} />
@@ -327,7 +294,7 @@ export default function Dashboard({
                     />
                 </div>
 
-                <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+                <div className="grid gap-4 lg:grid-cols-2">
                     {canViewAdvisory ? (
                         <MatterList
                             title={t('dashboard.recent_advisories')}
@@ -362,24 +329,6 @@ export default function Dashboard({
                         />
                     ) : null}
 
-                    {canViewComplaints ? (
-                        <MatterList
-                            title={t('dashboard.recent_complaints')}
-                            emptyLabel={t('dashboard.no_recent_complaints')}
-                            href={route('complaints.index')}
-                            hrefLabel={t('common.view_all')}
-                            items={recent_complaints.map((item) => ({
-                                id: item.id,
-                                href: route('complaints.show', item.id),
-                                reference: item.complaint_number,
-                                subject: item.subject,
-                                secondary: item.department_response_deadline_at
-                                    ? `${t('dashboard.response_deadline')}: ${formatDate(item.department_response_deadline_at)}`
-                                    : t('dashboard.no_response_deadline'),
-                                status: item.status,
-                            }))}
-                        />
-                    ) : null}
                 </div>
             </PageContainer>
         </AuthenticatedLayout>

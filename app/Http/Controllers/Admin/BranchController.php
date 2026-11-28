@@ -96,7 +96,7 @@ class BranchController extends Controller
     {
         $this->authorize('view', $branch);
 
-        $branch->loadCount(['users', 'complaints']);
+        $branch->loadCount(['users']);
 
         return Inertia::render('Admin/Branches/Show', [
             'branchItem' => [
@@ -117,7 +117,6 @@ class BranchController extends Controller
                 'updated_at' => $branch->updated_at?->toIso8601String(),
                 'stats' => [
                     'users' => $branch->users_count,
-                    'complaints' => $branch->complaints_count,
                 ],
             ],
             'can' => [
@@ -163,8 +162,8 @@ class BranchController extends Controller
     {
         $this->authorize('delete', $branch);
 
-        if ($branch->users()->exists() || $branch->complaints()->exists()) {
-            return back()->with('error', __('This branch cannot be deleted while it is still linked to users or complaints.'));
+        if ($branch->users()->exists()) {
+            return back()->with('error', __('This branch cannot be deleted while it is still linked to users.'));
         }
 
         $branch->delete();

@@ -11,7 +11,6 @@ const AXIS = 'var(--app-muted-foreground)';
 export const SERIES = {
     advisory: 'var(--color-primary-500)',
     cases: '#0f766e',
-    complaints: '#c2410c',
 };
 
 /* Status colours keep the StatusBadge meaning: done is green, waiting is amber, refused is red. */
@@ -20,20 +19,13 @@ const STATUS_COLORS: Record<string, string> = {
     submitted: '#64748b',
     under_director_review: '#d97706',
     awaiting_decision: '#d97706',
-    escalated_to_committee: '#ea580c',
-    under_committee_review: '#f59e0b',
     returned: '#eab308',
     appealed: '#eab308',
     assigned_to_team_leader: 'var(--color-primary-300)',
-    assigned_to_department: 'var(--color-primary-300)',
     assigned_to_expert: 'var(--color-primary-400)',
-    in_department_review: 'var(--color-primary-400)',
     in_progress: 'var(--color-primary-500)',
     decided: '#0891b2',
-    committee_decided: '#0891b2',
-    department_responded: '#14b8a6',
     responded: '#059669',
-    resolved: '#059669',
     closed: '#047857',
     rejected: '#dc2626',
 };

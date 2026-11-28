@@ -71,14 +71,6 @@ return [
         'en' => 'Allows the user to create, update, and delete advisory categories.',
         'am' => 'ተጠቃሚው የሕግ ምክር ምድቦችን እንዲፈጥር፣ እንዲያሻሽል እና እንዲሰርዝ ያስችለዋል።',
     ],
-    'complaint-categories.view' => [
-        'en' => 'Allows the user to view complaint category records.',
-        'am' => 'ተጠቃሚው የቅሬታ ዓይነት መረጃዎችን እንዲያይ ያስችለዋል።',
-    ],
-    'complaint-categories.manage' => [
-        'en' => 'Allows the user to create, update, and delete complaint categories.',
-        'am' => 'ተጠቃሚው የቅሬታ ምድቦችን እንዲፈጥር፣ እንዲያሻሽል እና እንዲሰርዝ ያስችለዋል።',
-    ],
     'courts.view' => [
         'en' => 'Allows the user to view court records.',
         'am' => 'ተጠቃሚው የፍርድ ቤቶችን መረጃ እንዲያይ ያስችለዋል።',
@@ -350,53 +342,5 @@ return [
     'audit.view' => [
         'en' => 'Allows the user to view audit information and oversight summaries.',
         'am' => 'ተጠቃሚው የኦዲት መረጃን እና የክትትል ማጠቃለያዎችን እንዲያይ ያስችለዋል።',
-    ],
-    'complaints.view' => [
-        'en' => 'Allows the user to open complaint records that fall within their authorized scope.',
-        'am' => 'ተጠቃሚው በተፈቀደለት የሥልጣን ወሰን ውስጥ ያሉ የቅሬታ መዝገቦችን እንዲከፍት ያስችለዋል።',
-    ],
-    'complaints.create' => [
-        'en' => 'Allows the user to create new complaint records.',
-        'am' => 'ተጠቃሚው አዲስ የቅሬታ መዝገቦችን እንዲፈጥር ያስችለዋል።',
-    ],
-    'complaints.view_own' => [
-        'en' => 'Allows the user to view complaints they submitted.',
-        'am' => 'ተጠቃሚው ራሱ ያቀረባቸውን ቅሬታዎች እንዲያይ ያስችለዋል።',
-    ],
-    'complaints.view_department' => [
-        'en' => 'Allows the user to view complaints assigned to their department.',
-        'am' => 'ተጠቃሚው ለሥራ ክፍሉ የተመደቡ ቅሬታዎችን እንዲያይ ያስችለዋል።',
-    ],
-    'complaints.respond_department' => [
-        'en' => 'Allows the user to record a department response for complaints.',
-        'am' => 'ተጠቃሚው ለቅሬታዎች የሥራ ክፍል ምላሽ እንዲመዘግብ ያስችለዋል።',
-    ],
-    'complaints.forward_to_committee' => [
-        'en' => 'Allows the user to forward complaints to the committee workflow.',
-        'am' => 'ተጠቃሚው ቅሬታዎችን ወደ ኮሚቴ የሥራ ሂደት እንዲያስተላልፍ ያስችለዋል።',
-    ],
-    'complaints.committee.review' => [
-        'en' => 'Allows the user to review complaints at the committee stage.',
-        'am' => 'ተጠቃሚው ቅሬታዎችን በኮሚቴ ደረጃ እንዲገምግም ያስችለዋል።',
-    ],
-    'complaints.committee.decide' => [
-        'en' => 'Allows the user to record committee decisions on complaints.',
-        'am' => 'ተጠቃሚው በቅሬታዎች ላይ የኮሚቴ ውሳኔ እንዲመዘግብ ያስችለዋል።',
-    ],
-    'complaints.settings.manage' => [
-        'en' => 'Allows the user to update complaint workflow settings.',
-        'am' => 'ተጠቃሚው የቅሬታ የሥራ ሂደት ቅንብሮችን እንዲያሻሽል ያስችለዋል።',
-    ],
-    'complaints.reports.view' => [
-        'en' => 'Allows the user to view complaint reports and summaries.',
-        'am' => 'ተጠቃሚው የቅሬታ ሪፖርቶችን እና ማጠቃለያዎችን እንዲያይ ያስችለዋል።',
-    ],
-    'complaints.view_all' => [
-        'en' => 'Allows the user to view complaint records across all scopes.',
-        'am' => 'ተጠቃሚው በሁሉም የሥልጣን ወሰኖች ያሉ የቅሬታ መዝገቦችን እንዲያይ ያስችለዋል።',
-    ],
-    'complaints.attachments.manage' => [
-        'en' => 'Allows the user to manage attachments on complaint records.',
-        'am' => 'ተጠቃሚው በቅሬታ መዝገቦች ላይ ያሉ አባሪዎችን እንዲያስተዳድር ያስችለዋል።',
     ],
 ];

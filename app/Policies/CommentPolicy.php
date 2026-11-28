@@ -8,7 +8,6 @@ use App\Models\AdvisoryRequest;
 use App\Models\AdvisoryResponse;
 use App\Models\CaseHearing;
 use App\Models\Comment;
-use App\Models\Complaint;
 use App\Models\LegalCase;
 use App\Models\User;
 
@@ -22,7 +21,7 @@ class CommentPolicy
 
         $commentable = $comment->commentable;
 
-        if ($commentable instanceof AdvisoryRequest || $commentable instanceof AdvisoryResponse || $commentable instanceof LegalCase || $commentable instanceof Complaint) {
+        if ($commentable instanceof AdvisoryRequest || $commentable instanceof AdvisoryResponse || $commentable instanceof LegalCase) {
             return $user->can('view', $commentable);
         }
 
@@ -46,9 +45,8 @@ class CommentPolicy
 
         $commentable = $comment->commentable;
 
-        if (($commentable instanceof AdvisoryRequest || $commentable instanceof AdvisoryResponse || $commentable instanceof LegalCase || $commentable instanceof Complaint)
+        if (($commentable instanceof AdvisoryRequest || $commentable instanceof AdvisoryResponse || $commentable instanceof LegalCase)
             && ! ($commentable instanceof LegalCase && $commentable->isClosed())
-            && ! ($commentable instanceof Complaint && $commentable->isClosed())
             && $user->can('view', $commentable)
             && $comment->user_id === $user->getKey()) {
             if ($commentable instanceof AdvisoryResponse) {

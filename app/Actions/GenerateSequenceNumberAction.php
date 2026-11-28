@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Actions;
 
 use App\Models\AdvisoryRequest;
-use App\Models\Complaint;
 use App\Models\LawsuitFilingRequest;
 use App\Models\LegalCase;
 use App\Models\SequenceCounter;
@@ -70,19 +69,8 @@ class GenerateSequenceNumberAction
                 ->where('request_code', 'like', "{$prefix}%")
                 ->orderByDesc('request_code')
                 ->value('request_code'),
-            'CMP' => Complaint::query()
-                ->where('complaint_number', 'like', "{$prefix}%")
-                ->orderByDesc('complaint_number')
-                ->value('complaint_number'),
             default => null,
         };
-
-        if ($existingNumber === null && ! in_array(strtoupper($scope), ['ADV', 'CASE', 'LSR'], true)) {
-            $existingNumber = Complaint::query()
-                ->where('complaint_number', 'like', "{$prefix}%")
-                ->orderByDesc('complaint_number')
-                ->value('complaint_number');
-        }
 
         if (! is_string($existingNumber) || ! str_starts_with($existingNumber, $prefix)) {
             return 1;
