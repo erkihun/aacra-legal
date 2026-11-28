@@ -3,13 +3,14 @@ import { type ReactNode, useEffect, useId, useLayoutEffect, useMemo, useRef, use
 /*
  * The sign-in stage, either side of the form (ported from EUISIS, re-told for ACLCMS):
  *
- *   left   NetworkFlow     Organisation
+ *   left   NetworkFlow     the Legal Department
  *                                 │
- *                          departments & branches (4)
+ *                          its teams: advisory, litigation, complaints, letters
  *                                 │
- *                          requesters (12)          requests travel down as waves of light
+ *                          legal experts (12)       each request travels down as a wave of light
  *
- *   centre IdentityOrbit   the legal file, scanned and resolved, with the services the legal
+ *   centre CaseFileOrbit   the court case file the expert works: its stages light up from filing
+ *                          to judgment and a RESOLVED stamp presses onto it, with the services the
  *                          department runs (advisory, litigation, complaints, letters, hearings,
  *                          reports) orbiting it in depth
  *
@@ -76,17 +77,29 @@ function Caption({ x, y, width, align = 'left', step, tier }: { x: number; y: nu
 
 const findStep = (steps: FlowStep[], key: string) => steps.find((s) => s.key === key) ?? { key, title: key, text: '' };
 
-// ── Left: the organisation network, top to bottom ─────────────────────────────
+// ── Left: the legal department, its teams and experts, top to bottom ──────────
 // A 580 × 560 canvas: tier captions in a gutter on the left, the tree on the right.
 
 const NET_W = 580;
 const NET_ROOT: Pt = { x: 378, y: 72 };
-const NET_DEPARTMENT_Y = 236;
-const NET_DEPARTMENT_X = [214, 323, 432, 541];
-const NET_REQUESTER_Y = 404;
-const NET_REQUESTER_SPREAD = [-34, 0, 34];
-/** The one requester whose request continues to the legal file: the last of the last department, nearest the file. */
-const NET_SELECTED: Pt = { x: NET_DEPARTMENT_X[NET_DEPARTMENT_X.length - 1] + NET_REQUESTER_SPREAD[NET_REQUESTER_SPREAD.length - 1], y: NET_REQUESTER_Y };
+const NET_TEAM_Y = 236;
+const NET_TEAM_X = [214, 323, 432, 541];
+/** One team per service line, drawn with that service's glyph. */
+const NET_TEAMS = ['advisory', 'litigation', 'complaints', 'letters'] as const;
+const NET_EXPERT_Y = 404;
+const NET_EXPERT_SPREAD = [-34, 0, 34];
+/** The expert whose matter continues to the case file: the last of the last team, nearest the file. */
+const NET_SELECTED: Pt = { x: NET_TEAM_X[NET_TEAM_X.length - 1] + NET_EXPERT_SPREAD[NET_EXPERT_SPREAD.length - 1], y: NET_EXPERT_Y };
+
+/** A 24-unit line glyph drawn at `size` px, centred on (x, y). */
+function Glyph({ d, x, y, size, color, width = 1.8 }: { d: string; x: number; y: number; size: number; color: string; width?: number }) {
+    const k = size / 24;
+    return (
+        <g transform={`translate(${x - size / 2} ${y - size / 2}) scale(${k})`}>
+            <path d={d} fill="none" stroke={color} strokeWidth={width / k} strokeLinecap="round" strokeLinejoin="round" />
+        </g>
+    );
+}
 
 /** Vertical S-curve: leaves and arrives upright, the way an org chart reads. */
 function drop(a: Pt, b: Pt): string {
@@ -102,17 +115,17 @@ export function NetworkFlow({ steps }: { steps: FlowStep[] }) {
 
     const net = useMemo(() => {
         const edges: { d: string; tier: 0 | 1 | 2 }[] = [];
-        const departments = NET_DEPARTMENT_X.map((x) => ({ x, y: NET_DEPARTMENT_Y }));
-        const requesters: Pt[] = [];
-        departments.forEach((department) => {
-            edges.push({ d: drop(NET_ROOT, department), tier: 0 });
-            NET_REQUESTER_SPREAD.forEach((dx, j) => {
-                const requester = { x: department.x + dx, y: NET_REQUESTER_Y + (j === 1 ? 26 : 0) };
-                requesters.push(requester);
-                edges.push({ d: drop(department, requester), tier: 1 });
+        const teams = NET_TEAM_X.map((x) => ({ x, y: NET_TEAM_Y }));
+        const experts: Pt[] = [];
+        teams.forEach((team) => {
+            edges.push({ d: drop(NET_ROOT, team), tier: 0 });
+            NET_EXPERT_SPREAD.forEach((dx, j) => {
+                const expert = { x: team.x + dx, y: NET_EXPERT_Y + (j === 1 ? 26 : 0) };
+                experts.push(expert);
+                edges.push({ d: drop(team, expert), tier: 1 });
             });
         });
-        return { edges, departments, requesters };
+        return { edges, teams, experts };
     }, []);
     const root = NET_ROOT;
 
@@ -133,11 +146,11 @@ export function NetworkFlow({ steps }: { steps: FlowStep[] }) {
                     </defs>
 
                     {/* Guides from each caption to its tier. */}
-                    {[root.y, NET_DEPARTMENT_Y, NET_REQUESTER_Y + 13].map((y) => (
+                    {[root.y, NET_TEAM_Y, NET_EXPERT_Y + 13].map((y) => (
                         <line key={y} x1={158} y1={y} x2={176} y2={y} className="lg-guide" />
                     ))}
 
-                    {/* Links draw in once, then carry a wave of requests down, one tier per second. */}
+                    {/* Links draw in once, then carry each request down — department, team, expert — one tier per second. */}
                     {net.edges.map((l, i) => (
                         <g key={i}>
                             <path d={l.d} pathLength={100} className={`lg-link lg-link-${l.tier}`} stroke={`url(#${linkGradient})`} />
@@ -145,34 +158,39 @@ export function NetworkFlow({ steps }: { steps: FlowStep[] }) {
                         </g>
                     ))}
 
-                    {net.requesters.map((e, i) => (
-                        <g key={`r${i}`} className="lg-node" style={{ animationDelay: `${0.55 + i * 0.03}s` }}>
-                            <circle cx={e.x} cy={e.y} r={11} className="lg-hit lg-hit-1b" />
-                            <circle cx={e.x} cy={e.y} r={5} fill="#e0ecff" />
+                    {/* Legal experts: a person each. */}
+                    {net.experts.map((e, i) => (
+                        <g key={`e${i}`} className="lg-node" style={{ animationDelay: `${0.55 + i * 0.03}s` }}>
+                            <circle cx={e.x} cy={e.y} r={12} className="lg-hit lg-hit-1b" />
+                            <circle cx={e.x} cy={e.y} r={9} fill="#16245e" stroke="#93c5fd" strokeOpacity={0.55} strokeWidth={1} />
+                            <circle cx={e.x} cy={e.y - 2.6} r={2.6} fill="#e0ecff" />
+                            <path d={`M${e.x - 4.6} ${e.y + 5.2}a4.6 4.2 0 0 1 9.2 0`} fill="#e0ecff" />
                         </g>
                     ))}
 
-                    {net.departments.map((p, i) => (
-                        <g key={`d${i}`} className="lg-node" style={{ animationDelay: `${0.35 + i * 0.06}s` }}>
-                            <circle cx={p.x} cy={p.y} r={22} className="lg-hit lg-hit-1" />
-                            <rect x={p.x - 13} y={p.y - 13} width={26} height={26} rx={7} fill="#1d3aa6" stroke="#93c5fd" strokeWidth={1.4} />
-                            <path d={`M${p.x - 6} ${p.y + 6}v-8m6 8v-8m6 8v-8m-14-2 8-4 8 4`} stroke="#e0ecff" strokeWidth={1.4} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+                    {/* The four teams, each marked with its service. */}
+                    {net.teams.map((p, i) => (
+                        <g key={`t${i}`} className="lg-node" style={{ animationDelay: `${0.35 + i * 0.06}s` }}>
+                            <circle cx={p.x} cy={p.y} r={23} className="lg-hit lg-hit-1" />
+                            <rect x={p.x - 15} y={p.y - 15} width={30} height={30} rx={8} fill="#1d3aa6" stroke="#93c5fd" strokeWidth={1.4} />
+                            <Glyph d={SERVICE_ICONS[NET_TEAMS[i]]} x={p.x} y={p.y} size={17} color="#e0ecff" width={1.5} />
                         </g>
                     ))}
 
+                    {/* The Legal Department: scales of justice. */}
                     <g className="lg-node">
                         <circle cx={root.x} cy={root.y} r={58} fill={`url(#${rootGlow})`} className="lg-root-glow" />
                         <circle cx={root.x} cy={root.y} r={32} className="lg-hit lg-hit-0" />
-                        <circle cx={root.x} cy={root.y} r={24} fill="#f76b3c" />
-                        <path d={`M${root.x - 10} ${root.y + 9}h20M${root.x - 7} ${root.y + 9}v-10m7 10v-10m7 10v-10M${root.x - 11} ${root.y - 3}l11-8 11 8`} stroke="#fff" strokeWidth={1.9} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+                        <circle cx={root.x} cy={root.y} r={25} fill="#f76b3c" />
+                        <Glyph d={SERVICE_ICONS.litigation} x={root.x} y={root.y} size={26} color="#ffffff" width={1.9} />
                     </g>
                 </svg>
 
                 {/* What each tier is, in words, level with it. */}
-                <Caption x={0} y={root.y - 26} width={150} step={findStep(steps, 'organization')} tier={0} />
-                <Caption x={0} y={NET_DEPARTMENT_Y - 26} width={150} step={findStep(steps, 'departments')} tier={1} />
-                <Caption x={0} y={NET_REQUESTER_Y - 13} width={150} step={findStep(steps, 'requesters')} tier={2} />
-                {/* The selected requester, marked, and the static anchor FlowBridge starts from. */}
+                <Caption x={0} y={root.y - 26} width={150} step={findStep(steps, 'department')} tier={0} />
+                <Caption x={0} y={NET_TEAM_Y - 26} width={150} step={findStep(steps, 'teams')} tier={1} />
+                <Caption x={0} y={NET_EXPERT_Y - 13} width={150} step={findStep(steps, 'experts')} tier={2} />
+                {/* The selected expert, marked, and the static anchor FlowBridge starts from. */}
                 <div data-flow-out className="absolute h-px w-px" style={{ left: NET_SELECTED.x, top: NET_SELECTED.y }} />
                 <svg className="absolute inset-0 overflow-visible" width={NET_W} height={H}>
                     <circle cx={NET_SELECTED.x} cy={NET_SELECTED.y} r={16} className="lg-plug-ring lg-selected-ring" />
@@ -199,34 +217,6 @@ const SERVICE_ICONS: Record<string, string> = {
     reports: 'M4 20V10m6 10V4m6 16v-7m6 7H2',
 };
 
-/** A decorative QR block (the file's reference), the same pattern on every render. */
-function QrGlyph() {
-    const cells = useMemo(() => {
-        const out: Pt[] = [];
-        let seed = 7;
-        const inFinder = (x: number, y: number) => [[0, 0], [14, 0], [0, 14]].some(([ox, oy]) => x >= ox && x < ox + 7 && y >= oy && y < oy + 7);
-        for (let y = 0; y < 21; y++) {
-            for (let x = 0; x < 21; x++) {
-                if (inFinder(x, y)) continue;
-                seed = (seed * 9301 + 49297) % 233280;
-                if (seed / 233280 > 0.52) out.push({ x, y });
-            }
-        }
-        return out;
-    }, []);
-    return (
-        <svg viewBox="-0.5 -0.5 22 22" className="h-full w-full text-[#0a1230]" shapeRendering="crispEdges" aria-hidden="true">
-            {cells.map((c) => <rect key={`${c.x}-${c.y}`} x={c.x} y={c.y} width={1} height={1} fill="currentColor" />)}
-            {[[0, 0], [14, 0], [0, 14]].map(([ox, oy]) => (
-                <g key={`${ox}-${oy}`}>
-                    <rect x={ox} y={oy} width={7} height={7} fill="none" stroke="currentColor" strokeWidth={1} />
-                    <rect x={ox + 2} y={oy + 2} width={3} height={3} fill="currentColor" />
-                </g>
-            ))}
-        </svg>
-    );
-}
-
 const ORBIT_W = 480;
 /** The file face is laid out at 280 × 176 and scaled up as a whole, so its contents stay in proportion. */
 const CARD_FACE = { w: 280, h: 176 };
@@ -236,13 +226,23 @@ const CARD_POS = { x: (ORBIT_W - CARD.w) / 2, y: MID - CARD.h / 2 };
 const CARD_CENTER: Pt = { x: CARD_POS.x + CARD.w / 2, y: MID };
 const ORBIT = { rx: 232, ry: 165 };
 
-export function IdentityOrbit({ services, brandName, logo, cardTitle, verifiedLabel, motion }: {
-    steps: FlowStep[];
+/** What the case file says; every string comes translated from the page. */
+export type CaseFileLabels = {
+    title: string;
+    caseNo: string;
+    court: string;
+    plaintiff: string;
+    defendant: string;
+    versus: string;
+    stages: [string, string, string, string];
+    resolved: string;
+};
+
+export function CaseFileOrbit({ services, brandName, logo, labels, motion }: {
     services: FlowService[];
     brandName: string;
     logo: ReactNode;
-    cardTitle: string;
-    verifiedLabel: string;
+    labels: CaseFileLabels;
     motion: boolean;
 }) {
     const { ref, fit } = useFit(ORBIT_W, false);
@@ -276,7 +276,7 @@ export function IdentityOrbit({ services, brandName, logo, cardTitle, verifiedLa
     }, [motion, services.length]);
 
     // The file answers the cursor. Anywhere on the stage it leans gently toward it; over the file it
-    // tilts fully under the pointer, lifts, the glare follows the pointer and the seal and QR shift
+    // tilts fully under the pointer, lifts, the glare follows the pointer and the seal and stamp shift
     // in depth. Eased each frame, and restyled only while something is still moving.
     const cardRef = useRef<HTMLDivElement>(null);
     useEffect(() => {
@@ -335,49 +335,79 @@ export function IdentityOrbit({ services, brandName, logo, cardTitle, verifiedLa
                     <ellipse cx={CARD_CENTER.x} cy={CARD_CENTER.y} rx={ORBIT.rx} ry={ORBIT.ry} className="lg-orbit-track" />
                 </svg>
 
-                {/* Static anchor for FlowBridge: where the single line from the requesters arrives. */}
+                {/* Static anchor for FlowBridge: where the single line from the experts arrives. */}
                 <div data-flow-in className="absolute h-px w-px" style={{ left: CARD_POS.x, top: MID }} />
 
-                {/* The legal file: scanned, then resolved; tilts toward the pointer. */}
+                {/* The court case file: its stages light up in turn, then RESOLVED is stamped on it. */}
                 <div className="lg-idc-float absolute z-20" style={{ left: CARD_POS.x, top: CARD_POS.y, width: CARD.w, height: CARD.h }}>
                     <div style={{ width: CARD_FACE.w, height: CARD_FACE.h, transform: `scale(${CARD_SCALE})`, transformOrigin: '0 0', perspective: '900px' }}>
-                        <div ref={cardRef} className="lg-idc relative h-full w-full overflow-hidden rounded-[16px] p-4 text-white">
-                            <div className="lg-idc-holo pointer-events-none absolute inset-0" />
-                            <div className="lg-idc-glare pointer-events-none absolute inset-0" />
-                            <div className="relative flex items-start justify-between">
-                                <div className="flex min-w-0 items-center gap-2">
-                                    <div className="flex h-9 w-9 shrink-0 items-center justify-center">{logo}</div>
-                                    <div className="min-w-0 leading-tight">
-                                        <p className="truncate text-[14px] font-bold">{brandName}</p>
-                                        <p className="truncate text-[9px] uppercase tracking-[0.14em] text-white/65">{cardTitle}</p>
+                        <div ref={cardRef} className="lg-idc lg-case relative h-full w-full rounded-[14px] text-white">
+                            {/* The folder's tab, with the file's owner. */}
+                            <div className="lg-case-tab absolute -top-[13px] left-4 flex h-[14px] items-center gap-1 rounded-t-[7px] px-2.5 text-[7px] font-semibold uppercase tracking-[0.16em] text-white/80">
+                                {labels.title}
+                            </div>
+                            <div className="relative h-full w-full overflow-hidden rounded-[14px] p-3.5">
+                                <div className="lg-idc-glare pointer-events-none absolute inset-0" />
+
+                                {/* Masthead: department, case number. */}
+                                <div className="relative flex items-start justify-between gap-2">
+                                    <div className="flex min-w-0 items-center gap-2">
+                                        <div className="flex h-8 w-8 shrink-0 items-center justify-center">{logo}</div>
+                                        <div className="min-w-0 leading-tight">
+                                            <p className="truncate text-[12.5px] font-bold">{brandName}</p>
+                                            <p className="truncate text-[8.5px] text-white/60">{labels.court}</p>
+                                        </div>
+                                    </div>
+                                    <div className="shrink-0 text-right leading-tight">
+                                        <p className="text-[7.5px] uppercase tracking-[0.14em] text-white/55">{labels.caseNo}</p>
+                                        <p className="font-mono text-[11px] font-semibold tracking-wide text-orange-200">LC-2026/0142</p>
                                     </div>
                                 </div>
-                                <div className="lg-idc-gold h-6 w-8 shrink-0 rounded-md" />
-                            </div>
-                            <div className="relative mt-3 flex gap-3">
-                                {/* The file's seal: scales of justice where the ID card had a photo. */}
-                                <div className="lg-idc-px-1 relative flex h-[80px] w-[64px] shrink-0 items-center justify-center overflow-hidden rounded-lg bg-gradient-to-b from-white/25 to-white/5 ring-1 ring-white/25">
-                                    <svg viewBox="0 0 24 24" className="h-[42px] w-[42px] text-white/75" fill="none" stroke="currentColor" strokeWidth={1.4} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+
+                                {/* The parties. */}
+                                <div className="relative mt-2.5 grid grid-cols-[1fr_auto_1fr] items-center gap-2 rounded-lg bg-white/[0.07] px-2.5 py-1.5 ring-1 ring-white/10">
+                                    <div className="min-w-0">
+                                        <p className="text-[7.5px] uppercase tracking-[0.12em] text-white/55">{labels.plaintiff}</p>
+                                        <div className="lg-idc-line mt-1 h-1.5 w-[82%] rounded-full" />
+                                    </div>
+                                    <span className="text-[10px] font-semibold italic text-orange-200/90">{labels.versus}</span>
+                                    <div className="min-w-0">
+                                        <p className="text-[7.5px] uppercase tracking-[0.12em] text-white/55">{labels.defendant}</p>
+                                        <div className="lg-idc-line mt-1 h-1.5 w-[70%] rounded-full" />
+                                    </div>
+                                </div>
+
+                                {/* Filed → Assigned → Hearing → Judgment, lighting in turn as the matter arrives. */}
+                                <div className="relative mt-3 px-1">
+                                    <div className="absolute left-[14px] right-[14px] top-[6px] h-[2px] rounded-full bg-white/15" />
+                                    <div className="lg-case-progress absolute left-[14px] top-[6px] h-[2px] rounded-full bg-gradient-to-r from-orange-300 to-emerald-400" />
+                                    <div className="relative flex justify-between">
+                                        {labels.stages.map((stage, i) => (
+                                            <div key={stage} className="flex w-14 flex-col items-center gap-1">
+                                                <span className={`lg-case-dot lg-case-dot-${i} block h-3.5 w-3.5 rounded-full`} />
+                                                <span className="text-center text-[8px] leading-tight text-white/70">{stage}</span>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </div>
+
+                                {/* The department's seal, bottom right. */}
+                                <div className="lg-idc-px-1 absolute bottom-3 right-3 flex h-10 w-10 items-center justify-center rounded-full ring-1 ring-white/25">
+                                    <svg viewBox="0 0 24 24" className="h-5 w-5 text-white/60" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                                         <path d={SERVICE_ICONS.litigation} />
                                     </svg>
                                 </div>
-                                <div className="min-w-0 flex-1 space-y-1.5 pt-1">
-                                    <div className="lg-idc-line h-2 w-[86%] rounded-full" />
-                                    <div className="lg-idc-line h-1.5 w-[62%] rounded-full" />
-                                    <div className="lg-idc-line h-1.5 w-[72%] rounded-full" />
-                                    <div className="lg-idc-line h-1.5 w-[44%] rounded-full" />
+                                <div className="absolute inset-x-0 bottom-0 h-1 bg-[linear-gradient(90deg,#f76b3c,#fbbf24,#34d399)]" />
+
+                                {/* The rubber stamp: pressed on once judgment is reached. */}
+                                <div className="lg-idc-px-2 pointer-events-none absolute bottom-5 left-[34%]">
+                                    <div className="lg-case-stamp flex items-center gap-1 rounded-md border-[2.5px] border-emerald-400 px-2 py-0.5 text-[13px] font-extrabold uppercase tracking-[0.18em] text-emerald-300">
+                                        <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3.2} aria-hidden="true">
+                                            <path strokeLinecap="round" strokeLinejoin="round" d="m5 12.5 4.5 4.5L19 7.5" />
+                                        </svg>
+                                        {labels.resolved}
+                                    </div>
                                 </div>
-                                <div className="lg-idc-px-2 h-[66px] w-[66px] shrink-0 self-end rounded-md bg-white p-1">
-                                    <QrGlyph />
-                                </div>
-                            </div>
-                            <div className="absolute inset-x-0 bottom-0 h-1.5 bg-[linear-gradient(90deg,#f76b3c,#fbbf24,#93c5fd)]" />
-                            <div className="lg-idc-scan pointer-events-none absolute inset-x-0 top-0 h-12" />
-                            <div className="lg-idc-verified absolute bottom-4 left-[80px] flex items-center gap-1 rounded-full bg-emerald-500 px-2 py-0.5 text-[10px] font-semibold text-white shadow-[0_6px_18px_-6px_rgba(16,185,129,0.9)]">
-                                <svg className="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3} aria-hidden="true">
-                                    <path strokeLinecap="round" strokeLinejoin="round" d="m5 12.5 4.5 4.5L19 7.5" />
-                                </svg>
-                                {verifiedLabel}
                             </div>
                         </div>
                     </div>
@@ -403,10 +433,10 @@ export function IdentityOrbit({ services, brandName, logo, cardTitle, verifiedLa
 }
 
 /**
- * The single line from the selected requester (NetworkFlow) to the legal file (IdentityOrbit).
+ * The single line from the selected expert (NetworkFlow) to the case file (CaseFileOrbit).
  * The two canvases sit in different columns and scale independently, so the line is drawn in the
  * row's own pixels between the two static anchors, re-measured whenever the row resizes. It carries
- * the same wave as the network: it leaves the requester as the request arrives there.
+ * the same wave as the network: it leaves the expert as the matter arrives there.
  */
 export function FlowBridge() {
     const ref = useRef<SVGSVGElement>(null);

@@ -1,7 +1,7 @@
 import ApplicationLogo from '@/Components/ApplicationLogo';
 import LanguageSwitcher from '@/Components/LanguageSwitcher';
 import ThemeSwitcher from '@/Components/ThemeSwitcher';
-import { FlowBridge, FlowStepper, IdentityOrbit, NetworkFlow, type FlowService, type FlowStep, useMotionAllowed } from '@/Components/Auth/LoginStage';
+import { CaseFileOrbit, FlowBridge, FlowStepper, NetworkFlow, type CaseFileLabels, type FlowService, type FlowStep, useMotionAllowed } from '@/Components/Auth/LoginStage';
 import { useI18n } from '@/lib/i18n';
 import { PageProps } from '@/types';
 import { Head, Link, useForm, usePage } from '@inertiajs/react';
@@ -77,15 +77,26 @@ export default function SignInStage({ headTitle, cardHint, status, action, reset
         if (typeof event.getModifierState === 'function') setCapsLock(event.getModifierState('CapsLock'));
     };
 
-    const steps: FlowStep[] = useMemo(() => ['organization', 'departments', 'requesters', 'file', 'resolved'].map((key) => ({
+    // The legal department → its teams → the expert → the court case file → resolved.
+    const steps: FlowStep[] = useMemo(() => ['department', 'teams', 'experts', 'file', 'resolved'].map((key) => ({
         key, title: t(`auth.stage.steps.${key}.title`), text: t(`auth.stage.steps.${key}.text`),
     })), [t]);
     const services: FlowService[] = useMemo(() => ['advisory', 'litigation', 'complaints', 'letters', 'hearings', 'reports'].map((key) => ({
         key, label: t(`auth.stage.services.${key}`),
     })), [t]);
     const cardLogo = logoUrl
-        ? <img src={logoUrl} onError={() => setLogoFailed(true)} alt="" width={36} height={36} decoding="async" className="h-9 w-9 object-contain" />
-        : <ApplicationLogo className="h-7 w-7 fill-white" />;
+        ? <img src={logoUrl} onError={() => setLogoFailed(true)} alt="" width={32} height={32} decoding="async" className="h-8 w-8 object-contain" />
+        : <ApplicationLogo className="h-6 w-6 fill-white" />;
+    const caseLabels: CaseFileLabels = {
+        title: t('auth.stage.case.title'),
+        caseNo: t('auth.stage.case.case_no'),
+        court: t('auth.stage.case.court'),
+        plaintiff: t('auth.stage.case.plaintiff'),
+        defendant: t('auth.stage.case.defendant'),
+        versus: t('auth.stage.case.versus'),
+        stages: [t('auth.stage.case.filed'), t('auth.stage.case.assigned'), t('auth.stage.case.hearing'), t('auth.stage.case.judgment')],
+        resolved: t('auth.stage.case.resolved'),
+    };
 
     const fieldClass = (invalid: boolean) =>
         `h-12 w-full rounded-control border bg-[color:var(--app-surface)] pl-11 pr-11 text-sm text-[color:var(--app-foreground)] placeholder:text-[color:var(--app-muted-foreground)] transition-[box-shadow,border-color,background-color] focus:outline-none focus:ring-0 ${
@@ -363,15 +374,7 @@ export default function SignInStage({ headTitle, cardHint, status, action, reset
                     </div>
                     <div className="relative hidden min-h-[380px] lg:block">
                         <div className="absolute inset-0">
-                            <IdentityOrbit
-                                steps={steps}
-                                services={services}
-                                brandName={brandName}
-                                logo={cardLogo}
-                                cardTitle={t('auth.stage.card_title')}
-                                verifiedLabel={t('auth.stage.card_verified')}
-                                motion={motion}
-                            />
+                            <CaseFileOrbit services={services} brandName={brandName} logo={cardLogo} labels={caseLabels} motion={motion} />
                         </div>
                     </div>
                     <div className="mb-4 lg:hidden">
