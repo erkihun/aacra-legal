@@ -5,11 +5,13 @@ import SectionHeader from '@/Components/Ui/SectionHeader';
 import StatusBadge from '@/Components/Ui/StatusBadge';
 import SurfaceCard from '@/Components/Ui/SurfaceCard';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
+import { useDateFormatter } from '@/lib/dates';
 import { useI18n } from '@/lib/i18n';
 import { Head, Link } from '@inertiajs/react';
 
 export default function BranchShow({ branchItem, can }: any) {
     const { t, locale } = useI18n();
+    const { formatDateTime } = useDateFormatter();
     const branchName = locale === 'am' ? branchItem.name_am || branchItem.name_en : branchItem.name_en || branchItem.name_am;
 
     return (
@@ -57,8 +59,8 @@ export default function BranchShow({ branchItem, can }: any) {
                             <Detail label={t('branches.manager_name')} value={branchItem.manager_name} />
                             <Detail label={t('branches.address')} value={branchItem.address} />
                             <Detail label={t('branches.notes')} value={branchItem.notes} />
-                            <Detail label={t('branches.created_at')} value={branchItem.created_at ? new Date(branchItem.created_at).toLocaleString() : null} />
-                            <Detail label={t('branches.updated_at')} value={branchItem.updated_at ? new Date(branchItem.updated_at).toLocaleString() : null} />
+                            <Detail label={t('branches.created_at')} value={branchItem.created_at ? formatDateTime(branchItem.created_at) : null} />
+                            <Detail label={t('branches.updated_at')} value={branchItem.updated_at ? formatDateTime(branchItem.updated_at) : null} />
                         </div>
                     </SurfaceCard>
 

@@ -41,7 +41,7 @@ type DashboardProps = {
         total: number;
     }>;
     advisories_by_status: Array<{ key: string; total: number }>;
-    monthly_trend: Array<{ month: string; advisory: number; cases: number }>;
+    monthly_trend: Array<{ month: string; label?: string; advisory: number; cases: number }>;
     work_by_expert: Array<{
         id: string;
         name: string;
@@ -104,7 +104,7 @@ export default function Dashboard({
     const monthFormat = new Intl.DateTimeFormat(locale === 'am' ? 'am-ET' : 'en-GB', { month: 'short', year: '2-digit', timeZone: 'UTC' });
     const trendData = monthly_trend.map((item) => ({
         ...item,
-        label: monthFormat.format(new Date(`${item.month}-01T12:00:00Z`)),
+        label: item.label ?? monthFormat.format(new Date(`${item.month.slice(0, 7)}-01T12:00:00Z`)),
     }));
     const trendSeries = [
         canViewAdvisory && { key: 'advisory', label: t('dashboard.advisory_label'), color: SERIES.advisory },

@@ -1,3 +1,4 @@
+import { DateTimePicker } from '@/Components/Calendar/DatePicker';
 import ConfirmationDialog from '@/Components/Ui/ConfirmationDialog';
 import BackButton from '@/Components/Ui/BackButton';
 import FormField from '@/Components/Ui/FormField';
@@ -126,7 +127,7 @@ export default function PublicPostForm({ postItem, canDelete, statusOptions, loc
                                 </FormField>
 
                                 <FormField label={t('public_posts.fields.published_at')} optional error={form.errors.published_at}>
-                                    <input type="datetime-local" value={form.data.published_at} onChange={(event) => form.setData('published_at', event.target.value)} className="input-ui" />
+                                    <DateTimePicker value={form.data.published_at} onChange={(value) => form.setData('published_at', value)} invalid={!!form.errors.published_at} />
                                 </FormField>
 
                                 <FormField label={t('public_posts.fields.locale')} optional error={form.errors.locale}>

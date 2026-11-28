@@ -1,3 +1,4 @@
+import { DateTimePicker } from '@/Components/Calendar/DatePicker';
 import ConfirmationDialog from '@/Components/Ui/ConfirmationDialog';
 import BackButton from '@/Components/Ui/BackButton';
 import PageContainer from '@/Components/Ui/PageContainer';
@@ -81,15 +82,10 @@ export default function PublicPostShow({ postItem, can }: any) {
                             <SurfaceCard className="space-y-4">
                                 <h2 className="text-base font-semibold text-[color:var(--app-foreground)]">{t('public_posts.publish_actions')}</h2>
                                 <div className="grid gap-4">
-                                    <label className="space-y-2">
+                                    <div className="space-y-2">
                                         <span className="text-sm font-medium text-[color:var(--text)]">{t('public_posts.fields.published_at')}</span>
-                                        <input
-                                            type="datetime-local"
-                                            value={statusForm.data.published_at}
-                                            onChange={(event) => statusForm.setData('published_at', event.target.value)}
-                                            className="input-ui"
-                                        />
-                                    </label>
+                                        <DateTimePicker value={statusForm.data.published_at} onChange={(value) => statusForm.setData('published_at', value)} />
+                                    </div>
                                     <div className="flex flex-wrap gap-3">
                                         {postItem.status !== 'published' ? (
                                             <button

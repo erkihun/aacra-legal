@@ -1,6 +1,7 @@
 import FormalRequestLetter from '@/Components/Ui/FormalRequestLetter';
 import StatusBadge from '@/Components/Ui/StatusBadge';
 import RequesterLayout from '@/Layouts/RequesterLayout';
+import { useDateFormatter } from '@/lib/dates';
 import { useI18n } from '@/lib/i18n';
 import { Head, Link } from '@inertiajs/react';
 
@@ -34,6 +35,7 @@ type AdvisoryShowProps = {
 
 export default function RequesterAdvisoryShow({ requestItem }: AdvisoryShowProps) {
     const { t, locale } = useI18n();
+    const { formatDateTime } = useDateFormatter();
 
     const categoryName =
         locale === 'am'
@@ -97,7 +99,7 @@ export default function RequesterAdvisoryShow({ requestItem }: AdvisoryShowProps
                                     <p className="text-sm font-semibold text-[color:var(--text)]">
                                         {response.subject}
                                     </p>
-                                    <p className="text-xs text-[color:var(--muted)]">{response.created_at}</p>
+                                    <p className="text-xs text-[color:var(--muted)]">{formatDateTime(response.created_at)}</p>
                                     <p className="mt-2 whitespace-pre-wrap text-sm text-[color:var(--text)]">
                                         {response.response}
                                     </p>

@@ -1628,5 +1628,13 @@
     "dashboard.response_deadline": "Response deadline",
     "dashboard.no_response_deadline": "No response deadline",
     "This branch cannot be deleted while it is still linked to users.": "This branch cannot be deleted while it is still linked to users.",
-    "auth.stage.services.lawsuit": "Lawsuit filing requests"
+    "auth.stage.services.lawsuit": "Lawsuit filing requests",
+    "calendar.select_date": "Select a date",
+    "calendar.today": "Today",
+    "calendar.clear": "Clear",
+    "calendar.previous_month": "Previous month",
+    "calendar.next_month": "Next month",
+    "calendar.month": "Month",
+    "calendar.year": "Year",
+    "calendar.time": "Time"
 }

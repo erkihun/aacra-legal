@@ -9,6 +9,8 @@ use App\Enums\CaseStatus;
 use App\Models\AdvisoryRequest;
 use App\Models\LegalCase;
 use App\Models\User;
+use App\Support\LocalizedDateFormatter;
+use Carbon\CarbonImmutable;
 use Illuminate\Support\Collection;
 
 class BuildDashboardDataAction
@@ -288,24 +290,63 @@ class BuildDashboardDataAction
     /**
      * Matters opened in each of the last six months (oldest first), one count per module.
      *
-     * @return list<array{month: string, advisory: int, cases: int}>
+     * @return list<array{month: string, label: string, advisory: int, cases: int}>
      */
     private function monthlyTrend($advisoryQuery, $caseQuery): array
     {
         $months = [];
 
-        for ($offset = 5; $offset >= 0; $offset--) {
-            $start = now()->startOfMonth()->subMonthsNoOverflow($offset);
-            $range = [$start, $start->copy()->endOfMonth()];
+        foreach ($this->trendPeriods() as [$label, $start, $end]) {
+            $range = [$start, $end];
 
             $months[] = [
-                'month' => $start->format('Y-m'),
+                'month' => $start->format('Y-m-d'),
+                'label' => $label,
                 'advisory' => (clone $advisoryQuery)->whereBetween('created_at', $range)->count(),
                 'cases' => (clone $caseQuery)->whereBetween('created_at', $range)->count(),
             ];
         }
 
         return $months;
+    }
+
+    /**
+     * The last six months, oldest first, as [label, start, end]. Amharic uses
+     * Ethiopian months, with the five or six days of Pagume counted in Nehase;
+     * English uses Gregorian months.
+     *
+     * @return list<array{0: string, 1: CarbonImmutable, 2: CarbonImmutable}>
+     */
+    private function trendPeriods(): array
+    {
+        $timezone = (string) config('app.timezone', 'Africa/Addis_Ababa');
+        $today = CarbonImmutable::now($timezone);
+        $periods = [];
+
+        if (app()->getLocale() !== 'am') {
+            for ($offset = 5; $offset >= 0; $offset--) {
+                $start = $today->startOfMonth()->subMonthsNoOverflow($offset);
+                $periods[] = [$start->translatedFormat('M Y'), $start, $start->endOfMonth()];
+            }
+
+            return $periods;
+        }
+
+        [$year, $month] = LocalizedDateFormatter::gregorianToEthiopian((int) $today->format('Y'), (int) $today->format('n'), (int) $today->format('j'));
+        $month = min($month, 12);
+
+        for ($offset = 5; $offset >= 0; $offset--) {
+            $index = ($year * 12 + $month - 1) - $offset;
+            [$periodYear, $periodMonth] = [intdiv($index, 12), $index % 12 + 1];
+            [$nextYear, $nextMonth] = $periodMonth === 12 ? [$periodYear + 1, 1] : [$periodYear, $periodMonth + 1];
+
+            $start = CarbonImmutable::create(...[...LocalizedDateFormatter::ethiopianToGregorian($periodYear, $periodMonth, 1), 0, 0, 0, $timezone]);
+            $end = CarbonImmutable::create(...[...LocalizedDateFormatter::ethiopianToGregorian($nextYear, $nextMonth, 1), 0, 0, 0, $timezone])->subSecond();
+
+            $periods[] = [LocalizedDateFormatter::ETHIOPIAN_MONTHS[$periodMonth].' '.$periodYear, $start, $end];
+        }
+
+        return $periods;
     }
 
     private function localizedStatus(?string $status): string

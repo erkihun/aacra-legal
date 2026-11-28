@@ -6,7 +6,6 @@ namespace App\Support;
 
 use Carbon\CarbonImmutable;
 use DateTimeInterface;
-use IntlDateFormatter;
 use Throwable;
 
 class LocalizedDateFormatter
@@ -81,46 +80,72 @@ class LocalizedDateFormatter
         }
     }
 
+    public const ETHIOPIAN_MONTHS = [
+        1 => 'መስከረም', 'ጥቅምት', 'ኅዳር', 'ታኅሣሥ', 'ጥር', 'የካቲት',
+        'መጋቢት', 'ሚያዝያ', 'ግንቦት', 'ሰኔ', 'ሐምሌ', 'ነሐሴ', 'ጳጉሜ',
+    ];
+
+    /**
+     * Ethiopian government style, "ኅዳር 19 ቀን 2019 ዓ.ም.", with "HH:mm" after it when
+     * a time is asked for. The conversion matches the date picker on screen.
+     */
     private function formatEthiopic(
         CarbonImmutable $value,
         string $timezone,
         bool $includeTime,
         string $fallback,
     ): string {
-        $dateFormatter = new IntlDateFormatter(
-            'am_ET@calendar=ethiopic',
-            IntlDateFormatter::LONG,
-            IntlDateFormatter::NONE,
-            $timezone,
-            IntlDateFormatter::TRADITIONAL,
-            'd MMMM y',
-        );
+        $local = $value->setTimezone($timezone);
+        [$year, $month, $day] = self::gregorianToEthiopian((int) $local->format('Y'), (int) $local->format('n'), (int) $local->format('j'));
 
-        $formattedDate = $dateFormatter->format($value);
+        $date = sprintf('%s %d ቀን %d ዓ.ም.', self::ETHIOPIAN_MONTHS[$month] ?? '', $day, $year);
 
-        if (! is_string($formattedDate) || $formattedDate === '') {
-            return $fallback;
-        }
+        return $includeTime ? $date.' '.$local->format('H:i') : $date;
+    }
 
-        if (! $includeTime) {
-            return $formattedDate;
-        }
+    /**
+     * Ethiopian (Amete Mihret) to Gregorian through the Julian Day Number.
+     *
+     * @return array{0: int, 1: int, 2: int} year, month, day
+     */
+    public static function ethiopianToGregorian(int $year, int $month, int $day): array
+    {
+        $jdn = 1724221 + 365 * ($year - 1) + intdiv($year, 4) + 30 * ($month - 1) + ($day - 1);
 
-        $timeFormatter = new IntlDateFormatter(
-            'am_ET',
-            IntlDateFormatter::NONE,
-            IntlDateFormatter::SHORT,
-            $timezone,
-            IntlDateFormatter::GREGORIAN,
-            'HH:mm',
-        );
+        $a = $jdn + 32044;
+        $b = intdiv(4 * $a + 3, 146097);
+        $c = $a - intdiv(146097 * $b, 4);
+        $d = intdiv(4 * $c + 3, 1461);
+        $e = $c - intdiv(1461 * $d, 4);
+        $m = intdiv(5 * $e + 2, 153);
 
-        $formattedTime = $timeFormatter->format($value);
+        return [
+            100 * $b + $d - 4800 + intdiv($m, 10),
+            $m + 3 - 12 * intdiv($m, 10),
+            $e - intdiv(153 * $m + 2, 5) + 1,
+        ];
+    }
 
-        if (! is_string($formattedTime) || $formattedTime === '') {
-            return $formattedDate;
-        }
+    /**
+     * Gregorian to Ethiopian (Amete Mihret) through the Julian Day Number.
+     *
+     * @return array{0: int, 1: int, 2: int} year, month (1-13), day
+     */
+    public static function gregorianToEthiopian(int $year, int $month, int $day): array
+    {
+        $a = intdiv(14 - $month, 12);
+        $y = $year + 4800 - $a;
+        $m = $month + 12 * $a - 3;
+        $jdn = $day + intdiv(153 * $m + 2, 5) + 365 * $y + intdiv($y, 4) - intdiv($y, 100) + intdiv($y, 400) - 32045;
 
-        return "{$formattedDate} {$formattedTime}";
+        $days = $jdn - (1724221 - 365);
+        $r = (($days % 1461) + 1461) % 1461;
+        $n = ($r % 365) + 365 * intdiv($r, 1460);
+
+        return [
+            4 * (int) floor($days / 1461) + intdiv($r, 365) - intdiv($r, 1460),
+            intdiv($n, 30) + 1,
+            ($n % 30) + 1,
+        ];
     }
 }

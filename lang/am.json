@@ -1628,5 +1628,13 @@
     "dashboard.response_deadline": "የምላሽ ማብቂያ ቀን",
     "dashboard.no_response_deadline": "የምላሽ ማብቂያ ቀን አልተወሰነም",
     "This branch cannot be deleted while it is still linked to users.": "ይህ ቅርንጫፍ አሁንም ከተጠቃሚዎች ጋር የተያያዘ ስለሆነ መሰረዝ አይቻልም።",
-    "auth.stage.services.lawsuit": "የክስ ማቅረቢያ ጥያቄዎች"
+    "auth.stage.services.lawsuit": "የክስ ማቅረቢያ ጥያቄዎች",
+    "calendar.select_date": "ቀን ይምረጡ",
+    "calendar.today": "ዛሬ",
+    "calendar.clear": "ያጽዱ",
+    "calendar.previous_month": "ያለፈው ወር",
+    "calendar.next_month": "የሚቀጥለው ወር",
+    "calendar.month": "ወር",
+    "calendar.year": "ዓመት",
+    "calendar.time": "ሰዓት"
 }
