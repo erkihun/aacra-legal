@@ -25,9 +25,9 @@ class CourtSeeder extends Seeder
     private function courts(): array
     {
         return [
-            ['code' => 'AA-FHC', 'name_en' => 'Addis Ababa Federal High Court', 'name_am' => 'አዲስ አበባ ፌዴራል ከፍተኛ ፍርድ ቤት', 'level' => 'Federal High Court', 'city' => 'Addis Ababa'],
-            ['code' => 'AA-FSC', 'name_en' => 'Addis Ababa Federal Supreme Court', 'name_am' => 'አዲስ አበባ ፌዴራል ጠቅላይ ፍርድ ቤት', 'level' => 'Federal Supreme Court', 'city' => 'Addis Ababa'],
-            ['code' => 'AA-LAB', 'name_en' => 'Addis Ababa Labor Court', 'name_am' => 'አዲስ አበባ የሥራ ፍርድ ቤት', 'level' => 'Labor Court', 'city' => 'Addis Ababa'],
+            ['code' => 'AA-FHC', 'name_en' => 'Addis Ababa Federal High Court', 'name_am' => 'የፌዴራል ከፍተኛ ፍርድ ቤት (አዲስ አበባ)', 'level' => 'Federal High Court', 'city' => 'Addis Ababa'],
+            ['code' => 'AA-FSC', 'name_en' => 'Addis Ababa Federal Supreme Court', 'name_am' => 'የፌዴራል ጠቅላይ ፍርድ ቤት (አዲስ አበባ)', 'level' => 'Federal Supreme Court', 'city' => 'Addis Ababa'],
+            ['code' => 'AA-LAB', 'name_en' => 'Addis Ababa Labor Court', 'name_am' => 'የአዲስ አበባ የሥራ ክርክር ፍርድ ቤት', 'level' => 'Labor Court', 'city' => 'Addis Ababa'],
         ];
     }
 }

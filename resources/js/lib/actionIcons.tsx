@@ -47,23 +47,27 @@ const PATHS: Record<GlyphName, string[]> = {
 };
 
 /** First match wins, so the specific intents (Delete, Apply filters) come before the broad ones (Save, Create). */
+/*
+ * Amharic buttons use the polite (government) imperative — ይሰርዙ, ያስቀምጡ, ያስተካክሉ (see
+ * docs/amharic-style-guide.md) — and older familiar forms (ሰርዝ, አስቀምጥ) still match.
+ */
 const RULES: Array<[GlyphName, RegExp]> = [
-    ['trash', /\b(delete|remove|ban)\b|ሰርዝ|አስወግድ|አግድ/i],
-    ['x', /\b(cancel|close|reject|dismiss|deactivate)\b|ይቅር|ዝጋ|ውድቅ/i],
-    ['pencil', /\b(edit|modify)\b|አርትዕ|አስተካክል|ያርሙ|አሻሽል/i],
-    ['printer', /\bprint\b|አትም/i],
-    ['download', /\b(download|export)\b|አውርድ/i],
-    ['upload', /\b(upload|import|attach)\b|ጫን|አባሪ/i],
-    ['filter', /\b(filter|filters)\b|ማጣሪያ/i],
-    ['restore', /\b(reset|restore|clear|refresh|retry|reopen|resubmit)\b|ዳግም|እንደገና/i],
-    ['eye', /\b(view|preview|details|open)\b|ተመልከት|ይመልከቱ|ቅድመ እይታ|ዝርዝር/i],
-    ['search', /\bsearch\b|ፈልግ/i],
-    ['arrowLeft', /\b(back|previous)\b|ተመለስ|ቀዳሚ/i],
-    ['arrowRight', /\b(next|continue|forward)\b|ቀጣይ|ቀጥል/i],
+    ['trash', /\b(delete|remove|ban)\b|ሰርዝ|ይሰርዙ|አስወግድ|ያስወግዱ|አግድ|ያግዱ/i],
+    ['x', /\b(cancel|close|reject|dismiss|deactivate)\b|ይቅር|ዝጋ|ይዝጉ|ውድቅ/i],
+    ['pencil', /\b(edit|modify)\b|አርትዕ|ያርትዑ|አስተካክል|ያስተካክሉ|ያርሙ|አሻሽል|ያሻሽሉ/i],
+    ['printer', /\bprint\b|አትም|ያትሙ/i],
+    ['download', /\b(download|export)\b|አውርድ|ያውርዱ|ወደ ውጭ ይላኩ/i],
+    ['upload', /\b(upload|import|attach)\b|ጫን|ይጫኑ|አባሪ/i],
+    ['filter', /\b(filter|filters)\b|ማጣሪያ|ያጣሩ/i],
+    ['restore', /\b(reset|restore|clear|refresh|retry|reopen|resubmit)\b|ዳግም|እንደገና|ያጽዱ/i],
+    ['eye', /\b(view|preview|details|open)\b|ተመልከት|ይመልከቱ|ቅድመ እይታ|ዝርዝር|ይክፈቱ/i],
+    ['search', /\bsearch\b|ፈልግ|ይፈልጉ/i],
+    ['arrowLeft', /\b(back|previous)\b|ተመለስ|ይመለሱ|ቀዳሚ/i],
+    ['arrowRight', /\b(next|continue|forward)\b|ቀጣይ|ቀጥል|ይቀጥሉ/i],
     ['userPlus', /\b(assign|reassign|delegate)\b|መድብ|ይመድቡ/i],
-    ['send', /\b(send|reply|respond)\b|ላክ|ምላሽ ስጥ/i],
-    ['check', /\b(save|submit|update|confirm|approve|apply|activate|accept|complete|close case)\b|አስቀምጥ|አስገባ|አረጋግጥ|አጽድቅ|ተግብር|ይተግብሩ|አንቃ|ተቀበል/i],
-    ['plus', /\b(create|add|new|register|record)\b|ፍጠር|አክል|ጨምር|መዝግብ|ይመዝግቡ|አዲስ/i],
+    ['send', /\b(send|reply|respond)\b|ላክ|ይላኩ|ምላሽ ስጥ|ምላሽ ይስጡ/i],
+    ['check', /\b(save|submit|update|confirm|approve|apply|activate|accept|complete|close case)\b|አስቀምጥ|ያስቀምጡ|አስገባ|ያስገቡ|አረጋግጥ|ያረጋግጡ|አጽድቅ|ያጽድቁ|ተግብር|ይተግብሩ|አንቃ|ያንቁ|ተቀበል|ይቀበሉ|ያቅርቡ/i],
+    ['plus', /\b(create|add|new|register|record)\b|ፍጠር|ይፍጠሩ|አክል|ያክሉ|ጨምር|ይጨምሩ|መዝግብ|ይመዝግቡ|ይመዝገቡ|አዲስ/i],
 ];
 
 export function actionGlyphName(label: string): GlyphName | null {

@@ -33,9 +33,9 @@ class TeamSeeder extends Seeder
     private function teams(): array
     {
         return [
-            ['code' => 'LIT', 'name_en' => 'Court Case Follow-Up Team', 'name_am' => 'የፍርድ ቤት ጉዳይ ክትትል ቡድን', 'type' => TeamType::LITIGATION, 'supports_advisory' => false, 'supports_court_case' => true],
+            ['code' => 'LIT', 'name_en' => 'Court Case Follow-Up Team', 'name_am' => 'የፍርድ ቤት ጉዳዮች ክትትል ቡድን', 'type' => TeamType::LITIGATION, 'supports_advisory' => false, 'supports_court_case' => true],
             ['code' => 'ADV', 'name_en' => 'Legal Advisory Team', 'name_am' => 'የሕግ ምክር ቡድን', 'type' => TeamType::ADVISORY, 'supports_advisory' => true, 'supports_court_case' => false],
-            ['code' => 'ADM', 'name_en' => 'Legal Administration', 'name_am' => 'የሕግ አስተዳደር', 'type' => TeamType::ADMINISTRATION, 'supports_advisory' => false, 'supports_court_case' => false],
+            ['code' => 'ADM', 'name_en' => 'Legal Administration', 'name_am' => 'የሕግ አስተዳደር ቡድን', 'type' => TeamType::ADMINISTRATION, 'supports_advisory' => false, 'supports_court_case' => false],
         ];
     }
 }

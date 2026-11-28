@@ -28,7 +28,7 @@ return new class extends Migration
             'id' => (string) Str::uuid7(),
             'code' => 'HO',
             'name_en' => 'Head Office',
-            'name_am' => 'ዋና ቢሮ',
+            'name_am' => 'ዋና መሥሪያ ቤት',
             'address' => null,
             'is_head_office' => true,
             'is_active' => true,

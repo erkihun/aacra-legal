@@ -2,6 +2,7 @@ import LanguageSwitcher from '@/Components/LanguageSwitcher';
 import { ChevronDown, LogOut, MenuIcon, SearchIcon, SettingsIcon, SidebarIcon } from '@/Components/NavIcons';
 import ThemeSwitcher from '@/Components/ThemeSwitcher';
 import UserAvatar from '@/Components/UserAvatar';
+import { translateRoleName } from '@/lib/access';
 import { useI18n } from '@/lib/i18n';
 import { PageProps } from '@/types';
 import { Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/react';
@@ -114,7 +115,7 @@ export default function AppHeader({ onMenuClick, onToggleSidebar, sidebarCollaps
                                 <span className="block max-w-[10rem] truncate text-sm font-semibold leading-snug">{displayName}</span>
                                 {roles[0] && (
                                     <span className="mt-0.5 block max-w-[10rem] truncate text-[11px] leading-snug text-[color:var(--app-muted-foreground)]">
-                                        {t(`roles.${roles[0]}`) === `roles.${roles[0]}` ? roles[0] : t(`roles.${roles[0]}`)}
+                                        {translateRoleName(roles[0], t)}
                                     </span>
                                 )}
                             </span>
@@ -136,7 +137,7 @@ export default function AppHeader({ onMenuClick, onToggleSidebar, sidebarCollaps
                                                 key={role}
                                                 className="rounded-md border border-[color:var(--app-border)] bg-[color:var(--app-surface)] px-2 py-0.5 text-xs text-[color:var(--app-muted-foreground)]"
                                             >
-                                                {t(`roles.${role}`) === `roles.${role}` ? role : t(`roles.${role}`)}
+                                                {translateRoleName(role, t)}
                                             </span>
                                         ))}
                                     </div>

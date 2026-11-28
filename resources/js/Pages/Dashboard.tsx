@@ -190,12 +190,12 @@ export default function Dashboard({
                         icon={dashboardIcon('M12 7v5m0 4h.01M5.8 19h12.4c1.1 0 1.8-1.2 1.3-2.15L13.3 6.2c-.55-1-1.95-1-2.5 0L4.5 16.85C4 17.8 4.7 19 5.8 19Z')}
                     />
                     <MetricCard
-                        label="Open complaints"
+                        label={t('dashboard.open_complaints')}
                         value={metrics.open_complaints}
                         icon={dashboardIcon('M6.5 6.5h11A1.5 1.5 0 0 1 19 8v8a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 16V8a1.5 1.5 0 0 1 1.5-1.5Zm2.5 3h6m-6 3h6')}
                     />
                     <MetricCard
-                        label="Escalated complaints"
+                        label={t('dashboard.escalated_complaints')}
                         value={metrics.escalated_complaints}
                         icon={dashboardIcon('M12 6v12m0-12 4 4m-4-4-4 4')}
                     />
@@ -276,7 +276,7 @@ export default function Dashboard({
                             <MiniStat label={t('dashboard.metrics.judgments_this_month')} value={metrics.judgments_recorded_this_month} />
                             <MiniStat label={t('dashboard.metrics.closed_this_month')} value={metrics.closed_matters_this_month} />
                             <MiniStat label={t('dashboard.metrics.monthly_advisory')} value={metrics.monthly_completions.advisory} />
-                            <MiniStat label="Monthly complaints resolved" value={metrics.monthly_completions.complaints} />
+                            <MiniStat label={t('dashboard.monthly_complaints_resolved')} value={metrics.monthly_completions.complaints} />
                         </div>
                     </SurfaceCard>
 
@@ -429,8 +429,8 @@ export default function Dashboard({
                         />
 
                         <MatterList
-                            title="Recent Complaints"
-                            emptyLabel="No recent complaints"
+                            title={t('dashboard.recent_complaints')}
+                            emptyLabel={t('dashboard.no_recent_complaints')}
                             href={canViewComplaints ? route('complaints.index') : undefined}
                             hrefLabel={canViewComplaints ? t('common.view_all') : undefined}
                             items={recent_complaints.map((item) => ({

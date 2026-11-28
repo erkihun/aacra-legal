@@ -176,7 +176,7 @@ function ToastViewport({ toasts, onDismiss }: { toasts: ToastItem[]; onDismiss: 
                                 type="button"
                                 onClick={() => onDismiss(toast.id)}
                                 className="focus-ring rounded-full p-1 text-current/70 transition hover:bg-black/5 hover:text-current dark:hover:bg-white/10"
-                                aria-label="Dismiss notification"
+                                aria-label={document.documentElement.lang === 'am' ? 'ማሳወቂያውን ይዝጉ' : 'Dismiss notification'}
                             >
                                 <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8">
                                     <path d="m6 6 12 12M18 6 6 18" strokeLinecap="round" strokeLinejoin="round" />

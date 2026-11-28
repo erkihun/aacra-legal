@@ -13,7 +13,7 @@ return [
     ],
     'users.create' => [
         'en' => 'Allows the user to create new user accounts.',
-        'am' => 'ተጠቃሚው አዲስ የተጠቃሚ መለያዎችን እንዲፈጥር ያስችለዋል።',
+        'am' => 'ተጠቃሚው አዲስ የተጠቃሚ መለያዎችን እንዲመዘግብ ያስችለዋል።',
     ],
     'users.update' => [
         'en' => 'Allows the user to update existing user accounts.',
@@ -21,7 +21,7 @@ return [
     ],
     'users.ban' => [
         'en' => 'Allows the user to deactivate or reactivate user accounts.',
-        'am' => 'ተጠቃሚው የተጠቃሚ መለያዎችን እንዲያግድ ወይም እንደገና እንዲያነቃ ያስችለዋል።',
+        'am' => 'ተጠቃሚው የተጠቃሚ መለያዎችን እንዲያግድ ወይም እንደገና ንቁ እንዲያደርግ ያስችለዋል።',
     ],
     'users.delete' => [
         'en' => 'Allows the user to delete user accounts.',
@@ -33,7 +33,7 @@ return [
     ],
     'departments.view' => [
         'en' => 'Allows the user to view department records.',
-        'am' => 'ተጠቃሚው የሥራ ክፍል መዝገቦችን እንዲያይ ያስችለዋል።',
+        'am' => 'ተጠቃሚው የሥራ ክፍል መረጃዎችን እንዲያይ ያስችለዋል።',
     ],
     'departments.manage' => [
         'en' => 'Allows the user to create, update, and delete departments.',
@@ -41,7 +41,7 @@ return [
     ],
     'branches.view' => [
         'en' => 'Allows the user to view branch records.',
-        'am' => 'ተጠቃሚው የቅርንጫፍ መዝገቦችን እንዲያይ ያስችለዋል።',
+        'am' => 'ተጠቃሚው የቅርንጫፍ መረጃዎችን እንዲያይ ያስችለዋል።',
     ],
     'branches.create' => [
         'en' => 'Allows the user to create new branches.',
@@ -57,7 +57,7 @@ return [
     ],
     'teams.view' => [
         'en' => 'Allows the user to view team records.',
-        'am' => 'ተጠቃሚው የቡድን መዝገቦችን እንዲያይ ያስችለዋል።',
+        'am' => 'ተጠቃሚው የቡድን መረጃዎችን እንዲያይ ያስችለዋል።',
     ],
     'teams.manage' => [
         'en' => 'Allows the user to create, update, and delete teams.',
@@ -65,7 +65,7 @@ return [
     ],
     'advisory-categories.view' => [
         'en' => 'Allows the user to view advisory category records.',
-        'am' => 'ተጠቃሚው የሕግ ምክር ምድብ መዝገቦችን እንዲያይ ያስችለዋል።',
+        'am' => 'ተጠቃሚው የሕግ ምክር ምድብ መረጃዎችን እንዲያይ ያስችለዋል።',
     ],
     'advisory-categories.manage' => [
         'en' => 'Allows the user to create, update, and delete advisory categories.',
@@ -73,7 +73,7 @@ return [
     ],
     'complaint-categories.view' => [
         'en' => 'Allows the user to view complaint category records.',
-        'am' => 'ተጠቃሚው የቅሬታ ምድብ መዝገቦችን እንዲያይ ያስችለዋል።',
+        'am' => 'ተጠቃሚው የቅሬታ ዓይነት መረጃዎችን እንዲያይ ያስችለዋል።',
     ],
     'complaint-categories.manage' => [
         'en' => 'Allows the user to create, update, and delete complaint categories.',
@@ -81,19 +81,19 @@ return [
     ],
     'courts.view' => [
         'en' => 'Allows the user to view court records.',
-        'am' => 'ተጠቃሚው የፍርድ ቤት መዝገቦችን እንዲያይ ያስችለዋል።',
+        'am' => 'ተጠቃሚው የፍርድ ቤቶችን መረጃ እንዲያይ ያስችለዋል።',
     ],
     'courts.manage' => [
         'en' => 'Allows the user to create, update, and delete court records.',
-        'am' => 'ተጠቃሚው የፍርድ ቤት መዝገቦችን እንዲፈጥር፣ እንዲያሻሽል እና እንዲሰርዝ ያስችለዋል።',
+        'am' => 'ተጠቃሚው የፍርድ ቤቶችን መረጃ እንዲመዘግብ፣ እንዲያሻሽል እና እንዲሰርዝ ያስችለዋል።',
     ],
     'legal-case-types.view' => [
         'en' => 'Allows the user to view legal case type records.',
-        'am' => 'ተጠቃሚው የፍርድ ጉዳይ አይነት መዝገቦችን እንዲያይ ያስችለዋል።',
+        'am' => 'ተጠቃሚው የጉዳይ ዓይነት መረጃዎችን እንዲያይ ያስችለዋል።',
     ],
     'legal-case-types.manage' => [
         'en' => 'Allows the user to create, update, and delete legal case types.',
-        'am' => 'ተጠቃሚው የፍርድ ጉዳይ አይነቶችን እንዲፈጥር፣ እንዲያሻሽል እና እንዲሰርዝ ያስችለዋል።',
+        'am' => 'ተጠቃሚው የጉዳይ ዓይነቶችን እንዲፈጥር፣ እንዲያሻሽል እና እንዲሰርዝ ያስችለዋል።',
     ],
     'letter_templates.view' => [
         'en' => 'Allows the user to view letter templates.',
@@ -113,7 +113,7 @@ return [
     ],
     'letter_templates.preview' => [
         'en' => 'Allows the user to preview letter templates before use.',
-        'am' => 'ተጠቃሚው የደብዳቤ አብነቶችን ከመጠቀሙ በፊት እንዲቀይቅ ያስችለዋል።',
+        'am' => 'ተጠቃሚው የደብዳቤ አብነቶችን ከመጠቀሙ በፊት በቅድመ ዕይታ እንዲመለከት ያስችለዋል።',
     ],
     'letter_templates.print' => [
         'en' => 'Allows the user to print letter templates.',
@@ -121,7 +121,7 @@ return [
     ],
     'letters.view' => [
         'en' => 'Allows the user to view letter records.',
-        'am' => 'ተጠቃሚው የደብዳቤ መዝገቦችን እንዲያይ ያስችለዋል።',
+        'am' => 'ተጠቃሚው የደብዳቤ መረጃዎችን እንዲያይ ያስችለዋል።',
     ],
     'letters.create' => [
         'en' => 'Allows the user to create new letters.',
@@ -137,7 +137,7 @@ return [
     ],
     'letters.preview' => [
         'en' => 'Allows the user to preview letters before printing or approval.',
-        'am' => 'ተጠቃሚው ደብዳቤዎችን ከማተም ወይም ከማጽደቅ በፊት እንዲቀይቅ ያስችለዋል።',
+        'am' => 'ተጠቃሚው ደብዳቤዎችን ከማተሙ ወይም ከማጽደቁ በፊት በቅድመ ዕይታ እንዲመለከት ያስችለዋል።',
     ],
     'letters.print' => [
         'en' => 'Allows the user to print letters.',
@@ -145,7 +145,7 @@ return [
     ],
     'letters.approve' => [
         'en' => 'Allows the user to approve letters for release.',
-        'am' => 'ተጠቃሚው ደብዳቤዎችን ለመልቀቅ እንዲያጽድቅ ያስችለዋል።',
+        'am' => 'ተጠቃሚው ደብዳቤዎች እንዲወጡ እንዲያጸድቅ ያስችለዋል።',
     ],
     'advisory-requests.view' => [
         'en' => 'Allows the user to view advisory request records.',
@@ -161,7 +161,7 @@ return [
     ],
     'advisory-requests.assign' => [
         'en' => 'Allows the user to assign advisory requests within the workflow.',
-        'am' => 'ተጠቃሚው የሕግ ምክር ጥያቄዎችን በሂደቱ ውስጥ እንዲመድብ ያስችለዋል።',
+        'am' => 'ተጠቃሚው የሕግ ምክር ጥያቄዎችን በሥራ ሂደቱ ውስጥ እንዲመድብ ያስችለዋል።',
     ],
     'advisory-requests.respond' => [
         'en' => 'Allows the user to record responses for advisory requests.',
@@ -173,27 +173,27 @@ return [
     ],
     'legal-cases.view' => [
         'en' => 'Allows the user to view legal case records.',
-        'am' => 'ተጠቃሚው የፍርድ ጉዳይ መዝገቦችን እንዲያይ ያስችለዋል።',
+        'am' => 'ተጠቃሚው የፍርድ ቤት ጉዳይ መዝገቦችን እንዲያይ ያስችለዋል።',
     ],
     'legal-cases.create' => [
         'en' => 'Allows the user to register new legal cases.',
-        'am' => 'ተጠቃሚው አዲስ የፍርድ ጉዳዮችን እንዲመዘግብ ያስችለዋል።',
+        'am' => 'ተጠቃሚው አዲስ የፍርድ ቤት ጉዳዮችን እንዲመዘግብ ያስችለዋል።',
     ],
     'legal-cases.review' => [
         'en' => 'Allows the user to review legal cases at the director stage.',
-        'am' => 'ተጠቃሚው የፍርድ ጉዳዮችን በዳይሬክተር ደረጃ እንዲገምግም ያስችለዋል።',
+        'am' => 'ተጠቃሚው የፍርድ ቤት ጉዳዮችን በዳይሬክተር ደረጃ እንዲገምግም ያስችለዋል።',
     ],
     'legal-cases.assign' => [
         'en' => 'Allows the user to assign legal cases within the workflow.',
-        'am' => 'ተጠቃሚው የፍርድ ጉዳዮችን በሂደቱ ውስጥ እንዲመድብ ያስችለዋል።',
+        'am' => 'ተጠቃሚው የፍርድ ቤት ጉዳዮችን በሥራ ሂደቱ ውስጥ እንዲመድብ ያስችለዋል።',
     ],
     'legal-cases.update' => [
         'en' => 'Allows the user to update legal case records.',
-        'am' => 'ተጠቃሚው የፍርድ ጉዳይ መዝገቦችን እንዲያሻሽል ያስችለዋል።',
+        'am' => 'ተጠቃሚው የፍርድ ቤት ጉዳይ መዝገቦችን እንዲያሻሽል ያስችለዋል።',
     ],
     'legal-cases.close' => [
         'en' => 'Allows the user to close legal cases.',
-        'am' => 'ተጠቃሚው የፍርድ ጉዳዮችን እንዲዘጋ ያስችለዋል።',
+        'am' => 'ተጠቃሚው የፍርድ ቤት ጉዳዮችን እንዲዘጋ ያስችለዋል።',
     ],
     'attachments.view' => [
         'en' => 'Allows the user to view attachments linked to records.',
@@ -201,7 +201,7 @@ return [
     ],
     'attachments.create' => [
         'en' => 'Allows the user to upload and attach files to records.',
-        'am' => 'ተጠቃሚው ፋይሎችን እንዲጭን እና ከመዝገቦች ጋር እንዲያያዝ ያስችለዋል።',
+        'am' => 'ተጠቃሚው ፋይሎችን እንዲጭን እና ከመዝገቦች ጋር እንዲያያይዝ ያስችለዋል።',
     ],
     'attachments.delete' => [
         'en' => 'Allows the user to delete attachments from records.',
@@ -221,7 +221,7 @@ return [
     ],
     'audit-logs.view' => [
         'en' => 'Allows the user to view audit log entries.',
-        'am' => 'ተጠቃሚው የኦዲት መዝገብ ግቤቶችን እንዲያይ ያስችለዋል።',
+        'am' => 'ተጠቃሚው የኦዲት መዝገብ መረጃዎችን እንዲያይ ያስችለዋል።',
     ],
     'settings.manage' => [
         'en' => 'Allows the user to update system settings.',
@@ -229,15 +229,15 @@ return [
     ],
     'public-posts.view' => [
         'en' => 'Allows the user to view public post management records.',
-        'am' => 'ተጠቃሚው የህዝብ ልጥፍ አስተዳደር መዝገቦችን እንዲያይ ያስችለዋል።',
+        'am' => 'ተጠቃሚው ለሕዝብ የሚወጡ ጽሑፎችን የአስተዳደር መረጃ እንዲያይ ያስችለዋል።',
     ],
     'public-posts.manage' => [
         'en' => 'Allows the user to create, update, publish, and delete public posts.',
-        'am' => 'ተጠቃሚው የህዝብ ልጥፎችን እንዲፈጥር፣ እንዲያሻሽል፣ እንዲያትም እና እንዲሰርዝ ያስችለዋል።',
+        'am' => 'ተጠቃሚው ለሕዝብ የሚወጡ ጽሑፎችን እንዲያዘጋጅ፣ እንዲያሻሽል፣ ይፋ እንዲያደርግ እና እንዲሰርዝ ያስችለዋል።',
     ],
     'reports.export' => [
         'en' => 'Allows the user to export reports to external files.',
-        'am' => 'ተጠቃሚው ሪፖርቶችን ወደ ውጭ ፋይሎች እንዲያወጣ ያስችለዋል።',
+        'am' => 'ተጠቃሚው ሪፖርቶችን በፋይል ወደ ውጭ እንዲልክ ያስችለዋል።',
     ],
     'users.assign_roles' => [
         'en' => 'Allows the user to assign roles to user accounts.',
@@ -245,15 +245,15 @@ return [
     ],
     'references.view' => [
         'en' => 'Allows the user to view shared reference data.',
-        'am' => 'ተጠቃሚው የተጋራ መሠረታዊ መረጃዎችን እንዲያይ ያስችለዋል።',
+        'am' => 'ተጠቃሚው የጋራ መሠረታዊ መረጃዎችን እንዲያይ ያስችለዋል።',
     ],
     'references.manage' => [
         'en' => 'Allows the user to manage shared reference data.',
-        'am' => 'ተጠቃሚው የተጋራ መሠረታዊ መረጃዎችን እንዲያስተዳድር ያስችለዋል።',
+        'am' => 'ተጠቃሚው የጋራ መሠረታዊ መረጃዎችን እንዲያስተዳድር ያስችለዋል።',
     ],
     'advisory.view_any' => [
         'en' => 'Allows the user to view advisory records within their authorized scope.',
-        'am' => 'ተጠቃሚው በተፈቀደለት ክልል ውስጥ የሕግ ምክር መዝገቦችን እንዲያይ ያስችለዋል።',
+        'am' => 'ተጠቃሚው በተፈቀደለት የሥልጣን ወሰን ውስጥ የሕግ ምክር መዝገቦችን እንዲያይ ያስችለዋል።',
     ],
     'advisory.view_own' => [
         'en' => 'Allows the user to view their own advisory requests.',
@@ -265,7 +265,7 @@ return [
     ],
     'advisory.submit' => [
         'en' => 'Allows the user to submit advisory requests into the workflow.',
-        'am' => 'ተጠቃሚው የሕግ ምክር ጥያቄዎችን ወደ ሂደቱ እንዲያስገባ ያስችለዋል።',
+        'am' => 'ተጠቃሚው የሕግ ምክር ጥያቄዎችን ለሥራ ሂደቱ እንዲያቀርብ ያስችለዋል።',
     ],
     'advisory.review' => [
         'en' => 'Allows the user to review advisory requests.',
@@ -285,31 +285,31 @@ return [
     ],
     'advisory.comment' => [
         'en' => 'Allows the user to add comments to advisory records.',
-        'am' => 'ተጠቃሚው በሕግ ምክር መዝገቦች ላይ አስተያየት እንዲያክል ያስችለዋል።',
+        'am' => 'ተጠቃሚው በሕግ ምክር መዝገቦች ላይ አስተያየት እንዲጨምር ያስችለዋል።',
     ],
     'advisory.attach' => [
         'en' => 'Allows the user to attach files to advisory records.',
-        'am' => 'ተጠቃሚው ፋይሎችን ከሕግ ምክር መዝገቦች ጋር እንዲያያዝ ያስችለዋል።',
+        'am' => 'ተጠቃሚው ፋይሎችን ከሕግ ምክር መዝገቦች ጋር እንዲያያይዝ ያስችለዋል።',
     ],
     'advisory.export' => [
         'en' => 'Allows the user to export advisory data.',
-        'am' => 'ተጠቃሚው የሕግ ምክር መረጃን እንዲያወጣ ያስችለዋል።',
+        'am' => 'ተጠቃሚው የሕግ ምክር መረጃን ወደ ውጭ እንዲልክ ያስችለዋል።',
     ],
     'cases.view_any' => [
         'en' => 'Allows the user to view case records within their authorized scope.',
-        'am' => 'ተጠቃሚው በተፈቀደለት ክልል ውስጥ የጉዳይ መዝገቦችን እንዲያይ ያስችለዋል።',
+        'am' => 'ተጠቃሚው በተፈቀደለት የሥልጣን ወሰን ውስጥ የጉዳይ መዝገቦችን እንዲያይ ያስችለዋል።',
     ],
     'cases.view_own' => [
         'en' => 'Allows the user to view cases assigned to them.',
-        'am' => 'ተጠቃሚው ለእሱ የተመደቡ ጉዳዮችን እንዲያይ ያስችለዋል።',
+        'am' => 'ተጠቃሚው ለራሱ የተመደቡ ጉዳዮችን እንዲያይ ያስችለዋል።',
     ],
     'cases.create' => [
         'en' => 'Allows the user to register new court cases.',
-        'am' => 'ተጠቃሚው አዲስ የፍርድ ጉዳዮችን እንዲመዘግብ ያስችለዋል።',
+        'am' => 'ተጠቃሚው አዲስ የፍርድ ቤት ጉዳዮችን እንዲመዘግብ ያስችለዋል።',
     ],
     'cases.review' => [
         'en' => 'Allows the user to review court cases.',
-        'am' => 'ተጠቃሚው የፍርድ ጉዳዮችን እንዲገምግም ያስችለዋል።',
+        'am' => 'ተጠቃሚው የፍርድ ቤት ጉዳዮችን እንዲገምግም ያስችለዋል።',
     ],
     'cases.assign_team_leader' => [
         'en' => 'Allows the user to assign cases to team leaders.',
@@ -321,31 +321,31 @@ return [
     ],
     'cases.record_hearing' => [
         'en' => 'Allows the user to record and update hearing information.',
-        'am' => 'ተጠቃሚው የችሎት መረጃን እንዲመዘግብ እና እንዲያዘምን ያስችለዋል።',
+        'am' => 'ተጠቃሚው የችሎት መረጃን እንዲመዘግብ እና እንዲያሻሽል ያስችለዋል።',
     ],
     'cases.close' => [
         'en' => 'Allows the user to close court cases.',
-        'am' => 'ተጠቃሚው የፍርድ ጉዳዮችን እንዲዘጋ ያስችለዋል።',
+        'am' => 'ተጠቃሚው የፍርድ ቤት ጉዳዮችን እንዲዘጋ ያስችለዋል።',
     ],
     'cases.reopen' => [
         'en' => 'Allows the user to reopen closed court cases.',
-        'am' => 'ተጠቃሚው የተዘጉ የፍርድ ጉዳዮችን እንደገና እንዲከፍት ያስችለዋል።',
+        'am' => 'ተጠቃሚው የተዘጉ የፍርድ ቤት ጉዳዮችን እንደገና እንዲከፍት ያስችለዋል።',
     ],
     'case-reopen' => [
         'en' => 'Allows the user to reopen closed court cases through the legacy reopen permission path.',
-        'am' => 'ተጠቃሚው የተዘጉ የፍርድ ጉዳዮችን በነባሩ የመክፈቻ ፈቃድ መንገድ እንደገና እንዲከፍት ያስችለዋል።',
+        'am' => 'ተጠቃሚው የተዘጉ የፍርድ ቤት ጉዳዮችን በቀድሞው የመክፈቻ ፈቃድ አማካይነት እንደገና እንዲከፍት ያስችለዋል።',
     ],
     'cases.comment' => [
         'en' => 'Allows the user to add comments to case records.',
-        'am' => 'ተጠቃሚው በጉዳይ መዝገቦች ላይ አስተያየት እንዲያክል ያስችለዋል።',
+        'am' => 'ተጠቃሚው በጉዳይ መዝገቦች ላይ አስተያየት እንዲጨምር ያስችለዋል።',
     ],
     'cases.attach' => [
         'en' => 'Allows the user to attach files to case records.',
-        'am' => 'ተጠቃሚው ፋይሎችን ከጉዳይ መዝገቦች ጋር እንዲያያዝ ያስችለዋል።',
+        'am' => 'ተጠቃሚው ፋይሎችን ከጉዳይ መዝገቦች ጋር እንዲያያይዝ ያስችለዋል።',
     ],
     'cases.export' => [
         'en' => 'Allows the user to export case data.',
-        'am' => 'ተጠቃሚው የጉዳይ መረጃን እንዲያወጣ ያስችለዋል።',
+        'am' => 'ተጠቃሚው የጉዳይ መረጃን ወደ ውጭ እንዲልክ ያስችለዋል።',
     ],
     'audit.view' => [
         'en' => 'Allows the user to view audit information and oversight summaries.',
@@ -353,7 +353,7 @@ return [
     ],
     'complaints.view' => [
         'en' => 'Allows the user to open complaint records that fall within their authorized scope.',
-        'am' => 'ተጠቃሚው በተፈቀደለት ክልል ውስጥ ያሉ የቅሬታ መዝገቦችን እንዲከፍት ያስችለዋል።',
+        'am' => 'ተጠቃሚው በተፈቀደለት የሥልጣን ወሰን ውስጥ ያሉ የቅሬታ መዝገቦችን እንዲከፍት ያስችለዋል።',
     ],
     'complaints.create' => [
         'en' => 'Allows the user to create new complaint records.',
@@ -365,15 +365,15 @@ return [
     ],
     'complaints.view_department' => [
         'en' => 'Allows the user to view complaints assigned to their department.',
-        'am' => 'ተጠቃሚው ለመሥሪያ ክፍሉ የተመደቡ ቅሬታዎችን እንዲያይ ያስችለዋል።',
+        'am' => 'ተጠቃሚው ለሥራ ክፍሉ የተመደቡ ቅሬታዎችን እንዲያይ ያስችለዋል።',
     ],
     'complaints.respond_department' => [
         'en' => 'Allows the user to record a department response for complaints.',
-        'am' => 'ተጠቃሚው ለቅሬታዎች የመሥሪያ ክፍል ምላሽ እንዲመዘግብ ያስችለዋል።',
+        'am' => 'ተጠቃሚው ለቅሬታዎች የሥራ ክፍል ምላሽ እንዲመዘግብ ያስችለዋል።',
     ],
     'complaints.forward_to_committee' => [
         'en' => 'Allows the user to forward complaints to the committee workflow.',
-        'am' => 'ተጠቃሚው ቅሬታዎችን ወደ ኮሚቴ ሂደት እንዲያስተላልፍ ያስችለዋል።',
+        'am' => 'ተጠቃሚው ቅሬታዎችን ወደ ኮሚቴ የሥራ ሂደት እንዲያስተላልፍ ያስችለዋል።',
     ],
     'complaints.committee.review' => [
         'en' => 'Allows the user to review complaints at the committee stage.',
@@ -385,7 +385,7 @@ return [
     ],
     'complaints.settings.manage' => [
         'en' => 'Allows the user to update complaint workflow settings.',
-        'am' => 'ተጠቃሚው የቅሬታ ሂደት ቅንብሮችን እንዲያሻሽል ያስችለዋል።',
+        'am' => 'ተጠቃሚው የቅሬታ የሥራ ሂደት ቅንብሮችን እንዲያሻሽል ያስችለዋል።',
     ],
     'complaints.reports.view' => [
         'en' => 'Allows the user to view complaint reports and summaries.',
@@ -393,7 +393,7 @@ return [
     ],
     'complaints.view_all' => [
         'en' => 'Allows the user to view complaint records across all scopes.',
-        'am' => 'ተጠቃሚው በሁሉም ክልሎች ያሉ የቅሬታ መዝገቦችን እንዲያይ ያስችለዋል።',
+        'am' => 'ተጠቃሚው በሁሉም የሥልጣን ወሰኖች ያሉ የቅሬታ መዝገቦችን እንዲያይ ያስችለዋል።',
     ],
     'complaints.attachments.manage' => [
         'en' => 'Allows the user to manage attachments on complaint records.',

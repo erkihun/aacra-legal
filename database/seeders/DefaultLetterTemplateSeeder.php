@@ -101,7 +101,7 @@ class DefaultLetterTemplateSeeder extends Seeder
             ),
             'salutation_template' => $this->valueOrDefault(
                 $template?->salutation_template ?? null,
-                '<p>እንደሚመለከተው፣</p>',
+                '<p>ለሚመለከተው ሁሉ፦</p>',
             ),
             'body_content' => $this->valueOrDefault(
                 $template?->body_content ?? null,
@@ -109,7 +109,7 @@ class DefaultLetterTemplateSeeder extends Seeder
             ),
             'closing_content' => $this->valueOrDefault(
                 $template?->closing_content ?? null,
-                '<p>ከአክብሮት ጋር፣</p>',
+                '<p>ከሰላምታ ጋር</p>',
             ),
             'signature_block_content' => $this->valueOrDefault(
                 $template?->signature_block_content ?? null,

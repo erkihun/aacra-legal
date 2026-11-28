@@ -119,7 +119,7 @@ export default function RequesterLayout({
                             type="button"
                             onClick={() => setMobileOpen(!mobileOpen)}
                             className="flex h-9 w-9 items-center justify-center rounded-md text-[color:var(--app-muted-foreground)] hover:bg-[color:var(--app-surface-muted)] md:hidden"
-                            aria-label="Toggle menu"
+                            aria-label={t('navigation.toggle_menu')}
                         >
                             <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2">
                                 {mobileOpen

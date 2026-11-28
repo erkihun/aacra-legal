@@ -1,5 +1,6 @@
 import { ChevronRight } from '@/Components/NavIcons';
 import { cn } from '@/lib/cn';
+import { useI18n } from '@/lib/i18n';
 import { Link } from '@inertiajs/react';
 
 export type BreadcrumbItem = {
@@ -12,6 +13,8 @@ export type BreadcrumbItem = {
  * full trail is read out (sr-only) and shown from `sm` up.
  */
 export default function Breadcrumbs({ items, className }: { items: BreadcrumbItem[]; className?: string }) {
+    const { t } = useI18n();
+
     if (items.length < 2) {
         return null;
     }
@@ -20,7 +23,7 @@ export default function Breadcrumbs({ items, className }: { items: BreadcrumbIte
     const parentClass = 'inline-flex max-w-full items-center gap-1 rounded-sm font-medium text-[color:var(--app-foreground)] sm:hidden';
 
     return (
-        <nav aria-label="Breadcrumb" className={cn('min-w-0 overflow-x-auto text-xs text-[color:var(--app-muted-foreground)]', className)}>
+        <nav aria-label={t('navigation.breadcrumb')} className={cn('min-w-0 overflow-x-auto text-xs text-[color:var(--app-muted-foreground)]', className)}>
             {parent.href ? (
                 <Link href={parent.href} className={`${parentClass} transition-colors hover:text-primary`} aria-hidden="true" tabIndex={-1}>
                     <ChevronRight className="h-3 w-3 shrink-0 rotate-180 opacity-60 rtl:rotate-0" aria-hidden="true" />

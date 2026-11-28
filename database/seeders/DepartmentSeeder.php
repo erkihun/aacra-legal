@@ -31,12 +31,12 @@ class DepartmentSeeder extends Seeder
     private function departments(): array
     {
         return [
-            ['code' => 'EXEC', 'name_en' => 'Executive Office', 'name_am' => 'የአስፈፃሚ ቢሮ'],
-            ['code' => 'FIN', 'name_en' => 'Finance Department', 'name_am' => 'የፋይናንስ መምሪያ'],
-            ['code' => 'HR', 'name_en' => 'Human Resources', 'name_am' => 'የሰው ኃይል መምሪያ'],
-            ['code' => 'PROC', 'name_en' => 'Procurement Department', 'name_am' => 'የግዥ መምሪያ'],
-            ['code' => 'ICT', 'name_en' => 'ICT Department', 'name_am' => 'የአይሲቲ መምሪያ'],
-            ['code' => 'LEG', 'name_en' => 'Legal Department', 'name_am' => 'የሕግ መምሪያ'],
+            ['code' => 'EXEC', 'name_en' => 'Executive Office', 'name_am' => 'የዋና ሥራ አስፈጻሚ ጽሕፈት ቤት'],
+            ['code' => 'FIN', 'name_en' => 'Finance Department', 'name_am' => 'የፋይናንስ ዳይሬክቶሬት'],
+            ['code' => 'HR', 'name_en' => 'Human Resources', 'name_am' => 'የሰው ሀብት ልማት ዳይሬክቶሬት'],
+            ['code' => 'PROC', 'name_en' => 'Procurement Department', 'name_am' => 'የግዥ ዳይሬክቶሬት'],
+            ['code' => 'ICT', 'name_en' => 'ICT Department', 'name_am' => 'የኢንፎርሜሽን ኮሙኒኬሽን ቴክኖሎጂ ዳይሬክቶሬት'],
+            ['code' => 'LEG', 'name_en' => 'Legal Department', 'name_am' => 'የሕግ ጉዳዮች ዳይሬክቶሬት'],
         ];
     }
 }

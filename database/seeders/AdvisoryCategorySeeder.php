@@ -25,10 +25,10 @@ class AdvisoryCategorySeeder extends Seeder
     private function categories(): array
     {
         return [
-            ['code' => 'HR-POL', 'name_en' => 'HR Policy', 'name_am' => 'የሰው ኃይል ፖሊሲ'],
+            ['code' => 'HR-POL', 'name_en' => 'HR Policy', 'name_am' => 'የሰው ሀብት ፖሊሲ'],
             ['code' => 'PROC-CON', 'name_en' => 'Procurement Contract', 'name_am' => 'የግዥ ውል'],
             ['code' => 'COMP', 'name_en' => 'Compliance', 'name_am' => 'ተገዢነት'],
-            ['code' => 'EMP', 'name_en' => 'Employment Matter', 'name_am' => 'የሥራ ግንኙነት ጉዳይ'],
+            ['code' => 'EMP', 'name_en' => 'Employment Matter', 'name_am' => 'የቅጥርና የሥራ ግንኙነት ጉዳይ'],
         ];
     }
 }

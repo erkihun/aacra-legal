@@ -28,7 +28,7 @@ class LegalCaseTypeSeeder extends Seeder
             ['code' => 'LAB', 'name_en' => 'Labor Dispute', 'name_am' => 'የሥራ ክርክር'],
             ['code' => 'CIV', 'name_en' => 'Civil Claim', 'name_am' => 'የፍትሐ ብሔር ክስ'],
             ['code' => 'ADM', 'name_en' => 'Administrative Case', 'name_am' => 'የአስተዳደር ጉዳይ'],
-            ['code' => 'TAX', 'name_en' => 'Tax Appeal', 'name_am' => 'የታክስ አቤቱታ'],
+            ['code' => 'TAX', 'name_en' => 'Tax Appeal', 'name_am' => 'የግብር ይግባኝ'],
         ];
     }
 }

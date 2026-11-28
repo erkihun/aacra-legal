@@ -99,7 +99,7 @@ class PermissionManagementController extends Controller
 
         return $catalog[$permission] ?? [
             'en' => 'Description not configured.',
-            'am' => 'መግለጫው አልተዋቀረም።',
+            'am' => 'መግለጫ አልተዘጋጀም።',
         ];
     }
 
