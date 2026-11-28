@@ -1,4 +1,13 @@
-import { darkThemeVariant, hoverVariant, readableForeground } from '@/lib/brandColor';
+import { useEffect } from 'react';
+import { darkThemeVariant, hoverVariant, isLight, readableForeground, sidebarAccent } from '@/lib/brandColor';
+
+/** EUISIS interface style presets (resources/css/ui-styles.css); swiss is the base tokens. */
+export const UI_STYLES = ['swiss', 'classic', 'soft', 'contrast'] as const;
+export type UiStyle = (typeof UI_STYLES)[number];
+
+export const SIDEBAR_DEFAULT = '#ffffff';
+/** The dark sidebar a light colour gives way to in the dark theme. */
+const SIDEBAR_DARK = '#0b1020';
 
 /** The EUISIS brand defaults: institutional navy, its secondary, and the signal red. */
 export const BRAND_DEFAULTS = {
@@ -41,6 +50,12 @@ const ROOT_PROPERTIES = [
     '--primary',
     '--secondary',
     '--accent',
+    '--sidebar-bg-light',
+    '--sidebar-bg-dark',
+    '--sidebar-fg-light',
+    '--sidebar-fg-dark',
+    '--sidebar-accent-light',
+    '--sidebar-accent-dark',
 ] as const;
 
 /**
@@ -48,7 +63,13 @@ const ROOT_PROPERTIES = [
  * variants of the primary, never `--color-primary` itself, so the `.dark`
  * rule in the stylesheet still picks the lighter variant.
  */
-export function applyBrandColors(appearance?: { primary_color?: string | null; secondary_color?: string | null; accent_color?: string | null }) {
+export function applyBrandColors(appearance?: {
+    primary_color?: string | null;
+    secondary_color?: string | null;
+    accent_color?: string | null;
+    sidebar_color?: string | null;
+    ui_style?: string | null;
+}) {
     if (typeof document === 'undefined') {
         return;
     }
@@ -70,4 +91,41 @@ export function applyBrandColors(appearance?: { primary_color?: string | null; s
     root.setProperty('--color-secondary', secondary);
     root.setProperty('--color-accent-strong', accent);
     root.setProperty('--color-accent-soft', darkThemeVariant(accent));
+
+    /*
+     * Sidebar surface, per theme, as EUISIS's AuthenticatedLayout writes it.
+     * Light mode uses the configured colour as chosen. Dark mode only honours
+     * it when it is already dark — a white sidebar beside a dark page is not a
+     * look anyone picks on purpose. Text, icons and the selected item follow
+     * whichever background is in play.
+     */
+    const sidebar = /^#[0-9a-f]{6}$/i.test((appearance?.sidebar_color ?? '').trim()) ? appearance!.sidebar_color!.trim() : SIDEBAR_DEFAULT;
+    const sidebarDark = isLight(sidebar) ? SIDEBAR_DARK : sidebar;
+    root.setProperty('--sidebar-bg-light', sidebar);
+    root.setProperty('--sidebar-bg-dark', sidebarDark);
+    root.setProperty('--sidebar-fg-light', readableForeground(sidebar));
+    root.setProperty('--sidebar-fg-dark', readableForeground(sidebarDark));
+    root.setProperty('--sidebar-accent-light', sidebarAccent(primary, sidebar));
+    root.setProperty('--sidebar-accent-dark', sidebarAccent(darkThemeVariant(primary), sidebarDark));
+}
+
+export function resolveUiStyle(value?: string | null): UiStyle {
+    return UI_STYLES.includes(value as UiStyle) ? (value as UiStyle) : 'swiss';
+}
+
+/**
+ * Puts the organisation's interface style on <html> while a signed-in shell is
+ * mounted, and takes it off again when the shell goes (signing out lands on
+ * the public site, which keeps the base look), as EUISIS's layout does.
+ */
+export function useUiStyle(value?: string | null) {
+    const style = resolveUiStyle(value);
+
+    useEffect(() => {
+        const root = document.documentElement;
+        root.dataset.uiStyle = style;
+        return () => {
+            delete root.dataset.uiStyle;
+        };
+    }, [style]);
 }

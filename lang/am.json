@@ -1800,5 +1800,13 @@
     "requester.login_title": "የጠያቂ መግቢያ",
     "requester.login_description": "የሕግ ጥያቄዎችዎን ለማቅረብና ለመከታተል ይግቡ።",
     "requester.no_account": "የጠያቂ መለያ የለዎትም?",
-    "requester.create_account": "የጠያቂ መለያ ይፍጠሩ"
+    "requester.create_account": "የጠያቂ መለያ ይፍጠሩ",
+    "settings.fields.sidebar_color": "የጎን ምናሌ ቀለም",
+    "settings.fields.ui_style": "የገጽታ ዘይቤ",
+    "settings.hints.sidebar_color": "የአስተዳደር የጎን ምናሌ ዳራ። ጽሑፍና አዶዎች በራሳቸው ይስተካከላሉ፤ በጨለማ ገጽታ ፈዛዛ ቀለም በጥቁር ሰማያዊ ይተካል።",
+    "settings.hints.ui_style": "የአስተዳደር የስራ ቦታው አጠቃላይ ገጽታ። የብራንድ ቀለሞች በሁሉም ዘይቤዎች አይቀየሩም።",
+    "settings.options.ui_style_swiss": "ስዊስ — ጠፍጣፋ፣ ጥርት ያለ፣ ቀላል",
+    "settings.options.ui_style_classic": "ክላሲክ — ቀለም ያላቸው ካርዶች፣ ክብ ጠርዞች",
+    "settings.options.ui_style_soft": "ለስላሳ — ከፍ ያሉ ገጽታዎች፣ ለስላሳ ጥላዎች",
+    "settings.options.ui_style_contrast": "ከፍተኛ ንፅፅር — ጥቁር በነጭ ላይ፣ ደማቅ መስመሮች"
 }

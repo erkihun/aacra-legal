@@ -23,6 +23,9 @@ class SystemSettingsService
 {
     private const CACHE_KEY = 'system-settings.all';
 
+    /** Interface style presets (resources/css/ui-styles.css); "swiss" is the base look. */
+    public const UI_STYLES = ['swiss', 'classic', 'soft', 'contrast'];
+
     /**
      * @var array<string, array<int, string>>
      */
@@ -649,6 +652,8 @@ class SystemSettingsService
                 'accent_color' => '#d12908',
                 'button_style' => 'pill',
                 'card_radius' => 'soft',
+                'sidebar_color' => '#ffffff',
+                'ui_style' => 'swiss',
             ],
             SystemSettingGroup::PUBLIC_WEBSITE->value => [
                 ...$this->publicWebsiteDefaults(),
@@ -746,7 +751,7 @@ class SystemSettingsService
         }
 
         if ($group === SystemSettingGroup::APPEARANCE->value) {
-            foreach (['primary_color', 'secondary_color', 'accent_color'] as $colorField) {
+            foreach (['primary_color', 'secondary_color', 'accent_color', 'sidebar_color'] as $colorField) {
                 if (isset($values[$colorField])) {
                     $values[$colorField] = $this->normalizeHexColor((string) $values[$colorField], (string) ($currentValues[$colorField] ?? $this->defaults()[SystemSettingGroup::APPEARANCE->value][$colorField]));
                 }
@@ -931,6 +936,10 @@ class SystemSettingsService
             'card_radius' => in_array($appearance['card_radius'] ?? null, ['soft', 'rounded', 'square'], true)
                 ? $appearance['card_radius']
                 : $defaults['card_radius'],
+            'sidebar_color' => $this->normalizeHexColor((string) ($appearance['sidebar_color'] ?? $defaults['sidebar_color']), (string) $defaults['sidebar_color']),
+            'ui_style' => in_array($appearance['ui_style'] ?? null, self::UI_STYLES, true)
+                ? $appearance['ui_style']
+                : $defaults['ui_style'],
         ];
     }
 

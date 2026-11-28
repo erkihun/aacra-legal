@@ -59,6 +59,7 @@ type SettingsPageProps = {
     buttonStyleOptions: Array<{ value: string; label: string }>;
     cardRadiusOptions: Array<{ value: string; label: string }>;
     tableDensityOptions: Array<{ value: string; label: string }>;
+    uiStyleOptions?: Array<{ value: string; label: string }>;
 };
 
 type NavGroupKey = 'organization' | 'communication' | 'security';
@@ -102,6 +103,7 @@ export default function SystemSettingsIndex({
     buttonStyleOptions,
     cardRadiusOptions,
     tableDensityOptions,
+    uiStyleOptions = [],
 }: SettingsPageProps) {
     const { t } = useI18n();
 
@@ -193,6 +195,8 @@ export default function SystemSettingsIndex({
         accent_color: settingsGroups.appearance.accent_color ?? '#d12908',
         button_style: settingsGroups.appearance.button_style ?? 'pill',
         card_radius: settingsGroups.appearance.card_radius ?? 'soft',
+        sidebar_color: settingsGroups.appearance.sidebar_color ?? '#ffffff',
+        ui_style: settingsGroups.appearance.ui_style ?? 'swiss',
     });
 
     const publicWebsiteForm = useForm({
@@ -407,6 +411,7 @@ export default function SystemSettingsIndex({
                                 buttonStyleOptions={buttonStyleOptions}
                                 cardRadiusOptions={cardRadiusOptions}
                                 tableDensityOptions={tableDensityOptions}
+                                uiStyleOptions={uiStyleOptions}
                                 settingsGroups={settingsGroups}
                                 channelOff={channelOff(current.key)}
                                 onOpenNotifications={available.includes('notifications') ? () => select('notifications') : undefined}
@@ -441,6 +446,7 @@ function SettingsGroupPanel({
     buttonStyleOptions,
     cardRadiusOptions,
     tableDensityOptions,
+    uiStyleOptions = [],
     settingsGroups,
     channelOff,
     onOpenNotifications,
@@ -456,6 +462,7 @@ function SettingsGroupPanel({
     buttonStyleOptions: Array<{ value: string; label: string }>;
     cardRadiusOptions: Array<{ value: string; label: string }>;
     tableDensityOptions: Array<{ value: string; label: string }>;
+    uiStyleOptions?: Array<{ value: string; label: string }>;
     settingsGroups: Record<SettingsGroupKey, Record<string, any>>;
     channelOff: boolean;
     onOpenNotifications?: () => void;
@@ -749,10 +756,11 @@ function SettingsGroupPanel({
                 <>
                     <AppearancePreview values={form.data} />
                     <SettingsCard title={card('colors')} description={cardHelp('colors')}>
-                        {(['primary_color', 'secondary_color', 'accent_color'] as const).map((name) => (
+                        {(['primary_color', 'secondary_color', 'accent_color', 'sidebar_color'] as const).map((name) => (
                             <ColorSettingField
                                 key={name}
                                 label={field(name)}
+                                description={name === 'sidebar_color' ? t('settings.hints.sidebar_color') : undefined}
                                 required
                                 value={form.data[name] ?? ''}
                                 error={form.errors[name]}
@@ -762,6 +770,7 @@ function SettingsGroupPanel({
                         ))}
                     </SettingsCard>
                     <SettingsCard title={card('theme')} description={cardHelp('theme')}>
+                        <SelectSetting form={form} name="ui_style" label={field('ui_style')} description={t('settings.hints.ui_style')} options={uiStyleOptions} required />
                         <SelectSetting form={form} name="default_theme" label={field('default_theme')} options={themeOptions} required />
                         <SwitchSetting form={form} name="allow_user_theme_switching" label={field('allow_user_theme_switching')} />
                     </SettingsCard>

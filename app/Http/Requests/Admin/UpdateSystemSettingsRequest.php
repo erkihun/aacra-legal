@@ -99,6 +99,9 @@ class UpdateSystemSettingsRequest extends FormRequest
                 'accent_color' => ['required', $this->hexColorRule()],
                 'button_style' => ['required', Rule::in(['pill', 'rounded', 'square'])],
                 'card_radius' => ['required', Rule::in(['soft', 'rounded', 'square'])],
+                // Optional so a save without them (an older form, a script) keeps the stored values.
+                'sidebar_color' => ['sometimes', 'required', $this->hexColorRule()],
+                'ui_style' => ['sometimes', 'required', Rule::in(SystemSettingsService::UI_STYLES)],
             ],
             SystemSettingGroup::PUBLIC_WEBSITE => [
                 'hero_eyebrow' => ['nullable', 'string', 'max:120'],
@@ -206,6 +209,8 @@ class UpdateSystemSettingsRequest extends FormRequest
             'accent_color' => __('settings.fields.accent_color'),
             'button_style' => __('settings.fields.button_style'),
             'card_radius' => __('settings.fields.card_radius'),
+            'sidebar_color' => __('settings.fields.sidebar_color'),
+            'ui_style' => __('settings.fields.ui_style'),
             'hero_eyebrow' => __('settings.fields.hero_eyebrow'),
             'hero_title' => __('settings.fields.hero_title'),
             'hero_description' => __('settings.fields.hero_description'),

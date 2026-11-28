@@ -67,6 +67,8 @@ return [
         'accent_color' => 'የአጽናፍ ቀለም',
         'button_style' => 'የአዝራር ቅርጽ',
         'card_radius' => 'የካርድ ጠርዝ ቅርጽ',
+        'sidebar_color' => 'የጎን ምናሌ ቀለም',
+        'ui_style' => 'የገጽታ ዘይቤ',
         'services_description' => 'የአገልግሎቶች ክፍል መግለጫ',
         'process_description' => 'የሂደት ክፍል መግለጫ',
         'cta_primary_label' => 'ዋና የጥሪ አዝራር ጽሑፍ',

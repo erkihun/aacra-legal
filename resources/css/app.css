@@ -4,6 +4,7 @@
 @import 'tailwindcss/components';
 @import 'tailwindcss/utilities';
 @import './euisis-theme.css';
+@import './ui-styles.css';
 @import './login-stage.css';
 @font-face {
     font-family: 'LetterNyala';

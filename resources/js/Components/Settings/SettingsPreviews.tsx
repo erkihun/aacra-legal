@@ -130,9 +130,28 @@ export function cardRadiusFor(value: string) {
 
 const ROW_HEIGHT: Record<string, number> = { compact: 28, comfortable: 36 };
 type PreviewPalette = { page: string; surface: string; border: string; text: string; muted: string };
-const PALETTES: Record<'light' | 'dark', PreviewPalette> = {
-    light: { page: '#F6F6F6', surface: '#FFFFFF', border: '#DCDCDC', text: '#141414', muted: '#5C5C5C' },
-    dark: { page: '#111112', surface: '#19191B', border: '#2E2E32', text: '#F4F4F5', muted: '#A3A3AA' },
+/** Each interface style's light and dark neutrals (resources/css/ui-styles.css). */
+const PALETTES: Record<string, Record<'light' | 'dark', PreviewPalette>> = {
+    swiss: {
+        light: { page: '#F6F6F6', surface: '#FFFFFF', border: '#DCDCDC', text: '#141414', muted: '#5C5C5C' },
+        dark: { page: '#111112', surface: '#19191B', border: '#2E2E32', text: '#F4F4F5', muted: '#A3A3AA' },
+    },
+    classic: {
+        light: { page: '#F4F6FB', surface: '#EDF1FB', border: '#D5DDF1', text: '#0F172A', muted: '#5B6472' },
+        dark: { page: '#0B1020', surface: '#111827', border: '#1F2937', text: '#F8FAFC', muted: '#94A3B8' },
+    },
+    soft: {
+        light: { page: '#E8EBF0', surface: '#E8EBF0', border: 'transparent', text: '#1C1F26', muted: '#555B66' },
+        dark: { page: '#2B2E35', surface: '#2B2E35', border: 'transparent', text: '#F1F3F6', muted: '#B4B9C2' },
+    },
+    contrast: {
+        light: { page: '#FFFFFF', surface: '#FFFFFF', border: '#000000', text: '#000000', muted: '#262626' },
+        dark: { page: '#000000', surface: '#000000', border: '#FFFFFF', text: '#FFFFFF', muted: '#E0E0E0' },
+    },
+};
+const SOFT_SHADOW: Record<'light' | 'dark', string> = {
+    light: '6px 6px 14px rgb(163 170 182 / 0.55), -6px -6px 14px rgb(255 255 255 / 0.9)',
+    dark: '6px 6px 14px rgb(0 0 0 / 0.45), -6px -6px 14px rgb(255 255 255 / 0.05)',
 };
 
 /** A small app shell drawn with the chosen colours, radius, density and theme. */
@@ -141,10 +160,14 @@ export function AppearancePreview({ values }: { values: Values }) {
     const primary = colour(values.primary_color, '#122170');
     const secondary = colour(values.secondary_color, '#1D3084');
     const accent = colour(values.accent_color, '#D12908');
-    const sidebar = primary;
-    const sidebarText = textOn(sidebar);
     const dark = values.default_theme === 'dark';
-    const palette = PALETTES[dark ? 'dark' : 'light'];
+    const style = String(values.ui_style ?? 'swiss');
+    const palette = (PALETTES[style] ?? PALETTES.swiss)[dark ? 'dark' : 'light'];
+    const cardShadow = style === 'soft' ? SOFT_SHADOW[dark ? 'dark' : 'light'] : undefined;
+    // As in the shell: a light sidebar colour gives way to dark navy in the dark theme.
+    const chosenSidebar = colour(values.sidebar_color, '#FFFFFF');
+    const sidebar = dark && textOn(chosenSidebar) !== '#FFFFFF' ? '#0B1020' : chosenSidebar;
+    const sidebarText = textOn(sidebar);
     const radius = cardRadiusFor(String(values.card_radius ?? 'soft'));
     const buttonRadius = buttonRadiusFor(String(values.button_style ?? 'pill'));
     const rowHeight = ROW_HEIGHT[String(values.table_density)] ?? 36;
@@ -160,7 +183,7 @@ export function AppearancePreview({ values }: { values: Values }) {
             >
                 <div
                     className={`hidden shrink-0 flex-col gap-1.5 p-3 min-[480px]:flex ${compactSidebar ? 'w-14' : 'w-40'}`}
-                    style={{ backgroundColor: sidebar, color: sidebarText }}
+                    style={{ backgroundColor: sidebar, color: sidebarText, borderInlineEnd: `1px solid ${palette.border}` }}
                 >
                     <span className={`mb-2 h-3 rounded-sm ${compactSidebar ? 'w-6' : 'w-20'}`} style={{ backgroundColor: sidebarText, opacity: 0.85 }} />
                     {[0, 1, 2, 3].map((item) => (
@@ -183,7 +206,7 @@ export function AppearancePreview({ values }: { values: Values }) {
                             {t('settings.ui.preview_badge')}
                         </span>
                     </div>
-                    <div className="flex-1 overflow-hidden border" style={{ backgroundColor: palette.surface, borderColor: palette.border, borderRadius: radius }}>
+                    <div className="flex-1 overflow-hidden border" style={{ backgroundColor: palette.surface, borderColor: palette.border, borderRadius: radius, boxShadow: cardShadow }}>
                         {rows.map((row, index) => (
                             <div
                                 key={row}

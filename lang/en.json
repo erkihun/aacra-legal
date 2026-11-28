@@ -1803,5 +1803,13 @@
     "requester.login_title": "Requester sign in",
     "requester.login_description": "Sign in to submit and follow your legal requests.",
     "requester.no_account": "Don't have a requester account?",
-    "requester.create_account": "Create requester account"
+    "requester.create_account": "Create requester account",
+    "settings.fields.sidebar_color": "Sidebar Colour",
+    "settings.fields.ui_style": "Interface Style",
+    "settings.hints.sidebar_color": "The admin sidebar background. Text and icons adjust automatically; in the dark theme a light colour gives way to dark navy.",
+    "settings.hints.ui_style": "The overall look of the admin workspace. Brand colours stay the same in every style.",
+    "settings.options.ui_style_swiss": "Swiss — flat, crisp, minimal",
+    "settings.options.ui_style_classic": "Classic — tinted cards, rounder corners",
+    "settings.options.ui_style_soft": "Soft — raised surfaces, soft shadows",
+    "settings.options.ui_style_contrast": "High contrast — black on white, bold rules"
 }

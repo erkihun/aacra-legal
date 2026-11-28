@@ -98,6 +98,8 @@ export type PageProps<
             accent_color: string;
             button_style: 'pill' | 'rounded' | 'square';
             card_radius: 'soft' | 'rounded' | 'square';
+            sidebar_color?: string;
+            ui_style?: 'swiss' | 'classic' | 'soft' | 'contrast';
         };
     };
     translations: Record<string, string>;

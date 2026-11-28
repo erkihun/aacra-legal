@@ -70,6 +70,12 @@ class SystemSettingsController extends Controller
                 ['value' => 'rounded', 'label' => __('settings.options.card_radius_rounded')],
                 ['value' => 'square', 'label' => __('settings.options.card_radius_square')],
             ],
+            'uiStyleOptions' => [
+                ['value' => 'swiss', 'label' => __('settings.options.ui_style_swiss')],
+                ['value' => 'classic', 'label' => __('settings.options.ui_style_classic')],
+                ['value' => 'soft', 'label' => __('settings.options.ui_style_soft')],
+                ['value' => 'contrast', 'label' => __('settings.options.ui_style_contrast')],
+            ],
             'tableDensityOptions' => [
                 ['value' => 'comfortable', 'label' => __('settings.options.table_density_comfortable')],
                 ['value' => 'compact', 'label' => __('settings.options.table_density_compact')],

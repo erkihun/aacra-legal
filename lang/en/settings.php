@@ -67,6 +67,8 @@ return [
         'accent_color' => 'Accent color',
         'button_style' => 'Button style',
         'card_radius' => 'Card radius',
+        'sidebar_color' => 'Sidebar colour',
+        'ui_style' => 'Interface style',
         'services_description' => 'Services section description',
         'process_description' => 'Process section description',
         'cta_primary_label' => 'Primary call-to-action label',

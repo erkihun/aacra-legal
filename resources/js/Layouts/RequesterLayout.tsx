@@ -6,6 +6,7 @@ import { PageProps } from '@/types';
 import { Link, router, usePage } from '@inertiajs/react';
 import { type PropsWithChildren, useRef, useState } from 'react';
 import { useActionButtonIcons } from '@/lib/actionIcons';
+import { useUiStyle } from '@/lib/brand';
 
 type RequesterUser = {
     id: string;
@@ -35,6 +36,7 @@ export default function RequesterLayout({
     const [mobileOpen, setMobileOpen] = useState(false);
     const shellRef = useRef<HTMLDivElement>(null);
     useActionButtonIcons(shellRef);
+    useUiStyle(appMeta.appearance?.ui_style);
 
     const deptName = locale === 'am'
         ? requester?.department?.name_am ?? requester?.department?.name_en
