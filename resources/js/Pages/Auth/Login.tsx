@@ -1,7 +1,7 @@
-import SignInStage from '@/Components/Auth/SignInStage';
+import SignInPage from '@/Components/Auth/SignInPage';
 import { useI18n } from '@/lib/i18n';
 
-/** Staff sign-in: the EUISIS sign-in stage, posting to route('login'). */
+/** Staff sign-in, posting to route('login'). */
 export default function Login({
     status,
     canResetPassword,
@@ -12,9 +12,8 @@ export default function Login({
     const { t } = useI18n();
 
     return (
-        <SignInStage
+        <SignInPage
             headTitle={t('auth.login')}
-            cardHint={t('public.portal.title')}
             status={status}
             action={route('login')}
             resetHref={canResetPassword ? route('password.request') : null}

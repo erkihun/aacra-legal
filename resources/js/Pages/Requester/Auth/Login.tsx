@@ -1,14 +1,14 @@
-import SignInStage from '@/Components/Auth/SignInStage';
+import SignInPage from '@/Components/Auth/SignInPage';
 import { useI18n } from '@/lib/i18n';
 
-/** Requester portal sign-in: the same EUISIS stage, posting to route('requester.login'). */
+/** Requester portal sign-in, posting to route('requester.login'). */
 export default function RequesterLogin({ status }: { status?: string }) {
     const { t } = useI18n();
 
     return (
-        <SignInStage
+        <SignInPage
             headTitle={t('requester.login_title')}
-            cardHint={t('requester.login_description')}
+            subtitle={t('requester.login_description')}
             status={status}
             action={route('requester.login')}
             resetHref={route('requester.password.request')}
