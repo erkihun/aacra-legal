@@ -9,6 +9,7 @@ import { extractFirstErrorMessage } from './lib/form-submission';
 import { initializeNavigationHistory, syncNavigationHistory } from './lib/navigation-history';
 import { ToastBatchSync, ToastMessage, ToastProvider, useToast } from './lib/toast';
 import { initializeTheme } from './lib/theme';
+import { applyBrandColors } from './lib/brand';
 
 type AppMetaPayload = {
     application_name?: string;
@@ -117,10 +118,7 @@ function syncAppMeta(appMeta?: AppMetaPayload) {
     document.body.dataset.legalDepartmentName = appMeta.legal_department_name ?? '';
     document.body.dataset.appTagline = appMeta.tagline ?? '';
 
-    const rootStyle = document.documentElement.style;
-    rootStyle.setProperty('--primary', appMeta.appearance?.primary_color ?? '#0f766e');
-    rootStyle.setProperty('--secondary', appMeta.appearance?.secondary_color ?? '#0ea5e9');
-    rootStyle.setProperty('--accent', appMeta.appearance?.accent_color ?? '#f59e0b');
+    applyBrandColors(appMeta.appearance);
 
     syncFavicon(appMeta.favicon_url ?? null);
     initializeTheme();
@@ -247,6 +245,6 @@ createInertiaApp({
         root.render(<AppShell App={App} appProps={props} initialPageProps={initialProps} />);
     },
     progress: {
-        color: '#4B5563',
+        color: '#122170',
     },
 });

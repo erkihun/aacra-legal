@@ -35,8 +35,8 @@ export default function ComplaintRegister({ branches }: Props) {
             <Head title={t('complaints.register.title')} />
 
             <div className="mb-6">
-                <p className="text-xs font-semibold uppercase text-[color:var(--primary)]">{t('complaints.register.eyebrow')}</p>
-                <h1 className="mt-2 text-3xl font-semibold text-[color:var(--text)]">{t('complaints.register.heading')}</h1>
+                <p className="text-[11px] font-semibold uppercase tracking-wide text-[color:var(--app-muted-foreground)]">{t('complaints.register.eyebrow')}</p>
+                <h1 className="mt-1 text-xl font-semibold tracking-tight text-[color:var(--app-foreground)]">{t('complaints.register.heading')}</h1>
                 <p className="mt-3 text-sm leading-7 text-[color:var(--muted-strong)]">
                     {t('complaints.register.description')}
                 </p>

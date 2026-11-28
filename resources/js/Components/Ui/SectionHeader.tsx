@@ -1,5 +1,6 @@
 import { ReactNode } from 'react';
 import { cn } from '@/lib/cn';
+import { InPageHeading } from '@/Components/Shell/PageHeadingSlot';
 
 type SectionHeaderProps = {
     eyebrow?: string;
@@ -9,34 +10,28 @@ type SectionHeaderProps = {
     className?: string;
 };
 
-export default function SectionHeader({
-    eyebrow,
-    title,
-    description,
-    action,
-    className,
-}: SectionHeaderProps) {
+/**
+ * The EUISIS page header: title, description and the page's actions. Inside
+ * the authenticated shell it is drawn in the heading band under the top bar,
+ * below the breadcrumbs.
+ */
+export default function SectionHeader({ eyebrow, title, description, action, className }: SectionHeaderProps) {
     return (
-        <div className={cn('surface-card-strong flex flex-col gap-5 p-6 xl:flex-row xl:items-end xl:justify-between', className)}>
-            <div className="space-y-2">
-                {eyebrow ? (
-                    <p className="text-xs font-semibold uppercase text-[color:var(--primary)]">
-                        {eyebrow}
-                    </p>
-                ) : null}
-                <div>
-                    <h1 className="text-3xl font-semibold tracking-tight text-[color:var(--text)] md:text-4xl">
-                        {title}
-                    </h1>
+        <InPageHeading>
+            <div className={cn('flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between', className)}>
+                <div className="min-w-0">
+                    {eyebrow ? (
+                        <p className="mb-1 text-[11px] font-semibold uppercase tracking-wide text-[color:var(--app-muted-foreground)]">{eyebrow}</p>
+                    ) : null}
+                    <h1 className="text-page-title break-words text-[color:var(--app-foreground)]">{title}</h1>
                     {description ? (
-                        <p className="mt-2 max-w-2xl text-sm leading-6 text-[color:var(--muted-strong)]">
-                            {description}
-                        </p>
+                        <p className="mt-1 max-w-3xl break-words text-sm text-[color:var(--app-muted-foreground)]">{description}</p>
                     ) : null}
                 </div>
+                {action ? (
+                    <div className="flex w-full flex-wrap items-center gap-2 sm:ml-4 sm:w-auto sm:shrink-0 sm:flex-nowrap">{action}</div>
+                ) : null}
             </div>
-
-            {action ? <div className="shrink-0">{action}</div> : null}
-        </div>
+        </InPageHeading>
     );
 }

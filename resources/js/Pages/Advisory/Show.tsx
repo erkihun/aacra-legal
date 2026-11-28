@@ -457,7 +457,7 @@ export default function AdvisoryShow({
                         </div>
 
                         {responses.length > 0 ? (
-                            <div className="overflow-x-auto rounded-[var(--radius-lg)] border border-[color:var(--border)]">
+                            <div className="overflow-x-auto rounded-card border border-[color:var(--border)]">
                                 <table className="min-w-full divide-y divide-[color:var(--border)] text-sm">
                                     <thead className="bg-[color:var(--surface-muted)]/70">
                                         <tr className="text-left text-xs font-semibold uppercase text-[color:var(--muted)]">
@@ -814,7 +814,7 @@ function WorkspaceInfoRow({ label, value }: { label: string; value: ReactNode })
 
 function WorkspaceCountBadge({ value }: { value: number }) {
     return (
-        <span className="rounded-full bg-[color:var(--surface-muted)] px-3 py-1 text-xs font-semibold uppercase text-[color:var(--muted-strong)]">
+        <span className="rounded-control bg-[color:var(--surface-muted)] px-2 py-0.5 text-xs font-semibold uppercase text-[color:var(--muted-strong)]">
             {value}
         </span>
     );

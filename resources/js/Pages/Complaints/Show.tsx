@@ -344,7 +344,7 @@ export default function ComplaintShow({ complaintItem, can, committeeOutcomeOpti
                                         <input
                                             type="file"
                                             multiple
-                                            className="input-ui file:mr-4 file:rounded-full file:border-0 file:bg-[var(--primary-soft)] file:px-4 file:py-2 file:text-sm file:font-semibold file:text-[color:var(--primary)]"
+                                            className="input-ui file:mr-4 file:rounded-control file:border-0 file:bg-[var(--primary-soft)] file:px-4 file:py-2 file:text-sm file:font-semibold file:text-[color:var(--primary)]"
                                             onChange={(event) => responseForm.setData('attachments', Array.from(event.target.files ?? []))}
                                         />
                                     </FormField>
@@ -427,7 +427,7 @@ export default function ComplaintShow({ complaintItem, can, committeeOutcomeOpti
                                             <input
                                                 type="file"
                                                 multiple
-                                                className="input-ui file:mr-4 file:rounded-full file:border-0 file:bg-[var(--primary-soft)] file:px-4 file:py-2 file:text-sm file:font-semibold file:text-[color:var(--primary)]"
+                                                className="input-ui file:mr-4 file:rounded-control file:border-0 file:bg-[var(--primary-soft)] file:px-4 file:py-2 file:text-sm file:font-semibold file:text-[color:var(--primary)]"
                                                 onChange={(event) => attachmentForm.setData('attachments', Array.from(event.target.files ?? []))}
                                             />
                                         </FormField>
@@ -503,7 +503,7 @@ export default function ComplaintShow({ complaintItem, can, committeeOutcomeOpti
                                         <input
                                             type="file"
                                             multiple
-                                            className="input-ui file:mr-4 file:rounded-full file:border-0 file:bg-[var(--primary-soft)] file:px-4 file:py-2 file:text-sm file:font-semibold file:text-[color:var(--primary)]"
+                                            className="input-ui file:mr-4 file:rounded-control file:border-0 file:bg-[var(--primary-soft)] file:px-4 file:py-2 file:text-sm file:font-semibold file:text-[color:var(--primary)]"
                                             onChange={(event) => decisionForm.setData('attachments', Array.from(event.target.files ?? []))}
                                         />
                                     </FormField>
@@ -568,7 +568,7 @@ function StructuredSection({
 function SectionTitle({ title, description }: { title: string; description: string }) {
     return (
         <div>
-            <h2 className="text-xl font-semibold text-[color:var(--text)]">{title}</h2>
+            <h2 className="text-base font-semibold text-[color:var(--app-foreground)]">{title}</h2>
             <p className="mt-1 text-sm text-[color:var(--muted)]">{description}</p>
         </div>
     );

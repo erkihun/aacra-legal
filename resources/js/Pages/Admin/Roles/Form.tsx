@@ -201,7 +201,7 @@ export default function RoleForm({ roleItem, permissionGroups, submit }: RoleFor
                                             <h3 className="text-sm font-semibold uppercase text-[color:var(--primary)]">
                                                 {group.label}
                                             </h3>
-                                            <span className="rounded-full bg-[color:var(--surface)] px-3 py-1 text-xs font-semibold text-[color:var(--muted-strong)]">
+                                            <span className="rounded-control bg-[color:var(--surface)] px-2 py-0.5 text-xs font-semibold text-[color:var(--muted-strong)]">
                                                 {group.items.length}
                                             </span>
                                         </div>

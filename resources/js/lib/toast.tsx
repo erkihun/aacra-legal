@@ -166,7 +166,7 @@ function ToastViewport({ toasts, onDismiss }: { toasts: ToastItem[]; onDismiss: 
                     return (
                         <div
                             key={toast.id}
-                            className={`pointer-events-auto surface-card-strong flex items-start gap-3 border px-4 py-3 shadow-[0_18px_48px_-28px_rgba(15,23,42,0.45)] transition ${style.frame}`}
+                            className={`pointer-events-auto surface-card-strong flex items-start gap-3 border px-4 py-3 shadow-lg transition ${style.frame}`}
                             role="status"
                             aria-live={toast.variant === 'error' ? 'assertive' : 'polite'}
                         >

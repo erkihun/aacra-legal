@@ -37,16 +37,16 @@ export default function Pagination({
     }
 
     return (
-        <nav className="surface-card flex flex-wrap items-center justify-center gap-2 p-3" aria-label={t('common.pagination')}>
+        <nav className="flex flex-wrap items-center justify-end gap-1 rounded-card border border-[color:var(--app-border)] bg-[color:var(--app-surface)] px-4 py-3" aria-label={t('common.pagination')}>
             {items.map((link, index) =>
                 link.url ? (
                     <Link
                         key={`${link.label}-${index}`}
                         href={link.url}
-                        className={`focus-ring inline-flex min-w-10 items-center justify-center rounded-full px-3 py-2 text-sm font-medium transition ${
+                        className={`focus-ring inline-flex h-8 min-w-[2rem] items-center justify-center rounded-control px-2.5 text-sm font-medium transition-colors ${
                             link.active
-                                ? 'bg-[var(--primary)] text-white dark:text-slate-950'
-                                : 'text-[color:var(--muted-strong)] hover:bg-[color:var(--surface-muted)]'
+                                ? 'bg-primary text-[color:var(--color-on-primary)]'
+                                : 'border border-[color:var(--app-border)] text-[color:var(--app-foreground)] hover:bg-[color:var(--app-surface-muted)]'
                         }`}
                     >
                         {link.label}
@@ -54,7 +54,7 @@ export default function Pagination({
                 ) : (
                     <span
                         key={`${link.label}-${index}`}
-                        className="inline-flex min-w-10 items-center justify-center rounded-full px-3 py-2 text-sm text-[color:var(--muted)]"
+                        className="inline-flex h-8 min-w-[2rem] items-center justify-center rounded-control px-2.5 text-sm text-[color:var(--app-muted-foreground)] opacity-60"
                     >
                         {link.label}
                     </span>

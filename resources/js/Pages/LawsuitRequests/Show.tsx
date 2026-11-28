@@ -392,7 +392,7 @@ function InfoRow({ label, value }: { label: string; value: ReactNode }) {
 
 function CountBadge({ value }: { value: number }) {
     return (
-        <span className="rounded-full bg-[color:var(--surface-muted)] px-3 py-1 text-xs font-semibold uppercase text-[color:var(--muted-strong)]">
+        <span className="rounded-control bg-[color:var(--surface-muted)] px-2 py-0.5 text-xs font-semibold uppercase text-[color:var(--muted-strong)]">
             {value}
         </span>
     );

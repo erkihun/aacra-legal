@@ -1675,5 +1675,17 @@
     "Letter template updated successfully.": "የደብዳቤ አብነቱ በተሳካ ሁኔታ ታድሷል።",
     "Letter template deleted successfully.": "የደብዳቤ አብነቱ በተሳካ ሁኔታ ተሰርዟል።",
     "Letter template duplicated successfully.": "የደብዳቤ አብነቱ ቅጂ በተሳካ ሁኔታ ተፈጥሯል።",
-    ":name copy": "የ:name ቅጂ"
+    ":name copy": "የ:name ቅጂ",
+    "navigation.filter_menu": "ምናሌ አጣራ",
+    "navigation.no_results": "የሚዛመድ ገጽ የለም",
+    "navigation.collapse_sidebar": "የጎን ምናሌ አሳንስ",
+    "navigation.expand_sidebar": "የጎን ምናሌ አስፋ",
+    "navigation.open_menu": "ምናሌ ክፈት",
+    "navigation.close_menu": "ምናሌ ዝጋ",
+    "navigation.main_navigation": "ዋና ማውጫ",
+    "navigation.command_menu": "ገጾችን ፈልግ",
+    "navigation.search_navigation": "ገጾችን ፈልግ…",
+    "navigation.account_menu": "የመለያ ምናሌ",
+    "navigation.signed_in_as": "የገቡት በ",
+    "navigation.skip_to_content": "ወደ ይዘቱ ዝለል"
 }

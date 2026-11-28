@@ -5,44 +5,64 @@ type StatusBadgeProps = {
     label?: string | null;
 };
 
-const colorMap: Record<string, string> = {
-    submitted: 'bg-sky-500/12 text-sky-700 ring-sky-500/18 dark:text-sky-300',
-    under_director_review: 'bg-amber-500/12 text-amber-700 ring-amber-500/18 dark:text-amber-300',
-    returned: 'bg-orange-500/12 text-orange-700 ring-orange-500/18 dark:text-orange-300',
-    rejected: 'bg-rose-500/12 text-rose-700 ring-rose-500/18 dark:text-rose-300',
-    assigned_to_team_leader: 'bg-indigo-500/12 text-indigo-700 ring-indigo-500/18 dark:text-indigo-300',
-    assigned_to_expert: 'bg-blue-500/12 text-blue-700 ring-blue-500/18 dark:text-blue-300',
-    in_progress: 'bg-cyan-500/12 text-cyan-700 ring-cyan-500/18 dark:text-cyan-300',
-    responded: 'bg-emerald-500/12 text-emerald-700 ring-emerald-500/18 dark:text-emerald-300',
-    assigned_to_department: 'bg-indigo-500/12 text-indigo-700 ring-indigo-500/18 dark:text-indigo-300',
-    in_department_review: 'bg-cyan-500/12 text-cyan-700 ring-cyan-500/18 dark:text-cyan-300',
-    department_responded: 'bg-emerald-500/12 text-emerald-700 ring-emerald-500/18 dark:text-emerald-300',
-    escalated_to_committee: 'bg-fuchsia-500/12 text-fuchsia-700 ring-fuchsia-500/18 dark:text-fuchsia-300',
-    under_committee_review: 'bg-violet-500/12 text-violet-700 ring-violet-500/18 dark:text-violet-300',
-    committee_decided: 'bg-blue-500/12 text-blue-700 ring-blue-500/18 dark:text-blue-300',
-    resolved: 'bg-emerald-500/12 text-emerald-700 ring-emerald-500/18 dark:text-emerald-300',
-    closed: 'bg-emerald-500/12 text-emerald-700 ring-emerald-500/18 dark:text-emerald-300',
-    intake: 'bg-slate-500/12 text-slate-700 ring-slate-500/18 dark:text-slate-300',
-    awaiting_decision: 'bg-fuchsia-500/12 text-fuchsia-700 ring-fuchsia-500/18 dark:text-fuchsia-300',
-    decided: 'bg-violet-500/12 text-violet-700 ring-violet-500/18 dark:text-violet-300',
-    appealed: 'bg-pink-500/12 text-pink-700 ring-pink-500/18 dark:text-pink-300',
-    critical: 'bg-rose-500/12 text-rose-700 ring-rose-500/18 dark:text-rose-300',
-    high: 'bg-amber-500/12 text-amber-700 ring-amber-500/18 dark:text-amber-300',
-    medium: 'bg-cyan-500/12 text-cyan-700 ring-cyan-500/18 dark:text-cyan-300',
-    low: 'bg-emerald-500/12 text-emerald-700 ring-emerald-500/18 dark:text-emerald-300',
-    approved: 'bg-emerald-500/12 text-emerald-700 ring-emerald-500/18 dark:text-emerald-300',
-    pending: 'bg-amber-500/12 text-amber-700 ring-amber-500/18 dark:text-amber-300',
+type Tone = 'neutral' | 'info' | 'success' | 'warning' | 'danger';
+
+/* EUISIS badge tones (packages/euisis-ui feedback.tsx). */
+const tones: Record<Tone, string> = {
+    neutral: 'bg-[color:var(--app-surface-muted)] text-[color:var(--app-foreground)] ring-[color:var(--app-border-strong)]',
+    info: 'bg-primary-50 text-primary-800 ring-primary-200 dark:bg-primary-950 dark:text-primary-200 dark:ring-primary-800',
+    success: 'bg-emerald-50 text-emerald-800 ring-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300 dark:ring-emerald-900',
+    warning: 'bg-amber-50 text-amber-800 ring-amber-200 dark:bg-amber-950/40 dark:text-amber-300 dark:ring-amber-900',
+    danger: 'bg-red-50 text-red-800 ring-red-200 dark:bg-red-950/40 dark:text-red-300 dark:ring-red-900',
 };
 
+const toneMap: Record<string, Tone> = {
+    submitted: 'info',
+    under_director_review: 'warning',
+    returned: 'warning',
+    rejected: 'danger',
+    assigned_to_team_leader: 'info',
+    assigned_to_expert: 'info',
+    in_progress: 'info',
+    responded: 'success',
+    assigned_to_department: 'info',
+    in_department_review: 'info',
+    department_responded: 'success',
+    escalated_to_committee: 'warning',
+    under_committee_review: 'warning',
+    committee_decided: 'info',
+    resolved: 'success',
+    closed: 'success',
+    intake: 'neutral',
+    awaiting_decision: 'warning',
+    decided: 'info',
+    appealed: 'warning',
+    critical: 'danger',
+    high: 'warning',
+    medium: 'info',
+    low: 'neutral',
+    approved: 'success',
+    pending: 'warning',
+    active: 'success',
+    inactive: 'neutral',
+    draft: 'neutral',
+    published: 'success',
+    archived: 'neutral',
+    cancelled: 'danger',
+    failed: 'danger',
+    completed: 'success',
+};
+
+/** The one status badge: a squared chip on the control radius, as in EUISIS. */
 export default function StatusBadge({ value, label }: StatusBadgeProps) {
     const { t } = useI18n();
     const normalized = value ?? 'pending';
-    const classes = colorMap[normalized] ?? 'bg-slate-500/12 text-slate-700 ring-slate-500/18 dark:text-slate-300';
+    const tone = toneMap[normalized] ?? 'neutral';
     const translated = t(`status.${normalized}`);
     const text = label ?? (translated === `status.${normalized}` ? normalized.replaceAll('_', ' ') : translated);
 
     return (
-        <span className={`inline-flex rounded-full px-2.5 py-1 text-xs font-semibold capitalize ring-1 ring-inset ${classes}`}>
+        <span className={`badge inline-flex items-center rounded-control px-2 py-0.5 text-xs font-medium capitalize ring-1 ring-inset ${tones[tone]}`}>
             {text}
         </span>
     );

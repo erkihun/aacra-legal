@@ -13,7 +13,7 @@ export default function SecondaryButton({
             type={type}
             className={
                 `btn-base btn-secondary focus-ring ${
-                    disabled && 'opacity-25'
+                    disabled ? 'opacity-60' : ''
                 } ` + className
             }
             disabled={disabled}

@@ -77,7 +77,7 @@ export default function LetterTemplateShow({ templateItem, previewData = default
                 <div className="flex flex-wrap gap-2">
                     <StatusBadge value={templateItem.is_active ? 'active' : 'inactive'} />
                     {templateItem.is_default ? (
-                        <span className="inline-flex rounded-full bg-emerald-500/12 px-2.5 py-1 text-xs font-semibold text-emerald-700 ring-1 ring-inset ring-emerald-500/18 dark:text-emerald-300">
+                        <span className="inline-flex rounded-control bg-emerald-500/12 px-2 py-0.5 text-xs font-semibold text-emerald-700 ring-1 ring-inset ring-emerald-500/18 dark:text-emerald-300">
                             {t('letter_templates.default_template')}
                         </span>
                     ) : null}

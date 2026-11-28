@@ -163,7 +163,7 @@ export default function LetterTemplatesIndex({ filters, templates, can }: any) {
                                         <div className="flex flex-wrap items-center gap-2">
                                             <StatusBadge value={row.is_active ? 'active' : 'inactive'} />
                                             {row.is_default ? (
-                                                <span className="inline-flex rounded-full bg-emerald-500/12 px-2.5 py-1 text-xs font-semibold text-emerald-700 ring-1 ring-inset ring-emerald-500/18 dark:text-emerald-300">
+                                                <span className="inline-flex rounded-control bg-emerald-500/12 px-2 py-0.5 text-xs font-semibold text-emerald-700 ring-1 ring-inset ring-emerald-500/18 dark:text-emerald-300">
                                                     {t('letter_templates.default_template')}
                                                 </span>
                                             ) : null}

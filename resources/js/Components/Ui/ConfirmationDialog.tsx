@@ -24,13 +24,13 @@ export default function ConfirmationDialog({
 
     return (
         <Modal show={open} onClose={onCancel}>
-            <div className="space-y-6 p-6 text-[color:var(--text)]">
+            <div className="p-6 text-[color:var(--app-foreground)]">
                 <div>
-                    <h3 className="text-xl font-semibold">{title}</h3>
-                    <p className="mt-2 text-sm text-[color:var(--muted-strong)]">{description}</p>
+                    <h3 className="text-section-title">{title}</h3>
+                    <p className="mt-2 text-sm text-[color:var(--app-muted-foreground)]">{description}</p>
                 </div>
 
-                <div className="flex justify-end gap-3">
+                <div className="mt-5 flex justify-end gap-2 border-t border-[color:var(--app-border)] pt-4">
                     <button
                         type="button"
                         onClick={onCancel}

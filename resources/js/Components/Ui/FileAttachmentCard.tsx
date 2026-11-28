@@ -51,7 +51,7 @@ export default function FileAttachmentCard({
                         type="button"
                         onClick={onDelete}
                         disabled={deleting}
-                        className="btn-base bg-rose-500/10 text-rose-600 hover:bg-rose-500/15 focus-ring dark:text-rose-300"
+                        className="btn-base border border-red-300 bg-[color:var(--app-surface)] text-red-700 hover:bg-red-50 focus-ring dark:border-red-900/60 dark:text-red-400 dark:hover:bg-red-950/30"
                     >
                         {t('common.delete')}
                     </button>

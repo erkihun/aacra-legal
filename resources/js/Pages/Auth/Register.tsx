@@ -36,10 +36,10 @@ export default function Register({ departments }: RegisterProps) {
             <Head title={t('public.actions.create_account')} />
 
             <div className="mb-6">
-                <p className="text-xs font-semibold uppercase text-[color:var(--primary)]">
+                <p className="text-[11px] font-semibold uppercase tracking-wide text-[color:var(--app-muted-foreground)]">
                     {t('public.registration.eyebrow')}
                 </p>
-                <h1 className="mt-2 text-3xl font-semibold text-[color:var(--text)]">
+                <h1 className="mt-1 text-xl font-semibold tracking-tight text-[color:var(--app-foreground)]">
                     {t('public.registration.title')}
                 </h1>
                 <p className="mt-3 text-sm leading-7 text-[color:var(--muted-strong)]">

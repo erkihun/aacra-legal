@@ -207,18 +207,18 @@ export default function Dashboard({
                             <SectionTitle title={t('public.portal.quick_actions')} />
                             <div className="mt-5 grid gap-3">
                                 {canCreateAdvisory ? (
-                                    <Link href={route('advisory.create')} className="surface-muted block px-4 py-4 transition hover:-translate-y-0.5">
+                                    <Link href={route('advisory.create')} className="surface-muted block px-4 py-4 transition-colors hover:bg-[color:var(--app-card-hover)] hover:border-[color:var(--app-border-strong)]">
                                         <p className="font-semibold text-[color:var(--text)]">{t('public.actions.submit_request')}</p>
                                         <p className="mt-2 text-sm text-[color:var(--muted)]">{t('public.portal.submit_request_hint')}</p>
                                     </Link>
                                 ) : null}
                                 {canViewAdvisory ? (
-                                    <Link href={route('advisory.index')} className="surface-muted block px-4 py-4 transition hover:-translate-y-0.5">
+                                    <Link href={route('advisory.index')} className="surface-muted block px-4 py-4 transition-colors hover:bg-[color:var(--app-card-hover)] hover:border-[color:var(--app-border-strong)]">
                                         <p className="font-semibold text-[color:var(--text)]">{t('public.actions.track_requests')}</p>
                                         <p className="mt-2 text-sm text-[color:var(--muted)]">{t('public.portal.track_request_hint')}</p>
                                     </Link>
                                 ) : null}
-                                <Link href={route('notifications.index')} className="surface-muted block px-4 py-4 transition hover:-translate-y-0.5">
+                                <Link href={route('notifications.index')} className="surface-muted block px-4 py-4 transition-colors hover:bg-[color:var(--app-card-hover)] hover:border-[color:var(--app-border-strong)]">
                                     <p className="font-semibold text-[color:var(--text)]">{t('navigation.notifications')}</p>
                                     <p className="mt-2 text-sm text-[color:var(--muted)]">{t('public.portal.notifications_hint')}</p>
                                 </Link>
@@ -235,7 +235,7 @@ export default function Dashboard({
                                         <Link
                                             key={item.id}
                                             href={route('advisory.show', { advisoryRequest: item.id })}
-                                            className="surface-muted block px-4 py-4 transition hover:-translate-y-0.5"
+                                            className="surface-muted block px-4 py-4 transition-colors hover:bg-[color:var(--app-card-hover)] hover:border-[color:var(--app-border-strong)]"
                                         >
                                             <div className="flex items-start justify-between gap-4">
                                                 <div>
@@ -260,10 +260,10 @@ export default function Dashboard({
                 <div className="grid gap-4 xl:grid-cols-[1.2fr,0.8fr]">
                     <SurfaceCard className="grid gap-5 lg:grid-cols-[1.2fr,0.8fr]">
                         <div>
-                            <p className="text-xs font-semibold uppercase text-[color:var(--primary)]">
+                            <p className="text-[11px] font-semibold uppercase tracking-wide text-[color:var(--app-muted-foreground)]">
                                 {t('dashboard.role_context')}
                             </p>
-                            <h2 className="mt-2 text-2xl font-semibold text-[color:var(--text)]">
+                            <h2 className="mt-1 text-base font-semibold text-[color:var(--app-foreground)]">
                                 {t(`dashboard.role.${role_context.key}`)}
                             </h2>
                             <p className="mt-3 max-w-2xl text-sm leading-6 text-[color:var(--muted-strong)]">
@@ -283,10 +283,10 @@ export default function Dashboard({
                     <SurfaceCard>
                         <div className="flex items-center justify-between gap-3">
                             <div>
-                                <p className="text-xs font-semibold uppercase text-[color:var(--primary)]">
+                                <p className="text-[11px] font-semibold uppercase tracking-wide text-[color:var(--app-muted-foreground)]">
                                     {t('dashboard.monthly_delivery')}
                                 </p>
-                                <h2 className="mt-2 text-2xl font-semibold text-[color:var(--text)]">
+                                <h2 className="mt-1 text-base font-semibold text-[color:var(--app-foreground)]">
                                     {t('dashboard.monthly_delivery_title')}
                                 </h2>
                             </div>
@@ -321,9 +321,9 @@ export default function Dashboard({
                                             <span className="font-medium text-[color:var(--text)]">{item.status}</span>
                                             <span className="font-semibold text-[color:var(--text)]">{item.total}</span>
                                         </div>
-                                        <div className="mt-3 h-2 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
+                                        <div className="mt-3 h-2 overflow-hidden rounded-full bg-[color:var(--app-surface-muted)]">
                                             <div
-                                                className="h-full rounded-full bg-[var(--primary)]"
+                                                className="h-full rounded-full bg-primary"
                                                 style={{ width: `${Math.max((item.total / maxCaseStatusTotal) * 100, 6)}%` }}
                                             />
                                         </div>
@@ -355,7 +355,7 @@ export default function Dashboard({
                                             </div>
                                             <p className="text-sm font-semibold text-[color:var(--primary)]">{sumWorkload(expert)}</p>
                                         </div>
-                                        <div className="mt-3 h-2 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
+                                        <div className="mt-3 h-2 overflow-hidden rounded-full bg-[color:var(--app-surface-muted)]">
                                             <div
                                                 className="h-full rounded-full bg-emerald-500"
                                                 style={{ width: `${Math.max((sumWorkload(expert) / maxWorkload) * 100, 6)}%` }}
@@ -379,7 +379,7 @@ export default function Dashboard({
                                     <Link
                                         key={`${matter.module}-${matter.id}`}
                                         href={matter.route}
-                                        className="surface-muted block px-4 py-4 transition hover:-translate-y-0.5"
+                                        className="surface-muted block px-4 py-4 transition-colors hover:bg-[color:var(--app-card-hover)] hover:border-[color:var(--app-border-strong)]"
                                     >
                                         <div className="flex items-start justify-between gap-4">
                                             <div>
@@ -475,8 +475,8 @@ function ProgressStat({
                 <p className="text-sm font-medium text-[color:var(--text)]">{label}</p>
                 <p className="text-lg font-semibold text-[color:var(--text)]">{value}</p>
             </div>
-            <div className="mt-3 h-2 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
-                <div className="h-full rounded-full bg-[var(--primary)]" style={{ width: `${Math.max((value / total) * 100, 6)}%` }} />
+            <div className="mt-3 h-2 overflow-hidden rounded-full bg-[color:var(--app-surface-muted)]">
+                <div className="h-full rounded-full bg-primary" style={{ width: `${Math.max((value / total) * 100, 6)}%` }} />
             </div>
         </div>
     );
@@ -493,7 +493,7 @@ function SectionTitle({
 }) {
     return (
         <div className="flex items-center justify-between gap-3">
-            <h2 className="text-xl font-semibold text-[color:var(--text)]">{title}</h2>
+            <h2 className="text-base font-semibold text-[color:var(--app-foreground)]">{title}</h2>
             {href && linkLabel ? (
                 <Link href={href} className="text-sm font-medium text-[color:var(--primary)]">
                     {linkLabel}
@@ -532,7 +532,7 @@ function MatterList({
                     <p className="text-sm text-[color:var(--muted)]">{emptyLabel}</p>
                 ) : (
                     items.map((item) => (
-                        <Link key={item.id} href={item.href} className="surface-muted block px-4 py-4 transition hover:-translate-y-0.5">
+                        <Link key={item.id} href={item.href} className="surface-muted block px-4 py-4 transition-colors hover:bg-[color:var(--app-card-hover)] hover:border-[color:var(--app-border-strong)]">
                             <div className="flex items-start justify-between gap-4">
                                 <div>
                                     <p className="text-xs uppercase text-[color:var(--muted)]">{item.reference}</p>

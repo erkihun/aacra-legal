@@ -141,7 +141,7 @@ export default function UpdateProfileInformation({
                             </div>
 
                             {mustVerifyEmail && user.email_verified_at === null ? (
-                                <div className="surface-muted rounded-[1.25rem] px-4 py-3">
+                                <div className="surface-muted rounded-card px-4 py-3">
                                     <p className="text-sm text-[color:var(--muted-strong)]">
                                         {t('profile.email_unverified')}{' '}
                                         <Link
@@ -157,7 +157,7 @@ export default function UpdateProfileInformation({
                             ) : null}
                         </div>
 
-                        <div className="rounded-[1.5rem] border border-[color:var(--border)] bg-[color:var(--surface-muted)] p-4">
+                        <div className="rounded-card border border-[color:var(--border)] bg-[color:var(--surface-muted)] p-4">
                             <div className="mb-4 flex items-center justify-between gap-3">
                                 <div>
                                     <h3 className="text-sm font-semibold uppercase tracking-[0.18em] text-[color:var(--muted)]">
@@ -243,8 +243,8 @@ function ImageUploadField({
 
     return (
         <FormField label={label} optional error={error} hint={hint}>
-            <div className="rounded-[1.25rem] border border-[color:var(--border)] bg-[color:var(--surface)] p-3">
-                <div className="surface-muted flex min-h-24 items-center justify-center overflow-hidden rounded-[1rem] px-3 py-3">
+            <div className="rounded-card border border-[color:var(--border)] bg-[color:var(--surface)] p-3">
+                <div className="surface-muted flex min-h-24 items-center justify-center overflow-hidden rounded-card px-3 py-3">
                     {previewUrl ? (
                         <img src={previewUrl} alt={label} className="max-h-20 object-contain" />
                     ) : (
@@ -256,7 +256,7 @@ function ImageUploadField({
                         type="file"
                         accept={accept}
                         onChange={(event) => onChange(event.target.files?.[0] ?? null)}
-                        className="input-ui text-sm file:mr-3 file:rounded-full file:border-0 file:bg-[var(--primary-soft)] file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-[color:var(--primary)]"
+                        className="input-ui text-sm file:mr-3 file:rounded-control file:border-0 file:bg-[var(--primary-soft)] file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-[color:var(--primary)]"
                     />
                 </div>
             </div>

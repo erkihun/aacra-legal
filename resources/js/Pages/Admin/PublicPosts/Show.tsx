@@ -48,7 +48,7 @@ export default function PublicPostShow({ postItem, can }: any) {
                 <div className="flex flex-wrap gap-2">
                     <StatusBadge value={postItem.status} />
                     {postItem.locale ? (
-                        <span className="rounded-full bg-[color:var(--surface-muted)] px-3 py-1 text-xs font-semibold uppercase text-[color:var(--muted-strong)]">
+                        <span className="rounded-control bg-[color:var(--surface-muted)] px-2 py-0.5 text-xs font-semibold uppercase text-[color:var(--muted-strong)]">
                             {postItem.locale}
                         </span>
                     ) : null}

@@ -113,7 +113,7 @@ export default function AdvisoryResponseCreate({
                                 type="file"
                                 multiple
                                 onChange={(event) => form.setData('attachments', Array.from(event.target.files ?? []))}
-                                className="input-ui file:me-4 file:rounded-full file:border-0 file:bg-[color:var(--primary-soft)] file:px-4 file:py-2 file:text-sm file:font-semibold file:text-[color:var(--primary)]"
+                                className="input-ui file:me-4 file:rounded-control file:border-0 file:bg-[color:var(--primary-soft)] file:px-4 file:py-2 file:text-sm file:font-semibold file:text-[color:var(--primary)]"
                             />
                         </FormField>
 

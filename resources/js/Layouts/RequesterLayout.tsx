@@ -50,24 +50,24 @@ export default function RequesterLayout({
     };
 
     return (
-        <div className="min-h-screen bg-app">
+        <div className="portal-shell admin-shell min-h-screen bg-[color:var(--app-background)]">
             {/* Top navigation bar */}
-            <header className="sticky top-0 z-30 border-b border-[color:var(--border)] bg-[color:var(--surface)] shadow-sm">
-                <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
+            <header data-admin-header className="sticky top-0 z-30 border-b border-[color:var(--app-border)] bg-[color:var(--app-surface)]">
+                <div className="mx-auto flex h-16 max-w-[1600px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
                     {/* Logo / brand */}
                     <Link href={route('requester.dashboard')} className="flex items-center gap-3 shrink-0">
-                        <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[color:var(--primary-soft)] text-[color:var(--primary)]">
+                        <span className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-control p-1 text-primary ring-1 ring-[color:var(--app-border)]">
                             {appMeta?.logo_url ? (
-                                <img src={appMeta.logo_url} alt={appMeta.application_short_name} className="h-full w-full object-cover rounded-xl" />
+                                <img src={appMeta.logo_url} alt={appMeta.application_short_name} className="h-full w-full object-contain" />
                             ) : (
                                 <ApplicationLogo className="h-5 w-5 fill-current" />
                             )}
                         </span>
                         <div className="hidden sm:block">
-                            <p className="text-xs font-semibold uppercase text-[color:var(--primary)]">
+                            <p className="text-[15px] font-medium leading-snug text-[color:var(--app-foreground)]">
                                 {t('requester.portal_name')}
                             </p>
-                            <p className="text-xs text-[color:var(--muted)]">{appMeta?.organization_name}</p>
+                            <p className="text-[11px] font-semibold uppercase tracking-wide text-[color:var(--app-muted-foreground)]">{appMeta?.organization_name}</p>
                         </div>
                     </Link>
 
@@ -77,10 +77,10 @@ export default function RequesterLayout({
                             <Link
                                 key={item.routeName}
                                 href={route(item.routeName)}
-                                className={`rounded-xl px-4 py-2 text-sm font-medium transition ${
+                                className={`relative rounded-md px-3 py-2 text-sm font-medium transition-colors ${
                                     isActive(item.pattern)
-                                        ? 'bg-[color:var(--primary)] text-white'
-                                        : 'text-[color:var(--text)] hover:bg-[color:var(--surface-muted)]'
+                                        ? 'bg-primary-50 text-primary dark:bg-primary-950 dark:text-primary-200'
+                                        : 'text-[color:var(--app-foreground)] hover:bg-[color:var(--app-surface-muted)]'
                                 }`}
                             >
                                 {item.label}
@@ -90,8 +90,8 @@ export default function RequesterLayout({
 
                     {/* Right side controls */}
                     <div className="flex items-center gap-3">
-                        {(props.availableLocales?.length ?? 0) > 1 ? <LanguageSwitcher /> : null}
-                        {appMeta?.appearance?.allow_user_theme_switching ? <ThemeSwitcher /> : null}
+                        {(props.availableLocales?.length ?? 0) > 1 ? <LanguageSwitcher variant="toolbar" /> : null}
+                        {appMeta?.appearance?.allow_user_theme_switching ? <ThemeSwitcher variant="toolbar" /> : null}
 
                         {requester ? (
                             <div className="flex items-center gap-2">
@@ -113,7 +113,7 @@ export default function RequesterLayout({
                         <button
                             type="button"
                             onClick={() => setMobileOpen(!mobileOpen)}
-                            className="flex h-9 w-9 items-center justify-center rounded-xl border border-[color:var(--border)] md:hidden"
+                            className="flex h-9 w-9 items-center justify-center rounded-md text-[color:var(--app-muted-foreground)] hover:bg-[color:var(--app-surface-muted)] md:hidden"
                             aria-label="Toggle menu"
                         >
                             <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2">
@@ -134,10 +134,10 @@ export default function RequesterLayout({
                                     key={item.routeName}
                                     href={route(item.routeName)}
                                     onClick={() => setMobileOpen(false)}
-                                    className={`rounded-xl px-4 py-2.5 text-sm font-medium transition ${
+                                    className={`rounded-md px-3 py-2.5 text-sm font-medium transition-colors ${
                                         isActive(item.pattern)
-                                            ? 'bg-[color:var(--primary)] text-white'
-                                            : 'text-[color:var(--text)] hover:bg-[color:var(--surface-muted)]'
+                                            ? 'bg-primary-50 text-primary dark:bg-primary-950 dark:text-primary-200'
+                                            : 'text-[color:var(--app-foreground)] hover:bg-[color:var(--app-surface-muted)]'
                                     }`}
                                 >
                                     {item.label}
@@ -150,17 +150,17 @@ export default function RequesterLayout({
 
             {/* Breadcrumbs */}
             {breadcrumbs && breadcrumbs.length > 0 ? (
-                <div className="border-b border-[color:var(--border)]/60 bg-[color:var(--surface-muted)]">
-                    <div className="mx-auto flex max-w-7xl items-center gap-2 px-4 py-2 sm:px-6">
+                <div className="border-b border-[color:var(--app-border)] bg-[color:var(--app-surface)]">
+                    <div className="mx-auto flex max-w-[1600px] items-center gap-1.5 px-4 py-2.5 text-xs sm:px-6 lg:px-8">
                         {breadcrumbs.map((crumb, i) => (
                             <span key={i} className="flex items-center gap-2">
-                                {i > 0 ? <span className="text-[color:var(--muted)]">/</span> : null}
+                                {i > 0 ? <span className="text-[color:var(--app-muted-foreground)] opacity-60">›</span> : null}
                                 {crumb.href ? (
-                                    <Link href={crumb.href} className="text-xs text-[color:var(--primary)] hover:underline">
+                                    <Link href={crumb.href} className="text-xs text-[color:var(--app-muted-foreground)] transition-colors hover:text-primary">
                                         {crumb.label}
                                     </Link>
                                 ) : (
-                                    <span className="text-xs text-[color:var(--muted)]">{crumb.label}</span>
+                                    <span className="text-xs font-medium text-[color:var(--app-foreground)]">{crumb.label}</span>
                                 )}
                             </span>
                         ))}
@@ -169,7 +169,7 @@ export default function RequesterLayout({
             ) : null}
 
             {/* Main content */}
-            <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
+            <main id="main-content" className="mx-auto max-w-[1600px] px-4 py-6 sm:px-6 lg:px-8">
                 {children}
             </main>
         </div>

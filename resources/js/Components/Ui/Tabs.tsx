@@ -28,7 +28,7 @@ export default function Tabs({
 
     return (
         <div className="space-y-5">
-            <div className="surface-muted flex flex-wrap gap-2 p-1.5" role="tablist">
+            <div className="flex flex-wrap gap-1 border-b border-[color:var(--app-border)]" role="tablist">
                 {items.map((item) => {
                     const active = item.key === activeItem?.key;
 
@@ -45,10 +45,10 @@ export default function Tabs({
                             aria-controls={`tab-panel-${item.key}`}
                             id={`tab-${item.key}`}
                             className={cn(
-                                'focus-ring rounded-full px-4 py-2.5 text-sm font-semibold transition',
+                                'focus-ring -mb-px border-b-2 px-3 py-2.5 text-sm font-medium transition-colors',
                                 active
-                                    ? 'bg-[var(--surface-strong)] text-[color:var(--text)] shadow-sm'
-                                    : 'text-[color:var(--muted-strong)] hover:bg-[color:var(--surface-strong)]',
+                                    ? 'border-primary text-[color:var(--app-foreground)]'
+                                    : 'border-transparent text-[color:var(--app-muted-foreground)] hover:border-[color:var(--app-border-strong)] hover:text-[color:var(--app-foreground)]',
                             )}
                         >
                             {item.label}

@@ -115,7 +115,7 @@ export default function AuditLogsIndex({
 
                 <SurfaceCard>
                     <div className="mb-5 flex items-center justify-between gap-3">
-                        <h2 className="text-xl font-semibold text-[color:var(--text)]">{t('audit.timeline')}</h2>
+                        <h2 className="text-base font-semibold text-[color:var(--app-foreground)]">{t('audit.timeline')}</h2>
                         <p className="text-sm text-[color:var(--muted)]">
                             {items.meta.total} {t('audit.entries')}
                         </p>

@@ -89,13 +89,13 @@ export default function NotificationsIndex({ notifications }: NotificationsPageP
                         <p className="text-xs font-semibold uppercase text-[color:var(--muted)]">
                             {t('notifications.unread')}
                         </p>
-                        <p className="mt-3 text-3xl font-semibold text-[color:var(--text)]">{unreadCount}</p>
+                        <p className="mt-2 text-2xl font-semibold tabular-nums text-[color:var(--text)]">{unreadCount}</p>
                     </SurfaceCard>
                     <SurfaceCard className="py-5">
                         <p className="text-xs font-semibold uppercase text-[color:var(--muted)]">
                             {t('notifications.total')}
                         </p>
-                        <p className="mt-3 text-3xl font-semibold text-[color:var(--text)]">{uniqueNotifications.length}</p>
+                        <p className="mt-2 text-2xl font-semibold tabular-nums text-[color:var(--text)]">{uniqueNotifications.length}</p>
                     </SurfaceCard>
                     <SurfaceCard className="py-5">
                         <p className="text-xs font-semibold uppercase text-[color:var(--muted)]">
@@ -123,7 +123,7 @@ export default function NotificationsIndex({ notifications }: NotificationsPageP
                                         <div className="flex items-center gap-3">
                                             <h2 className="text-lg font-semibold text-[color:var(--text)]">{item.title}</h2>
                                             {!item.read_at ? (
-                                                <span className="rounded-full bg-[var(--primary)] px-2 py-1 text-[11px] font-semibold uppercase text-white dark:text-slate-950">
+                                                <span className="rounded-control bg-[var(--primary)] px-2 py-0.5 text-[11px] font-semibold uppercase text-[color:var(--color-on-primary)]">
                                                     {t('notifications.unread')}
                                                 </span>
                                             ) : null}

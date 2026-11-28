@@ -33,11 +33,6 @@
         data-organization-name="{{ $appMeta['organization_name'] ?? __('app.name') }}"
         data-legal-department-name="{{ $appMeta['legal_department_name'] ?? '' }}"
         data-app-tagline="{{ $appMeta['tagline'] ?? '' }}"
-        style="
-            --primary: {{ $appMeta['appearance']['primary_color'] ?? '#0f766e' }};
-            --secondary: {{ $appMeta['appearance']['secondary_color'] ?? '#0ea5e9' }};
-            --accent: {{ $appMeta['appearance']['accent_color'] ?? '#f59e0b' }};
-        "
     >
         @inertia
     </body>

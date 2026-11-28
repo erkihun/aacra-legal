@@ -113,7 +113,7 @@ function ReportSection({
     return (
         <SurfaceCard>
             <div className="mb-5 flex items-center justify-between gap-3">
-                <h2 className="text-xl font-semibold text-[color:var(--text)]">{title}</h2>
+                <h2 className="text-base font-semibold text-[color:var(--app-foreground)]">{title}</h2>
                 {canExport ? (
                     <Link href={route('reports.export', exportType)} data={filters} className="btn-base btn-secondary focus-ring">
                         {t('reports.export_excel')}

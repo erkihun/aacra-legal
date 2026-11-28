@@ -49,7 +49,7 @@ export default function UsersShow({ userItem, can }: any) {
 
                 <div className="grid gap-4 xl:grid-cols-[1.2fr,0.8fr]">
                     <SurfaceCard>
-                        <div className="mb-4 flex items-center gap-4 rounded-[1.25rem] border border-[color:var(--border)] bg-[color:var(--surface-muted)] px-4 py-4">
+                        <div className="mb-4 flex items-center gap-4 rounded-card border border-[color:var(--border)] bg-[color:var(--surface-muted)] px-4 py-4">
                             <div className="flex h-20 w-20 items-center justify-center overflow-hidden rounded-full bg-[color:var(--primary-soft)] text-lg font-semibold text-[color:var(--primary)]">
                                 {userItem.avatar_url ? (
                                     <img src={userItem.avatar_url} alt={userItem.name} className="h-full w-full object-cover" />
@@ -103,7 +103,7 @@ export default function UsersShow({ userItem, can }: any) {
                                     userItem.permissions.map((permission: string) => (
                                         <span
                                             key={permission}
-                                            className="rounded-full bg-[color:var(--surface-muted)] px-3 py-1 text-xs font-semibold text-[color:var(--muted-strong)]"
+                                            className="rounded-control bg-[color:var(--surface-muted)] px-2 py-0.5 text-xs font-semibold text-[color:var(--muted-strong)]"
                                         >
                                             {translatePermissionName(permission, t)}
                                         </span>
@@ -145,7 +145,7 @@ function ImageDetail({ label, src }: { label: string; src?: string | null }) {
     return (
         <div className="surface-muted px-4 py-4">
             <p className="text-xs uppercase text-[color:var(--muted)]">{label}</p>
-            <div className="mt-3 flex min-h-40 items-center justify-center overflow-hidden rounded-[1rem] border border-[color:var(--border)] bg-[color:var(--surface-strong)] px-4 py-4">
+            <div className="mt-3 flex min-h-40 items-center justify-center overflow-hidden rounded-card border border-[color:var(--border)] bg-[color:var(--surface-strong)] px-4 py-4">
                 {src ? (
                     <img src={src} alt={label} className="max-h-28 object-contain" />
                 ) : (

@@ -65,7 +65,7 @@ export default function LetterPreview({ letterItem, pdfUrl, downloadUrl, printUr
                         <iframe
                             src={viewerUrl}
                             title={letterItem.reference_number ?? t('letters.preview_title')}
-                            className="h-[78vh] min-h-[640px] w-full rounded-[1.35rem] bg-white"
+                            className="h-[78vh] min-h-[640px] w-full rounded-card bg-white"
                         />
                     </div>
 

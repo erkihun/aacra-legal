@@ -11,7 +11,7 @@ export default function DangerButton({
             {...props}
             className={
                 `btn-base btn-danger focus-ring ${
-                    disabled && 'opacity-25'
+                    disabled ? 'opacity-60' : ''
                 } ` + className
             }
             disabled={disabled}

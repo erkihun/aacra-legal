@@ -274,17 +274,17 @@ export default function CasesShow({
                 </div>
                 <div className="flex flex-wrap gap-2">
                     {caseItem.assigned_team_leader?.name ? (
-                        <span className="rounded-full bg-[color:var(--surface-muted)] px-3 py-1 text-xs font-semibold text-[color:var(--muted-strong)]">
+                        <span className="rounded-control bg-[color:var(--surface-muted)] px-2 py-0.5 text-xs font-semibold text-[color:var(--muted-strong)]">
                             {t('cases.team_leader')}: {caseItem.assigned_team_leader.name}
                         </span>
                     ) : null}
                     {caseItem.assigned_legal_expert?.name ? (
-                        <span className="rounded-full bg-[color:var(--surface-muted)] px-3 py-1 text-xs font-semibold text-[color:var(--muted-strong)]">
+                        <span className="rounded-control bg-[color:var(--surface-muted)] px-2 py-0.5 text-xs font-semibold text-[color:var(--muted-strong)]">
                             {t('cases.expert')}: {caseItem.assigned_legal_expert.name}
                         </span>
                     ) : null}
                     {latestHearing?.hearing_date ? (
-                        <span className="rounded-full bg-[color:var(--surface-muted)] px-3 py-1 text-xs font-semibold text-[color:var(--muted-strong)]">
+                        <span className="rounded-control bg-[color:var(--surface-muted)] px-2 py-0.5 text-xs font-semibold text-[color:var(--muted-strong)]">
                             {t('cases.hearing_on')}: {formatDate(latestHearing.hearing_date)}
                         </span>
                     ) : null}
@@ -735,7 +735,7 @@ export default function CasesShow({
                                 onChange={(event) =>
                                     attachmentForm.setData('attachments', Array.from(event.target.files ?? []))
                                 }
-                                className="input-ui file:mr-4 file:rounded-full file:border-0 file:bg-[var(--primary-soft)] file:px-4 file:py-2 file:text-sm file:font-semibold file:text-[color:var(--primary)]"
+                                className="input-ui file:mr-4 file:rounded-control file:border-0 file:bg-[var(--primary-soft)] file:px-4 file:py-2 file:text-sm file:font-semibold file:text-[color:var(--primary)]"
                             />
                         </FormField>
                     ) : null}
@@ -1926,7 +1926,7 @@ export default function CasesShow({
                                 onChange={(event) =>
                                     attachmentForm.setData('attachments', Array.from(event.target.files ?? []))
                                 }
-                                className="input-ui file:mr-4 file:rounded-full file:border-0 file:bg-[var(--primary-soft)] file:px-4 file:py-2 file:text-sm file:font-semibold file:text-[color:var(--primary)]"
+                                className="input-ui file:mr-4 file:rounded-control file:border-0 file:bg-[var(--primary-soft)] file:px-4 file:py-2 file:text-sm file:font-semibold file:text-[color:var(--primary)]"
                             />
                         </FormField>
                     )}
@@ -2233,7 +2233,7 @@ function WorkspaceInfoRow({ label, value }: { label: string; value: ReactNode })
 
 function WorkspaceCountBadge({ value }: { value: number }) {
     return (
-        <span className="rounded-full bg-[color:var(--surface-muted)] px-3 py-1 text-xs font-semibold uppercase text-[color:var(--muted-strong)]">
+        <span className="rounded-control bg-[color:var(--surface-muted)] px-2 py-0.5 text-xs font-semibold uppercase text-[color:var(--muted-strong)]">
             {value}
         </span>
     );

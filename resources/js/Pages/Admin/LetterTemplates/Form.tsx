@@ -336,7 +336,7 @@ export default function LetterTemplateForm({ templateItem, canDelete, placeholde
                                         form.setData('header_image', file);
                                         setHeaderPreviewUrl(file ? URL.createObjectURL(file) : (templateItem?.header_image_url ?? null));
                                     }}
-                                    className="input-ui file:mr-4 file:rounded-full file:border-0 file:bg-[var(--primary-soft)] file:px-4 file:py-2 file:text-sm file:font-semibold file:text-[color:var(--primary)]"
+                                    className="input-ui file:mr-4 file:rounded-control file:border-0 file:bg-[var(--primary-soft)] file:px-4 file:py-2 file:text-sm file:font-semibold file:text-[color:var(--primary)]"
                                 />
                             </FormField>
                             <FormField label={t('letter_templates.fields.footer_image')} optional error={form.errors.footer_image}>
@@ -348,7 +348,7 @@ export default function LetterTemplateForm({ templateItem, canDelete, placeholde
                                         form.setData('footer_image', file);
                                         setFooterPreviewUrl(file ? URL.createObjectURL(file) : (templateItem?.footer_image_url ?? null));
                                     }}
-                                    className="input-ui file:mr-4 file:rounded-full file:border-0 file:bg-[var(--primary-soft)] file:px-4 file:py-2 file:text-sm file:font-semibold file:text-[color:var(--primary)]"
+                                    className="input-ui file:mr-4 file:rounded-control file:border-0 file:bg-[var(--primary-soft)] file:px-4 file:py-2 file:text-sm file:font-semibold file:text-[color:var(--primary)]"
                                 />
                             </FormField>
                         </div>
@@ -414,7 +414,7 @@ export default function LetterTemplateForm({ templateItem, canDelete, placeholde
                                     <button
                                         key={field.token}
                                         type="button"
-                                        className="rounded-full border border-[color:var(--border)] px-3 py-2 text-sm font-medium text-[color:var(--muted-strong)] transition hover:bg-[color:var(--surface-muted)]"
+                                        className="rounded-control border border-[color:var(--app-border-strong)] px-3 py-1.5 text-sm font-medium text-[color:var(--muted-strong)] transition hover:bg-[color:var(--surface-muted)]"
                                         title={field.description}
                                         onClick={() => {
                                             form.setData((data) => ({

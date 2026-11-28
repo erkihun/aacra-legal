@@ -132,9 +132,9 @@ export default function SystemSettingsIndex({
         allow_user_theme_switching: Boolean(settingsGroups.appearance.allow_user_theme_switching ?? true),
         sidebar_compact_default: Boolean(settingsGroups.appearance.sidebar_compact_default ?? false),
         table_density: settingsGroups.appearance.table_density ?? 'comfortable',
-        primary_color: settingsGroups.appearance.primary_color ?? '#0f766e',
-        secondary_color: settingsGroups.appearance.secondary_color ?? '#0ea5e9',
-        accent_color: settingsGroups.appearance.accent_color ?? '#f59e0b',
+        primary_color: settingsGroups.appearance.primary_color ?? '#122170',
+        secondary_color: settingsGroups.appearance.secondary_color ?? '#1d3084',
+        accent_color: settingsGroups.appearance.accent_color ?? '#d12908',
         button_style: settingsGroups.appearance.button_style ?? 'pill',
         card_radius: settingsGroups.appearance.card_radius ?? 'soft',
     });
@@ -344,7 +344,7 @@ function SettingsGroupPanel({
 
                         <div className="surface-muted flex flex-col justify-between gap-5 px-5 py-5">
                             <div>
-                                <p className="text-xs font-semibold uppercase text-[color:var(--primary)]">
+                                <p className="text-[11px] font-semibold uppercase tracking-wide text-[color:var(--app-muted-foreground)]">
                                     {t('settings.preview_identity')}
                                 </p>
                                 <h3 className="mt-3 text-2xl font-semibold text-[color:var(--text)]">
@@ -412,7 +412,7 @@ function SettingsGroupPanel({
                         </div>
 
                         <div className="surface-muted space-y-4 px-5 py-5">
-                            <p className="text-xs font-semibold uppercase text-[color:var(--primary)]">
+                            <p className="text-[11px] font-semibold uppercase tracking-wide text-[color:var(--app-muted-foreground)]">
                                 {t('settings.preview_contact')}
                             </p>
                             <PreviewLine label={t('settings.fields.office_name')} value={form.data.office_name} />
@@ -870,7 +870,7 @@ function SettingsGroupPanel({
                                                         ),
                                                     }));
                                                 }}
-                                                className="input-ui file:mr-4 file:rounded-full file:border-0 file:bg-[var(--primary-soft)] file:px-4 file:py-2 file:text-sm file:font-semibold file:text-[color:var(--primary)]"
+                                                className="input-ui file:mr-4 file:rounded-control file:border-0 file:bg-[var(--primary-soft)] file:px-4 file:py-2 file:text-sm file:font-semibold file:text-[color:var(--primary)]"
                                             />
                                         </div>
                                     </FormField>
@@ -908,7 +908,7 @@ function SettingsGroupPanel({
                     </div>
 
                     <div className="surface-muted space-y-4 px-5 py-5">
-                        <p className="text-xs font-semibold uppercase text-[color:var(--primary)]">
+                        <p className="text-[11px] font-semibold uppercase tracking-wide text-[color:var(--app-muted-foreground)]">
                             {t('settings.preview_branding')}
                         </p>
                         <div className="grid gap-3">
@@ -916,7 +916,7 @@ function SettingsGroupPanel({
                             <ColorPreview label={t('settings.fields.secondary_color')} value={form.data.secondary_color} />
                             <ColorPreview label={t('settings.fields.accent_color')} value={form.data.accent_color} />
                         </div>
-                        <div className="rounded-[1.25rem] border border-[color:var(--border)] bg-[color:var(--surface-strong)] p-4">
+                        <div className="rounded-card border border-[color:var(--border)] bg-[color:var(--surface-strong)] p-4">
                             <div className="flex flex-wrap gap-2">
                                 <span
                                     className="btn-base"
@@ -1114,7 +1114,7 @@ function FileField({
                     type="file"
                     accept={accept}
                     onChange={(event) => onChange(event.target.files?.[0] ?? null)}
-                    className="input-ui file:mr-4 file:rounded-full file:border-0 file:bg-[var(--primary-soft)] file:px-4 file:py-2 file:text-sm file:font-semibold file:text-[color:var(--primary)]"
+                    className="input-ui file:mr-4 file:rounded-control file:border-0 file:bg-[var(--primary-soft)] file:px-4 file:py-2 file:text-sm file:font-semibold file:text-[color:var(--primary)]"
                 />
             </div>
         </FormField>
@@ -1123,7 +1123,7 @@ function FileField({
 
 function ColorPreview({ label, value }: { label: string; value: string }) {
     return (
-        <div className="flex items-center justify-between gap-3 rounded-[1rem] border border-[color:var(--border)] bg-[color:var(--surface-strong)] px-4 py-3">
+        <div className="flex items-center justify-between gap-3 rounded-card border border-[color:var(--border)] bg-[color:var(--surface-strong)] px-4 py-3">
             <div>
                 <p className="text-xs uppercase text-[color:var(--muted)]">{label}</p>
                 <p className="mt-1 text-sm font-semibold text-[color:var(--text)]">{value}</p>
@@ -1143,7 +1143,7 @@ function PreviewLine({
     multiline?: boolean;
 }) {
     return (
-        <div className="rounded-[1rem] border border-[color:var(--border)] bg-[color:var(--surface-strong)] px-4 py-3">
+        <div className="rounded-card border border-[color:var(--border)] bg-[color:var(--surface-strong)] px-4 py-3">
             <p className="text-xs uppercase text-[color:var(--muted)]">{label}</p>
             <p className={`mt-2 text-sm text-[color:var(--text)] ${multiline ? 'whitespace-pre-line leading-7' : 'font-medium'}`}>
                 {value || '-'}

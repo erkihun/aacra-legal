@@ -147,7 +147,7 @@ export default function PublicPostForm({ postItem, canDelete, statusOptions, loc
                                         type="file"
                                         accept="image/png,image/jpeg,image/webp"
                                         onChange={(event) => form.setData('cover_image', event.target.files?.[0] ?? null)}
-                                        className="input-ui file:mr-4 file:rounded-full file:border-0 file:bg-[var(--primary-soft)] file:px-4 file:py-2 file:text-sm file:font-semibold file:text-[color:var(--primary)]"
+                                        className="input-ui file:mr-4 file:rounded-control file:border-0 file:bg-[var(--primary-soft)] file:px-4 file:py-2 file:text-sm file:font-semibold file:text-[color:var(--primary)]"
                                     />
                                 </FormField>
 

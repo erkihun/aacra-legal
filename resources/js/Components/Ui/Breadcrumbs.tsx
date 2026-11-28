@@ -1,3 +1,4 @@
+import { ChevronRight } from '@/Components/NavIcons';
 import { cn } from '@/lib/cn';
 import { Link } from '@inertiajs/react';
 
@@ -6,35 +7,56 @@ export type BreadcrumbItem = {
     href?: string;
 };
 
-export default function Breadcrumbs({
-    items,
-    className,
-}: {
-    items: BreadcrumbItem[];
-    className?: string;
-}) {
-    if (items.length === 0) {
+/**
+ * EUISIS breadcrumb trail. Phones show only the way back ("‹ Parent"); the
+ * full trail is read out (sr-only) and shown from `sm` up.
+ */
+export default function Breadcrumbs({ items, className }: { items: BreadcrumbItem[]; className?: string }) {
+    if (items.length < 2) {
         return null;
     }
 
+    const parent = items[items.length - 2];
+    const parentClass = 'inline-flex max-w-full items-center gap-1 rounded-sm font-medium text-[color:var(--app-foreground)] sm:hidden';
+
     return (
-        <nav aria-label="Breadcrumb" className={cn('flex flex-wrap items-center gap-2 text-sm', className)}>
-            {items.map((item, index) => (
-                <div key={`${item.label}-${index}`} className="flex items-center gap-2">
-                    {index > 0 ? (
-                        <svg viewBox="0 0 20 20" className="h-4 w-4 text-[color:var(--muted)]" fill="none" stroke="currentColor" strokeWidth="1.6">
-                            <path d="m8 5 5 5-5 5" />
-                        </svg>
-                    ) : null}
-                    {item.href ? (
-                        <Link href={item.href} className="text-[color:var(--muted-strong)] transition hover:text-[color:var(--text)]">
-                            {item.label}
-                        </Link>
-                    ) : (
-                        <span className="font-medium text-[color:var(--text)]">{item.label}</span>
-                    )}
-                </div>
-            ))}
+        <nav aria-label="Breadcrumb" className={cn('min-w-0 overflow-x-auto text-xs text-[color:var(--app-muted-foreground)]', className)}>
+            {parent.href ? (
+                <Link href={parent.href} className={`${parentClass} transition-colors hover:text-primary`} aria-hidden="true" tabIndex={-1}>
+                    <ChevronRight className="h-3 w-3 shrink-0 rotate-180 opacity-60 rtl:rotate-0" aria-hidden="true" />
+                    <span className="truncate">{parent.label}</span>
+                </Link>
+            ) : (
+                <span className={parentClass} aria-hidden="true">
+                    <ChevronRight className="h-3 w-3 shrink-0 rotate-180 opacity-60 rtl:rotate-0" aria-hidden="true" />
+                    <span className="truncate">{parent.label}</span>
+                </span>
+            )}
+            <ol className="sr-only flex min-w-max items-center gap-1.5 whitespace-nowrap sm:not-sr-only sm:flex">
+                {items.map((item, index) => {
+                    const last = index === items.length - 1;
+
+                    return (
+                        <li key={`${item.label}-${index}`} className="flex min-w-0 items-center gap-1.5">
+                            {index > 0 && <ChevronRight className="h-3 w-3 shrink-0 opacity-60" aria-hidden="true" />}
+                            {last ? (
+                                <span aria-current="page" className="max-w-[16rem] truncate font-medium text-[color:var(--app-foreground)]">
+                                    {item.label}
+                                </span>
+                            ) : item.href ? (
+                                <Link
+                                    href={item.href}
+                                    className="max-w-[12rem] truncate rounded-sm transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                                >
+                                    {item.label}
+                                </Link>
+                            ) : (
+                                <span className="max-w-[12rem] truncate">{item.label}</span>
+                            )}
+                        </li>
+                    );
+                })}
+            </ol>
         </nav>
     );
 }

@@ -11,7 +11,7 @@ export default function PrimaryButton({
             {...props}
             className={
                 `btn-base btn-primary focus-ring ${
-                    disabled && 'opacity-25'
+                    disabled ? 'opacity-60' : ''
                 } ` + className
             }
             disabled={disabled}

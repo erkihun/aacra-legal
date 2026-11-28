@@ -96,7 +96,7 @@ function StatCard({ label, value }: { label: string; value: number }) {
     return (
         <div className="surface-card rounded-2xl border border-[color:var(--border)] bg-[color:var(--surface)] p-5">
             <p className="text-xs font-semibold uppercase text-[color:var(--muted)]">{label}</p>
-            <p className="mt-2 text-3xl font-bold text-[color:var(--text)]">{value}</p>
+            <p className="mt-2 text-2xl font-semibold tabular-nums text-[color:var(--text)]">{value}</p>
         </div>
     );
 }

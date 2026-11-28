@@ -439,7 +439,7 @@ export default function CasesCreate({
                                     type="file"
                                     multiple
                                     onChange={(event) => setData('attachments', Array.from(event.target.files ?? []))}
-                                    className="input-ui file:me-4 file:rounded-full file:border-0 file:bg-[color:var(--primary-soft)] file:px-4 file:py-2 file:text-sm file:font-semibold file:text-[color:var(--primary)]"
+                                    className="input-ui file:me-4 file:rounded-control file:border-0 file:bg-[color:var(--primary-soft)] file:px-4 file:py-2 file:text-sm file:font-semibold file:text-[color:var(--primary)]"
                                 />
                             </FormField>
                         </div>
@@ -453,7 +453,7 @@ export default function CasesCreate({
                                     {caseItem?.attachments?.map((attachment) => (
                                         <span
                                             key={attachment.id}
-                                            className="rounded-full bg-[color:var(--surface-muted)] px-3 py-1 text-xs text-[color:var(--muted)]"
+                                            className="rounded-control bg-[color:var(--surface-muted)] px-2 py-0.5 text-xs text-[color:var(--muted)]"
                                         >
                                             {attachment.original_name}
                                         </span>

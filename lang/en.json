@@ -1678,5 +1678,17 @@
     "Letter template updated successfully.": "Letter template updated successfully.",
     "Letter template deleted successfully.": "Letter template deleted successfully.",
     "Letter template duplicated successfully.": "Letter template duplicated successfully.",
-    ":name copy": ":name copy"
+    ":name copy": ":name copy",
+    "navigation.filter_menu": "Filter menu",
+    "navigation.no_results": "No matching pages",
+    "navigation.collapse_sidebar": "Collapse sidebar",
+    "navigation.expand_sidebar": "Expand sidebar",
+    "navigation.open_menu": "Open menu",
+    "navigation.close_menu": "Close menu",
+    "navigation.main_navigation": "Main navigation",
+    "navigation.command_menu": "Search pages",
+    "navigation.search_navigation": "Search pages…",
+    "navigation.account_menu": "Account menu",
+    "navigation.signed_in_as": "Signed in as",
+    "navigation.skip_to_content": "Skip to content"
 }

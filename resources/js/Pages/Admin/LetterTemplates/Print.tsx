@@ -31,10 +31,10 @@ export default function LetterTemplatePrint({ templateItem, previewData = defaul
                             <h1 className="mt-1 text-2xl font-semibold">{templateItem.name}</h1>
                         </div>
                         <div className="flex gap-2">
-                            <button type="button" onClick={() => window.print()} className="rounded-full border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700">
+                            <button type="button" onClick={() => window.print()} className="btn-base btn-secondary">
                                 {t('letter_templates.actions.print')}
                             </button>
-                            <button type="button" onClick={() => window.close()} className="rounded-full border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700">
+                            <button type="button" onClick={() => window.close()} className="btn-base btn-secondary">
                                 {t('common.close')}
                             </button>
                         </div>
