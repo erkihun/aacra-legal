@@ -143,10 +143,10 @@ export default function SignInPage({ headTitle, subtitle, status, action, resetH
                     </Link>
                 </div>
 
-                <div className="relative hidden flex-1 flex-col justify-center px-12 pb-6 lg:flex">
+                <div className="relative hidden flex-1 flex-col items-center justify-center px-12 pb-6 text-center lg:flex">
                     {/* The emblem: scales of justice floating inside a slowly turning ring. */}
                     <Rise delay={80} className="mb-10">
-                        <div className="relative h-28 w-28">
+                        <div className="relative mx-auto h-28 w-28">
                             <div className="si-spin absolute inset-0 rounded-full border border-dashed border-white/25" aria-hidden="true" />
                             <div className="absolute inset-3 rounded-full bg-white/[0.06] ring-1 ring-white/15" aria-hidden="true" />
                             <div className="si-float absolute inset-0 flex items-center justify-center">
@@ -167,7 +167,7 @@ export default function SignInPage({ headTitle, subtitle, status, action, resetH
                         </Rise>
                     ) : null}
 
-                    <ul className="mt-9 max-w-md space-y-3">
+                    <ul className="mt-9 w-full max-w-sm space-y-3 text-left">
                         {services.map((service, i) => (
                             <li key={service.key}>
                                 <Rise delay={320 + i * 90} className="flex items-center gap-3 rounded-lg bg-white/[0.06] px-4 py-3 ring-1 ring-white/10">
