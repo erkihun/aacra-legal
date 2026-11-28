@@ -1,6 +1,7 @@
 import PrimaryButton from '@/Components/PrimaryButton';
 import FormField from '@/Components/Ui/FormField';
-import SurfaceCard from '@/Components/Ui/SurfaceCard';
+import SectionCard from '@/Components/Ui/SectionCard';
+import { UserIcon } from '@/Components/NavIcons';
 import TextInput from '@/Components/TextInput';
 import { cn } from '@/lib/cn';
 import { finishSuccessfulSubmission } from '@/lib/form-submission';
@@ -58,14 +59,15 @@ export default function UpdateProfileInformation({
     };
 
     return (
-        <SurfaceCard className={cn('overflow-hidden p-5 sm:p-6', className)}>
+        <SectionCard
+            id="profile-information-title"
+            icon={<UserIcon />}
+            title={t('profile.information_title')}
+            description={t('profile.information_help')}
+            className={className}
+        >
             <section>
-                <header className="space-y-1">
-                    <h2 className="text-lg font-semibold text-[color:var(--text)]">{t('profile.information_title')}</h2>
-                    <p className="text-sm text-[color:var(--muted-strong)]">{t('profile.information_help')}</p>
-                </header>
-
-                <form onSubmit={submit} className="mt-5 space-y-5">
+                <form onSubmit={submit} className="space-y-5">
                     <div className="grid gap-5 xl:grid-cols-[minmax(0,1.2fr),minmax(17rem,0.92fr)] xl:items-start">
                         <div className="space-y-4">
                             <div className="grid gap-4 md:grid-cols-2">
@@ -202,7 +204,7 @@ export default function UpdateProfileInformation({
                     </div>
                 </form>
             </section>
-        </SurfaceCard>
+        </SectionCard>
     );
 }
 

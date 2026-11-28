@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Middleware;
 
+use App\Http\Controllers\NotificationController;
 use App\Models\RequesterAccount;
 use App\Models\User;
 use App\Services\SystemSettingsService;
@@ -69,8 +70,10 @@ class HandleInertiaRequests extends Middleware
             'appMeta' => $appMeta,
             'notificationSummary' => $user ? [
                 'unread_count' => NotificationFingerprint::deduplicate($user->unreadNotifications()->get())->count(),
+                'recent' => app(NotificationController::class)->recentFor($user),
             ] : [
                 'unread_count' => 0,
+                'recent' => [],
             ],
             'requesterAuth' => [
                 'user' => $requesterUser ? [

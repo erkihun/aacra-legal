@@ -1,3 +1,4 @@
+import { PublicCardDecor, PublicContainer, PublicPageHeader, publicButtonPrimary, publicButtonSecondary, publicCardClass } from '@/Components/Public/PublicPage';
 import PublicLayout from '@/Layouts/PublicLayout';
 import { useDateFormatter } from '@/lib/dates';
 import { useI18n } from '@/lib/i18n';
@@ -23,6 +24,11 @@ type PostsShowProps = {
     }>;
 };
 
+/**
+ * One public update, in the EUISIS Announcement show page: the navy page
+ * header with breadcrumbs and publication line, then the white reading band.
+ * ACLCMS's portal call-to-action and related updates sit in the side column.
+ */
 export default function PostsShow({ post, relatedPosts }: PostsShowProps) {
     const { t } = useI18n();
     const { formatDate } = useDateFormatter();
@@ -33,85 +39,105 @@ export default function PostsShow({ post, relatedPosts }: PostsShowProps) {
         <PublicLayout title={post.title} description={post.summary}>
             <Head title={post.title} />
 
-            <div className="grid gap-6 xl:grid-cols-[minmax(0,1.4fr),22rem]">
-                <article className="surface-card-strong overflow-hidden">
-                    {post.cover_image_url ? (
-                        <img src={post.cover_image_url} alt={post.title} className="h-56 w-full object-cover sm:h-72 lg:h-80" />
-                    ) : null}
+            <PublicPageHeader
+                title={post.title}
+                description={post.summary}
+                breadcrumbs={[{ label: t('public.nav.updates'), href: route('posts.index') }, { label: post.title }]}
+                meta={
+                    post.published_at || post.author ? (
+                        <span className="flex flex-wrap gap-x-4 gap-y-1">
+                            {post.published_at ? (
+                                <span>
+                                    {t('status.published')}: {formatDate(post.published_at)}
+                                </span>
+                            ) : null}
+                            {post.author ? <span>{post.author}</span> : null}
+                        </span>
+                    ) : undefined
+                }
+            />
 
-                    <div className="px-6 py-8 sm:px-8">
-                        <Link href={route('posts.index')} className="text-sm font-semibold text-[color:var(--primary)]">
-                            {t('public.posts.back_to_updates')}
-                        </Link>
+            <div className="bg-white py-12 sm:py-20 dark:bg-slate-950">
+                <PublicContainer className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_320px]">
+                    <article className="min-w-0 max-w-3xl">
+                        {post.cover_image_url ? (
+                            <img
+                                src={post.cover_image_url}
+                                alt={post.title}
+                                className="mb-6 max-h-96 w-full rounded-card border border-gray-200 object-cover dark:border-slate-800"
+                            />
+                        ) : null}
 
-                        <p className="mt-5 break-words text-xs font-semibold uppercase text-[color:var(--muted)]">
-                            {formatDate(post.published_at)}
-                            {post.author ? ` · ${post.author}` : ''}
-                        </p>
-                        <h1 className="mt-3 text-3xl font-semibold leading-tight text-[color:var(--text)] sm:text-4xl">
-                            {post.title}
-                        </h1>
-                        <p className="mt-5 text-base leading-7 text-[color:var(--muted-strong)] sm:text-lg sm:leading-8">
-                            {post.summary}
-                        </p>
-
-                        <div className="mt-8 whitespace-pre-wrap break-words text-sm leading-7 text-[color:var(--text)] sm:text-base sm:leading-8">
+                        <div className="public-prose whitespace-pre-wrap text-base leading-8 text-gray-800 [overflow-wrap:anywhere] dark:text-slate-200">
                             {post.body}
                         </div>
-                    </div>
-                </article>
 
-                <aside className="space-y-4">
-                    <div className="surface-card px-5 py-5">
-                        <p className="text-xs font-semibold uppercase text-[color:var(--primary)]">
-                            {t('public.cta.eyebrow')}
-                        </p>
-                        <h2 className="mt-3 text-xl font-semibold text-[color:var(--text)]">
-                            {t('public.cta.side_title')}
-                        </h2>
-                        <p className="mt-3 text-sm leading-7 text-[color:var(--muted-strong)]">
-                            {t('public.cta.side_description')}
-                        </p>
-                        <div className="mt-5 grid gap-3">
-                            {isAuthenticated ? (
-                                <>
-                                    <Link href={route('dashboard')} className="btn-base btn-primary focus-ring w-full">
-                                        {t('navigation.dashboard')}
-                                    </Link>
-                                    <Link href={route('advisory.index')} className="btn-base btn-secondary focus-ring w-full">
-                                        {t('public.actions.track_requests')}
-                                    </Link>
-                                </>
+                        <div className="mt-10 border-t border-gray-200 pt-6 dark:border-slate-800">
+                            <Link href={route('posts.index')} className={publicButtonSecondary}>
+                                {t('public.posts.back_to_updates')}
+                            </Link>
+                        </div>
+                    </article>
+
+                    <aside className="min-w-0 space-y-4 self-start">
+                        <div className={publicCardClass}>
+                            <PublicCardDecor />
+                            <p className="relative text-xs font-semibold text-primary dark:text-blue-300">{t('public.cta.eyebrow')}</p>
+                            <h2 className="relative mt-2 text-lg font-bold text-gray-900 dark:text-slate-100">{t('public.cta.side_title')}</h2>
+                            <p className="relative mt-2 text-sm leading-relaxed text-gray-600 dark:text-slate-400">{t('public.cta.side_description')}</p>
+                            <div className="relative mt-5 grid gap-3">
+                                {isAuthenticated ? (
+                                    <>
+                                        <Link href={route('dashboard')} className={`${publicButtonPrimary} w-full`}>
+                                            {t('navigation.dashboard')}
+                                        </Link>
+                                        <Link href={route('advisory.index')} className={`${publicButtonSecondary} w-full`}>
+                                            {t('public.actions.track_requests')}
+                                        </Link>
+                                    </>
+                                ) : (
+                                    <>
+                                        <Link href={route('posts.index')} className={`${publicButtonPrimary} w-full`}>
+                                            {t('public.actions.read_updates')}
+                                        </Link>
+                                        <Link href={`${route('home')}#contact`} className={`${publicButtonSecondary} w-full`}>
+                                            {t('public.nav.contact')}
+                                        </Link>
+                                    </>
+                                )}
+                            </div>
+                        </div>
+
+                        <section aria-labelledby="related-heading" className={publicCardClass}>
+                            <PublicCardDecor glow={false} />
+                            <h2 id="related-heading" className="relative text-lg font-bold text-gray-900 dark:text-slate-100">
+                                {t('public.posts.related_title')}
+                            </h2>
+                            {relatedPosts.length === 0 ? (
+                                <p className="relative mt-3 text-sm text-gray-500 dark:text-slate-400">{t('public.posts.empty')}</p>
                             ) : (
-                                <>
-                                    <Link href={route('posts.index')} className="btn-base btn-primary focus-ring w-full">
-                                        {t('public.actions.read_updates')}
-                                    </Link>
-                                    <Link href={`${route('home')}#contact`} className="btn-base btn-secondary focus-ring w-full">
-                                        {t('public.nav.contact')}
-                                    </Link>
-                                </>
+                                <ul className="relative mt-3 divide-y divide-gray-200 dark:divide-slate-800">
+                                    {relatedPosts.map((item) => (
+                                        <li key={item.id} className="py-3">
+                                            {item.published_at ? (
+                                                <p className="text-xs text-gray-500 dark:text-slate-400">{formatDate(item.published_at)}</p>
+                                            ) : null}
+                                            <Link
+                                                href={item.url}
+                                                className="mt-0.5 block text-sm font-semibold text-gray-900 [overflow-wrap:anywhere] hover:text-primary hover:underline dark:text-slate-100"
+                                            >
+                                                {item.title}
+                                            </Link>
+                                            {item.summary ? (
+                                                <p className="mt-1 line-clamp-2 text-sm text-gray-600 dark:text-slate-400">{item.summary}</p>
+                                            ) : null}
+                                        </li>
+                                    ))}
+                                </ul>
                             )}
-                        </div>
-                    </div>
-
-                    <div className="surface-card px-5 py-5">
-                        <h2 className="text-lg font-semibold text-[color:var(--text)]">
-                            {t('public.posts.related_title')}
-                        </h2>
-                        <div className="mt-4 space-y-3">
-                            {relatedPosts.map((item) => (
-                                <Link key={item.id} href={item.url} className="surface-muted block px-4 py-4 transition hover:-translate-y-0.5">
-                                    <p className="text-xs uppercase text-[color:var(--muted)]">
-                                        {formatDate(item.published_at)}
-                                    </p>
-                                    <p className="mt-2 font-semibold text-[color:var(--text)]">{item.title}</p>
-                                    <p className="mt-2 text-sm leading-6 text-[color:var(--muted-strong)]">{item.summary}</p>
-                                </Link>
-                            ))}
-                        </div>
-                    </div>
-                </aside>
+                        </section>
+                    </aside>
+                </PublicContainer>
             </div>
         </PublicLayout>
     );

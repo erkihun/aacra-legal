@@ -130,7 +130,7 @@ export default function CasesCreate({
                 <form onSubmit={submit} className="space-y-6">
                     <SurfaceCard className="space-y-8">
                         <div className="border-b border-[color:var(--border)] pb-5">
-                            <h2 className="text-lg font-semibold text-[color:var(--text)]">
+                            <h2 className="text-base font-semibold text-[color:var(--app-foreground)]">
                                 {t('cases.form_title')}
                             </h2>
                             <p className="mt-1 text-sm text-[color:var(--muted)]">

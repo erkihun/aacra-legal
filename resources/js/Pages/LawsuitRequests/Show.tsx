@@ -140,7 +140,7 @@ export default function LawsuitRequestShow({
                                 <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[color:var(--muted)]">
                                     {t('common.workspace')}
                                 </p>
-                                <h2 className="text-lg font-semibold text-[color:var(--text)]">
+                                <h2 className="text-base font-semibold text-[color:var(--app-foreground)]">
                                     {t('navigation.lawsuit_requests')}
                                 </h2>
                                 <p className="text-sm text-[color:var(--muted-strong)]">{requestItem.subject}</p>
@@ -184,7 +184,7 @@ export default function LawsuitRequestShow({
                     <div className="min-w-0 space-y-4">
                         {currentPanel === 'overview' ? (
                             <SurfaceCard className="space-y-5 p-6">
-                                <h2 className="text-lg font-semibold text-[color:var(--text)]">
+                                <h2 className="text-base font-semibold text-[color:var(--app-foreground)]">
                                     {t('common.overview')}
                                 </h2>
 
@@ -228,7 +228,7 @@ export default function LawsuitRequestShow({
 
                         {currentPanel === 'review' && can.review ? (
                             <SurfaceCard className="space-y-6 p-6">
-                                <h2 className="text-lg font-semibold text-[color:var(--text)]">
+                                <h2 className="text-base font-semibold text-[color:var(--app-foreground)]">
                                     {t('lawsuit_requests.review_action')}
                                 </h2>
 
@@ -283,7 +283,7 @@ export default function LawsuitRequestShow({
 
                         {currentPanel === 'attachments' && attachmentSectionEnabled ? (
                             <SurfaceCard className="space-y-6 p-6">
-                                <h2 className="text-lg font-semibold text-[color:var(--text)]">
+                                <h2 className="text-base font-semibold text-[color:var(--app-foreground)]">
                                     {t('common.attachments')}
                                 </h2>
 

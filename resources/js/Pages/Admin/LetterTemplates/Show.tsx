@@ -85,7 +85,7 @@ export default function LetterTemplateShow({ templateItem, previewData = default
 
                 <div className="grid gap-4 xl:grid-cols-[0.92fr,1.08fr]">
                     <SurfaceCard>
-                        <h2 className="text-lg font-semibold text-[color:var(--text)]">{t('common.overview')}</h2>
+                        <h2 className="text-base font-semibold text-[color:var(--app-foreground)]">{t('common.overview')}</h2>
                         <div className="mt-4 grid gap-4 md:grid-cols-2">
                             <Detail label={t('common.code')} value={templateItem.code} />
                             <Detail label={t('letter_templates.fields.document_type')} value={templateItem.document_type} />
@@ -104,7 +104,7 @@ export default function LetterTemplateShow({ templateItem, previewData = default
                     </SurfaceCard>
 
                     <SurfaceCard className="space-y-4">
-                        <h2 className="text-lg font-semibold text-[color:var(--text)]">{t('letter_templates.sections.header_footer_assets')}</h2>
+                        <h2 className="text-base font-semibold text-[color:var(--app-foreground)]">{t('letter_templates.sections.header_footer_assets')}</h2>
                         <div className="grid gap-4">
                             <AssetPreview title={t('letter_templates.fields.header_image')} imageUrl={templateItem.header_image_url ?? null} emptyLabel={t('letter_templates.empty_header_image')} />
                             <AssetPreview title={t('letter_templates.fields.footer_image')} imageUrl={templateItem.footer_image_url ?? null} emptyLabel={t('letter_templates.empty_footer_image')} />
@@ -113,7 +113,7 @@ export default function LetterTemplateShow({ templateItem, previewData = default
                 </div>
 
                 <SurfaceCard>
-                    <h2 className="text-lg font-semibold text-[color:var(--text)]">{t('letter_templates.sections.placeholders')}</h2>
+                    <h2 className="text-base font-semibold text-[color:var(--app-foreground)]">{t('letter_templates.sections.placeholders')}</h2>
                     <div className="mt-4 grid gap-3">
                         {placeholderFields.map((field) => (
                             <div key={field.token} className="surface-muted flex items-center justify-between gap-3 px-4 py-3">
@@ -126,7 +126,7 @@ export default function LetterTemplateShow({ templateItem, previewData = default
 
                 <SurfaceCard className="space-y-4 overflow-hidden">
                     <div className="flex items-center justify-between gap-3">
-                        <h2 className="text-lg font-semibold text-[color:var(--text)]">{t('letter_templates.sections.preview')}</h2>
+                        <h2 className="text-base font-semibold text-[color:var(--app-foreground)]">{t('letter_templates.sections.preview')}</h2>
                         {can.print ? (
                             <Link href={route('letter-templates.print', templateItem.id)} className="btn-base btn-secondary focus-ring">
                                 {t('letter_templates.actions.print')}

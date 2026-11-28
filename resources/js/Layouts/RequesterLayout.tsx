@@ -4,7 +4,8 @@ import ThemeSwitcher from '@/Components/ThemeSwitcher';
 import { useI18n } from '@/lib/i18n';
 import { PageProps } from '@/types';
 import { Link, router, usePage } from '@inertiajs/react';
-import { type PropsWithChildren, useState } from 'react';
+import { type PropsWithChildren, useRef, useState } from 'react';
+import { useActionButtonIcons } from '@/lib/actionIcons';
 
 type RequesterUser = {
     id: string;
@@ -32,6 +33,8 @@ export default function RequesterLayout({
     const appMeta = props.appMeta;
     const requester = props.requesterAuth?.user;
     const [mobileOpen, setMobileOpen] = useState(false);
+    const shellRef = useRef<HTMLDivElement>(null);
+    useActionButtonIcons(shellRef);
 
     const deptName = locale === 'am'
         ? requester?.department?.name_am ?? requester?.department?.name_en
@@ -50,7 +53,7 @@ export default function RequesterLayout({
     };
 
     return (
-        <div className="portal-shell admin-shell min-h-screen bg-[color:var(--app-background)]">
+        <div ref={shellRef} className="portal-shell admin-shell min-h-screen bg-[color:var(--app-background)]">
             {/* Top navigation bar */}
             <header data-admin-header className="sticky top-0 z-30 border-b border-[color:var(--app-border)] bg-[color:var(--app-surface)]">
                 <div className="mx-auto flex h-16 max-w-[1600px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">

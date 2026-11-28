@@ -502,6 +502,55 @@ body[data-table-density='compact'] {
         background-color: #dc2626;
     }
 
+    /* Page actions in the heading band use EUISIS's small size (size: 'sm'). */
+    .page-heading-actions .btn-base {
+        min-height: var(--control-h-sm);
+        height: var(--control-h-sm);
+        gap: 0.375rem;
+        padding: 0 0.75rem;
+    }
+
+    /* EUISIS FilterPanel: Filter (primary) first, then Reset as a ghost button. */
+    .filter-panel-actions .btn-primary {
+        order: -1;
+    }
+
+    .filter-panel-actions .btn-secondary {
+        border-color: transparent;
+        background-color: transparent;
+        color: var(--app-muted-foreground);
+    }
+
+    .filter-panel-actions .btn-secondary:hover {
+        background-color: var(--app-surface-muted);
+        color: var(--app-foreground);
+    }
+
+    /* EUISIS draws the pagination as the table card's footer: a bar directly
+       after a table card joins it, whatever spacing the page put between them. */
+    .table-shell:has(+ .list-pagination) {
+        border-bottom-left-radius: 0;
+        border-bottom-right-radius: 0;
+    }
+
+    .table-shell + .list-pagination {
+        margin-top: -1px !important;
+        border-top-left-radius: 0;
+        border-top-right-radius: 0;
+    }
+
+    /* Glyphs the action-icon rules add to text buttons (lib/actionIcons.tsx). */
+    .btn-base > svg[data-action-icon] {
+        width: 1rem;
+        height: 1rem;
+        flex-shrink: 0;
+    }
+
+    .page-heading-actions .btn-base > svg[data-action-icon] {
+        width: 0.875rem;
+        height: 0.875rem;
+    }
+
     /* Tables (EUISIS kit: table.tsx). */
     .table-shell {
         overflow: hidden;
@@ -605,7 +654,8 @@ body[data-table-density='compact'] {
 .app-dot-grid::before { content: none; }
 
 /* ── Tones: a 3px rule on the start edge ───────────────────── */
-:root:not(.dark) [class*='card-tone-'] { background-color: var(--app-card); border-color: var(--app-card-border); }
+/* The tint and the three plain edges only: the start edge keeps the tone's colour below. */
+:root:not(.dark) [class*='card-tone-'] { background-color: var(--app-card); border-block-color: var(--app-card-border); border-inline-end-color: var(--app-card-border); }
 .card-tone-neutral { border-inline-start: 3px solid var(--app-border-strong); }
 .card-tone-info    { border-inline-start: 3px solid var(--color-primary); }
 .card-tone-success { border-inline-start: 3px solid var(--color-success); }

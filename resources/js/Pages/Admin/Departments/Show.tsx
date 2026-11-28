@@ -46,7 +46,7 @@ export default function DepartmentShow({ departmentItem, can }: any) {
 
                 <div className="grid gap-4 xl:grid-cols-[1.15fr,0.85fr]">
                     <SurfaceCard>
-                        <h2 className="text-lg font-semibold text-[color:var(--text)]">{t('common.overview')}</h2>
+                        <h2 className="text-base font-semibold text-[color:var(--app-foreground)]">{t('common.overview')}</h2>
                         <div className="mt-4 grid gap-4 md:grid-cols-2">
                             <Detail label={t('common.code')} value={departmentItem.code} />
                             <Detail label={t('common.status')} value={departmentItem.is_active ? t('common.active') : t('common.inactive')} />
@@ -62,7 +62,7 @@ export default function DepartmentShow({ departmentItem, can }: any) {
                     </SurfaceCard>
 
                     <SurfaceCard>
-                        <h2 className="text-lg font-semibold text-[color:var(--text)]">{t('common.related_records')}</h2>
+                        <h2 className="text-base font-semibold text-[color:var(--app-foreground)]">{t('common.related_records')}</h2>
                         <div className="mt-4 grid gap-4 sm:grid-cols-2">
                             <MetricCard label={t('navigation.users')} value={departmentItem.stats.users} />
                             <MetricCard label={t('navigation.advisory_requests')} value={departmentItem.stats.advisory_requests} />

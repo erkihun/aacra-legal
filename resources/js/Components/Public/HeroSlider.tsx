@@ -1,5 +1,7 @@
 import { Link } from '@inertiajs/react';
 import { useEffect, useState } from 'react';
+import { ChevronLeft, ChevronRight } from '@/Components/NavIcons';
+import { PublicContainer, publicButtonOnDark, publicButtonOnDarkGhost } from './PublicPage';
 
 type HeroSlide = {
     title: string;
@@ -23,6 +25,22 @@ type HeroSliderProps = {
     nextLabel: string;
 };
 
+function ArrowRightIcon(props: { className?: string }) {
+    return (
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
+            <line x1="5" y1="12" x2="19" y2="12" />
+            <polyline points="12 5 19 12 12 19" />
+        </svg>
+    );
+}
+
+/**
+ * The home hero in the EUISIS home-hero face (Pages/Welcome.tsx): navy
+ * gradient band with grid, glow and accent line; the message and calls to
+ * action on the left, the glass "platform" panel on the right. ACLCMS's
+ * managed slides rotate through the message and the panel image; the
+ * metrics sit in the panel tiles.
+ */
 export default function HeroSlider({
     slides,
     eyebrow,
@@ -36,135 +54,193 @@ export default function HeroSlider({
     previousLabel,
     nextLabel,
 }: HeroSliderProps) {
-    const safeSlides = slides.length > 0
+    const safeSlides: HeroSlide[] = slides.length > 0
         ? slides
-        : [
-            {
-                title: '',
-                subtitle: '',
-                button_label: '',
-                button_url: '',
-                image_url: null,
-            },
-        ];
+        : [{ title: '', subtitle: '', button_label: '', button_url: '', image_url: null }];
 
     const [activeIndex, setActiveIndex] = useState(0);
+    const [paused, setPaused] = useState(false);
+    const count = safeSlides.length;
+    const hasImages = safeSlides.some((slide) => Boolean(slide.image_url));
 
     useEffect(() => {
-        if (safeSlides.length <= 1) {
+        if (count <= 1 || paused) {
+            return undefined;
+        }
+
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
             return undefined;
         }
 
         const timer = window.setInterval(() => {
-            setActiveIndex((current) => (current + 1) % safeSlides.length);
+            setActiveIndex((current) => (current + 1) % count);
         }, 6500);
 
         return () => window.clearInterval(timer);
-    }, [safeSlides.length]);
+    }, [count, paused]);
+
+    useEffect(() => {
+        if (activeIndex >= count) setActiveIndex(0);
+    }, [activeIndex, count]);
+
+    const activeSlide = safeSlides[Math.min(activeIndex, count - 1)];
+    const slideHasButton = Boolean(activeSlide.button_label && activeSlide.button_url);
 
     return (
-        <section className="relative overflow-hidden rounded-[2rem] border border-[color:var(--border)] bg-[color:var(--surface-strong)] shadow-[var(--shadow-strong)]">
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(14,165,233,0.16),transparent_36%),radial-gradient(circle_at_bottom_right,rgba(15,118,110,0.12),transparent_38%)]" />
+        <section
+            aria-labelledby="hero-heading"
+            aria-roledescription={count > 1 ? 'carousel' : undefined}
+            className="public-hero py-8 sm:py-16 lg:py-24"
+            onMouseEnter={() => setPaused(true)}
+            onMouseLeave={() => setPaused(false)}
+            onFocusCapture={() => setPaused(true)}
+            onBlurCapture={() => setPaused(false)}
+        >
+            <div className="public-hero-grid" aria-hidden="true" />
+            <div className="public-hero-orb" aria-hidden="true" />
 
-            <div className="relative min-h-[32rem] sm:min-h-[35rem] lg:min-h-[40rem]">
-                {safeSlides.map((slide, index) => (
-                    <div
-                        key={`${slide.title}-${index}`}
-                        className={`absolute inset-0 transition-[opacity,transform] duration-700 ${index === activeIndex ? 'pointer-events-auto opacity-100' : 'pointer-events-none opacity-0'}`}
-                    >
-                        <div className="absolute inset-0">
-                            {slide.image_url ? <img src={slide.image_url} alt={slide.title} className="h-full w-full object-cover" /> : null}
-                            <div className="absolute inset-0 bg-[linear-gradient(110deg,rgba(7,12,26,0.82)_0%,rgba(7,12,26,0.6)_40%,rgba(7,12,26,0.3)_70%,rgba(7,12,26,0.12)_100%)]" />
-                            <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(7,12,26,0.08)_0%,rgba(7,12,26,0.44)_100%)]" />
+            <PublicContainer className="relative">
+                <div className="grid min-w-0 grid-cols-1 items-center gap-8 sm:gap-12 lg:grid-cols-2">
+                    <div className="min-w-0 text-center lg:text-left">
+                        {eyebrow ? (
+                            <span className="public-hero-enter inline-block rounded-full border border-orange-400/30 bg-orange-500/20 px-3 py-1 text-xs font-semibold text-orange-200">
+                                {eyebrow}
+                            </span>
+                        ) : null}
+
+                        {/* Every slide sits in the same grid cell, so the band keeps
+                            the height of the longest message while they cross-fade. */}
+                        <div className="public-hero-enter grid">
+                            {safeSlides.map((slide, index) => {
+                                const active = index === activeIndex;
+                                return (
+                                    <div
+                                        key={`${slide.title}-${index}`}
+                                        className={`min-w-0 transition-opacity duration-700 [grid-area:1/1] ${active ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
+                                        aria-hidden={!active}
+                                        role={count > 1 ? 'group' : undefined}
+                                        aria-roledescription={count > 1 ? 'slide' : undefined}
+                                        aria-label={count > 1 ? `${index + 1} / ${count}` : undefined}
+                                    >
+                                        <h1
+                                            id={active ? 'hero-heading' : undefined}
+                                            className="mx-auto mt-4 max-w-[19ch] text-[clamp(1.5rem,6vw,1.875rem)] font-extrabold leading-tight tracking-tight text-white sm:text-4xl lg:mx-0 xl:text-5xl"
+                                        >
+                                            {slide.title}
+                                        </h1>
+                                        {slide.subtitle ? (
+                                            <p className="mt-4 text-base leading-relaxed text-blue-100 sm:mt-5 sm:text-xl">{slide.subtitle}</p>
+                                        ) : null}
+                                    </div>
+                                );
+                            })}
                         </div>
 
-                        <div className="relative flex h-full flex-col px-5 py-6 sm:px-8 sm:py-8 lg:px-12 lg:py-12">
-                            <div className="max-w-4xl">
-                                <div className="inline-flex rounded-full border border-white/15 bg-white/10 px-4 py-2 text-xs font-semibold uppercase text-white/90 backdrop-blur-md">
-                                    {eyebrow}
+                        <div className="public-hero-enter mt-6 flex flex-col items-stretch gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:justify-center lg:justify-start [&>a]:min-h-12 [&>a]:justify-center">
+                            {slideHasButton ? (
+                                <Link href={activeSlide.button_url} className={publicButtonOnDark}>
+                                    {activeSlide.button_label}
+                                    <ArrowRightIcon className="h-4 w-4" />
+                                </Link>
+                            ) : null}
+                            <Link href={primaryCtaHref} className={slideHasButton ? publicButtonOnDarkGhost : publicButtonOnDark}>
+                                {primaryCtaLabel}
+                                <ArrowRightIcon className="h-4 w-4" />
+                            </Link>
+                            <Link href={secondaryCtaHref} className={publicButtonOnDarkGhost}>
+                                {secondaryCtaLabel}
+                                <ArrowRightIcon className="h-4 w-4" />
+                            </Link>
+                            <Link href={tertiaryCtaHref} className={publicButtonOnDarkGhost}>
+                                {tertiaryCtaLabel}
+                                <ArrowRightIcon className="h-4 w-4" />
+                            </Link>
+                        </div>
+
+                        {count > 1 ? (
+                            <div className="public-hero-enter mt-6 flex items-center justify-center gap-4 sm:mt-8 lg:justify-start">
+                                <button
+                                    type="button"
+                                    aria-label={previousLabel}
+                                    onClick={() => setActiveIndex((current) => (current - 1 + count) % count)}
+                                    className="flex h-11 w-11 items-center justify-center rounded-full border border-white/30 bg-white/10 text-white transition hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                                >
+                                    <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+                                </button>
+                                <div className="flex items-center gap-2">
+                                    {safeSlides.map((slide, indicatorIndex) => (
+                                        <button
+                                            key={`${slide.title}-indicator-${indicatorIndex}`}
+                                            type="button"
+                                            aria-label={`${indicatorIndex + 1} / ${count}`}
+                                            aria-current={indicatorIndex === activeIndex ? 'true' : undefined}
+                                            onClick={() => setActiveIndex(indicatorIndex)}
+                                            className="group flex h-11 items-center justify-center focus-visible:outline-none"
+                                        >
+                                            <span
+                                                aria-hidden="true"
+                                                className={`block h-2 rounded-full transition-all group-focus-visible:ring-2 group-focus-visible:ring-white ${indicatorIndex === activeIndex ? 'w-8 bg-white' : 'w-2 bg-white/45 group-hover:bg-white/70'}`}
+                                            />
+                                        </button>
+                                    ))}
                                 </div>
-
-                                <h1 className="mt-5 max-w-3xl text-3xl font-semibold leading-tight tracking-tight text-white sm:mt-6 sm:text-5xl lg:text-6xl">
-                                    {slide.title}
-                                </h1>
-
-                                <p className="mt-4 max-w-2xl text-sm leading-7 text-white/80 sm:mt-5 sm:text-lg sm:leading-8">
-                                    {slide.subtitle}
-                                </p>
-
-                                <div className="mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap">
-                                    {slide.button_label && slide.button_url ? (
-                                        <Link href={slide.button_url} className="btn-base w-full bg-white text-slate-900 shadow-[0_18px_40px_-20px_rgba(15,23,42,0.55)] hover:bg-slate-100 focus-ring sm:w-auto">
-                                            {slide.button_label}
-                                        </Link>
-                                    ) : null}
-                                    <Link href={primaryCtaHref} className="btn-base w-full border border-white/15 bg-white/10 text-white backdrop-blur-md hover:bg-white/15 focus-ring sm:w-auto">
-                                        {primaryCtaLabel}
-                                    </Link>
-                                    <Link href={secondaryCtaHref} className="btn-base w-full border border-white/15 bg-transparent text-white hover:bg-white/10 focus-ring sm:w-auto">
-                                        {secondaryCtaLabel}
-                                    </Link>
-                                    <Link href={tertiaryCtaHref} className="btn-base w-full border border-white/10 bg-transparent text-white/80 hover:bg-white/10 hover:text-white focus-ring sm:w-auto">
-                                        {tertiaryCtaLabel}
-                                    </Link>
-                                </div>
+                                <button
+                                    type="button"
+                                    aria-label={nextLabel}
+                                    onClick={() => setActiveIndex((current) => (current + 1) % count)}
+                                    className="flex h-11 w-11 items-center justify-center rounded-full border border-white/30 bg-white/10 text-white transition hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                                >
+                                    <ChevronRight className="h-4 w-4" aria-hidden="true" />
+                                </button>
                             </div>
+                        ) : null}
+                    </div>
 
-                            <div className="mt-auto pt-6 sm:pt-8">
-                                <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between lg:gap-6">
-                                    <div className="grid gap-3 sm:grid-cols-3 lg:max-w-3xl lg:flex-1">
-                                        {metrics.map((metric) => (
-                                            <div key={metric.label} className="rounded-[1.4rem] border border-white/12 bg-white/10 px-4 py-4 backdrop-blur-md">
-                                                <p className="text-xs uppercase text-white/60">{metric.label}</p>
-                                                <p className="mt-2 text-xl font-semibold text-white sm:text-2xl">{metric.value}</p>
-                                            </div>
-                                        ))}
-                                    </div>
-
-                                    {safeSlides.length > 1 ? (
-                                        <div className="flex items-center justify-between gap-4 sm:justify-end">
-                                            <div className="flex items-center gap-2">
-                                                {safeSlides.map((slide, indicatorIndex) => (
-                                                    <button
-                                                        key={`${slide.title}-indicator-${indicatorIndex}`}
-                                                        type="button"
-                                                        aria-label={`${indicatorIndex + 1}`}
-                                                        onClick={() => setActiveIndex(indicatorIndex)}
-                                                        className={`h-2.5 rounded-full transition-all ${indicatorIndex === activeIndex ? 'w-10 bg-white' : 'w-2.5 bg-white/45 hover:bg-white/70'}`}
-                                                    />
-                                                ))}
-                                            </div>
-
-                                            <div className="flex items-center gap-2">
-                                                <button
-                                                    type="button"
-                                                    aria-label={previousLabel}
-                                                    onClick={() => setActiveIndex((current) => (current - 1 + safeSlides.length) % safeSlides.length)}
-                                                    className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/10 text-white backdrop-blur-md transition hover:bg-white/15 focus-ring"
-                                                >
-                                                    <svg aria-hidden="true" viewBox="0 0 20 20" className="h-4 w-4 fill-none stroke-current stroke-2">
-                                                        <path d="M12.5 4.5L7 10l5.5 5.5" strokeLinecap="round" strokeLinejoin="round" />
-                                                    </svg>
-                                                </button>
-                                                <button
-                                                    type="button"
-                                                    aria-label={nextLabel}
-                                                    onClick={() => setActiveIndex((current) => (current + 1) % safeSlides.length)}
-                                                    className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/10 text-white backdrop-blur-md transition hover:bg-white/15 focus-ring"
-                                                >
-                                                    <svg aria-hidden="true" viewBox="0 0 20 20" className="h-4 w-4 fill-none stroke-current stroke-2">
-                                                        <path d="M7.5 4.5L13 10l-5.5 5.5" strokeLinecap="round" strokeLinejoin="round" />
-                                                    </svg>
-                                                </button>
-                                            </div>
+                    {/* The platform panel: slide image and the service figures. */}
+                    <div className="public-hero-panel-enter mx-auto w-full max-w-sm sm:max-w-md lg:max-w-none">
+                        <div className="public-hero-panel rounded-panel border border-white/20 bg-white/10 p-4 shadow-2xl backdrop-blur-sm sm:p-6">
+                            {hasImages ? (
+                                <div className="mb-4 grid overflow-hidden rounded-card border border-white/15 bg-white/5">
+                                    {safeSlides.map((slide, index) => (
+                                        <div
+                                            key={`${slide.title}-image-${index}`}
+                                            className={`aspect-video transition-opacity duration-700 [grid-area:1/1] ${index === activeIndex ? 'opacity-100' : 'opacity-0'}`}
+                                            aria-hidden={index !== activeIndex}
+                                        >
+                                            {slide.image_url ? (
+                                                <img src={slide.image_url} alt={slide.title} className="h-full w-full object-cover" decoding="async" />
+                                            ) : (
+                                                <div className="h-full w-full bg-gradient-to-br from-white/10 to-transparent" />
+                                            )}
                                         </div>
-                                    ) : null}
+                                    ))}
                                 </div>
-                            </div>
+                            ) : null}
+
+                            {metrics.length > 0 ? (
+                                <div className="grid grid-cols-1 gap-3 min-[400px]:grid-cols-3">
+                                    {metrics.map((metric) => (
+                                        <div key={metric.label} className="public-hero-tile flex min-w-0 flex-col items-center gap-1.5 rounded-card bg-white/10 px-2 py-4 text-center">
+                                            <span className="text-lg font-extrabold leading-tight text-white sm:text-xl">{metric.value}</span>
+                                            <span className="text-[11px] font-medium leading-snug text-blue-100">{metric.label}</span>
+                                        </div>
+                                    ))}
+                                </div>
+                            ) : null}
+
+                            {eyebrow ? (
+                                <div className="mt-4 flex items-center justify-between gap-3 rounded-lg bg-white/10 px-3 py-2">
+                                    <span className="truncate text-xs text-blue-200">{eyebrow}</span>
+                                    <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
+                                        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-400 opacity-75 motion-reduce:hidden" />
+                                        <span className="relative inline-flex h-2 w-2 rounded-full bg-green-400" />
+                                    </span>
+                                </div>
+                            ) : null}
                         </div>
                     </div>
-                ))}
-            </div>
+                </div>
+            </PublicContainer>
         </section>
     );
 }

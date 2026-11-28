@@ -45,7 +45,7 @@ export default function LegalCaseTypeShow({ caseTypeItem, can }: any) {
 
                 <div className="grid gap-4 xl:grid-cols-[1.15fr,0.85fr]">
                     <SurfaceCard>
-                        <h2 className="text-lg font-semibold text-[color:var(--text)]">{t('common.overview')}</h2>
+                        <h2 className="text-base font-semibold text-[color:var(--app-foreground)]">{t('common.overview')}</h2>
                         <div className="mt-4 grid gap-4 md:grid-cols-2">
                             <Detail label={t('common.code')} value={caseTypeItem.code} />
                             <Detail label={t('common.status')} value={caseTypeItem.is_active ? t('common.active') : t('common.inactive')} />
@@ -56,7 +56,7 @@ export default function LegalCaseTypeShow({ caseTypeItem, can }: any) {
                     </SurfaceCard>
 
                     <SurfaceCard>
-                        <h2 className="text-lg font-semibold text-[color:var(--text)]">{t('common.related_records')}</h2>
+                        <h2 className="text-base font-semibold text-[color:var(--app-foreground)]">{t('common.related_records')}</h2>
                         <div className="mt-4">
                             <MetricCard label={t('navigation.legal_cases')} value={caseTypeItem.stats.legal_cases} />
                         </div>

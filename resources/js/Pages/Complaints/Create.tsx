@@ -338,7 +338,7 @@ function ComplaintSection({
         <SurfaceCard>
             <div className="space-y-5">
                 <div className="border-b border-[color:var(--border)] pb-4">
-                    <h2 className="text-lg font-semibold text-[color:var(--text)]">{stripSectionPrefix(title)}</h2>
+                    <h2 className="text-base font-semibold text-[color:var(--app-foreground)]">{stripSectionPrefix(title)}</h2>
                 </div>
                 <div className="space-y-4">{children}</div>
             </div>

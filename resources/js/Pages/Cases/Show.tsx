@@ -6,6 +6,7 @@ import FormField from '@/Components/Ui/FormField';
 import LocalizedDateInput from '@/Components/Ui/LocalizedDateInput';
 import Modal from '@/Components/Modal';
 import BackButton from '@/Components/Ui/BackButton';
+import { ActionMenu } from '@/Components/Ui/DataTable';
 import PageContainer from '@/Components/Ui/PageContainer';
 import SectionHeader from '@/Components/Ui/SectionHeader';
 import StatusBadge from '@/Components/Ui/StatusBadge';
@@ -263,7 +264,7 @@ export default function CasesShow({
         <SurfaceCard className="space-y-6 p-6">
             <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
                 <div className="space-y-1">
-                    <h2 className="text-lg font-semibold text-[color:var(--text)]">
+                    <h2 className="text-base font-semibold text-[color:var(--app-foreground)]">
                         {t('common.workspace')}
                     </h2>
                     {availableActionCount === 0 && !can.comment && !can.attach ? (
@@ -861,7 +862,7 @@ export default function CasesShow({
                         <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[color:var(--muted)]">
                             {t('common.workspace')}
                         </p>
-                        <h2 className="text-lg font-semibold text-[color:var(--text)]">
+                        <h2 className="text-base font-semibold text-[color:var(--app-foreground)]">
                             {t('navigation.legal_cases')}
                         </h2>
                         <p className="text-sm text-[color:var(--muted-strong)]">{pageTitle}</p>
@@ -903,7 +904,7 @@ export default function CasesShow({
                 {currentPanel === 'overview' ? (
                     <SurfaceCard className="space-y-5 p-6">
                         <div className="space-y-1">
-                            <h2 className="text-lg font-semibold text-[color:var(--text)]">
+                            <h2 className="text-base font-semibold text-[color:var(--app-foreground)]">
                                 {t('common.overview')}
                             </h2>
                         </div>
@@ -932,7 +933,7 @@ export default function CasesShow({
                 <SurfaceCard className="space-y-6 p-6">
                     <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                         <div className="space-y-1">
-                            <h3 className="text-lg font-semibold text-[color:var(--text)]">
+                            <h3 className="text-base font-semibold text-[color:var(--app-foreground)]">
                                 {t('cases.director_review')}
                             </h3>
                             <p className="text-sm text-[color:var(--muted-strong)]">
@@ -1036,7 +1037,7 @@ export default function CasesShow({
                 <SurfaceCard className="space-y-6 p-6">
                     <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                         <div className="space-y-1">
-                            <h3 className="text-lg font-semibold text-[color:var(--text)]">
+                            <h3 className="text-base font-semibold text-[color:var(--app-foreground)]">
                                 {t('cases.assign_expert')}
                             </h3>
                             <p className="text-sm text-[color:var(--muted-strong)]">
@@ -1121,7 +1122,7 @@ export default function CasesShow({
                 <SurfaceCard className="space-y-6 p-6">
                     <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                         <div className="space-y-1">
-                            <h3 className="text-lg font-semibold text-[color:var(--text)]">
+                            <h3 className="text-base font-semibold text-[color:var(--app-foreground)]">
                                 {t('cases.reopen_case')}
                             </h3>
                             <p className="text-sm text-[color:var(--muted-strong)]">
@@ -1181,7 +1182,7 @@ export default function CasesShow({
                 <SurfaceCard className="space-y-6 p-6">
                     <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                         <div className="space-y-1">
-                            <h3 className="text-lg font-semibold text-[color:var(--text)]">
+                            <h3 className="text-base font-semibold text-[color:var(--app-foreground)]">
                                 {t('cases.record_hearing')}
                             </h3>
                             <p className="text-sm text-[color:var(--muted-strong)]">
@@ -1223,7 +1224,7 @@ export default function CasesShow({
                                         <th className="px-4 py-3">{t('cases.next_hearing')}</th>
                                         <th className="px-4 py-3">{t('cases.hearing_summary')}</th>
                                         <th className="px-4 py-3">{t('common.status')}</th>
-                                        <th className="px-4 py-3">{t('common.actions')}</th>
+                                        <th className="w-12 px-4 py-3 text-right"><span className="sr-only">{t('common.actions')}</span></th>
                                     </tr>
                                 </thead>
                                 <tbody className="divide-y divide-[color:var(--border)]">
@@ -1241,23 +1242,22 @@ export default function CasesShow({
                                                 <StatusBadge value={hearing.appearance_status} />
                                             </td>
                                             <td className="px-4 py-3">
-                                                <div className="flex flex-wrap gap-2">
-                                                    <InlineActionButton label={t('common.view')} onClick={() => {
-                                                        setSelectedHearing(hearing);
-                                                        setHearingCommentMode(null);
-                                                        setSelectedHearingComment(null);
-                                                        setHearingModalMode('view');
-                                                    }} />
-                                                    {hearing.can_update ? (
-                                                        <InlineActionButton label={t('common.edit')} onClick={() => openEditHearing(hearing)} />
-                                                    ) : null}
-                                                    {hearing.can_delete ? (
-                                                        <InlineActionButton
-                                                            label={t('common.delete')}
-                                                            tone="danger"
-                                                            onClick={() => setHearingToDelete(hearing)}
-                                                        />
-                                                    ) : null}
+                                                <div className="flex justify-end">
+                                                    <ActionMenu
+                                                        items={[
+                                                            {
+                                                                label: t('common.view'),
+                                                                onClick: () => {
+                                                                    setSelectedHearing(hearing);
+                                                                    setHearingCommentMode(null);
+                                                                    setSelectedHearingComment(null);
+                                                                    setHearingModalMode('view');
+                                                                },
+                                                            },
+                                                            { label: t('common.edit'), onClick: () => openEditHearing(hearing), show: Boolean(hearing.can_update) },
+                                                            { label: t('common.delete'), onClick: () => setHearingToDelete(hearing), tone: 'danger', show: Boolean(hearing.can_delete) },
+                                                        ]}
+                                                    />
                                                 </div>
                                             </td>
                                         </tr>
@@ -1273,7 +1273,7 @@ export default function CasesShow({
                 <SurfaceCard className="space-y-6 p-6">
                     <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                         <div className="space-y-1">
-                            <h3 className="text-lg font-semibold text-[color:var(--text)]">
+                            <h3 className="text-base font-semibold text-[color:var(--app-foreground)]">
                                 {t('cases.close_case')}
                             </h3>
                             <p className="text-sm text-[color:var(--muted-strong)]">
@@ -1337,7 +1337,7 @@ export default function CasesShow({
                 <SurfaceCard className="space-y-6 p-6">
                     <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                         <div className="space-y-1">
-                            <h3 className="text-lg font-semibold text-[color:var(--text)]">
+                            <h3 className="text-base font-semibold text-[color:var(--app-foreground)]">
                                 {t('common.internal_comment')}
                             </h3>
                             <p className="text-sm text-[color:var(--muted-strong)]">
@@ -1378,7 +1378,7 @@ export default function CasesShow({
                                         <th className="px-4 py-3">{t('common.date')}</th>
                                         <th className="px-4 py-3">{t('common.actor')}</th>
                                         <th className="px-4 py-3">{t('common.internal_comment')}</th>
-                                        <th className="px-4 py-3">{t('common.actions')}</th>
+                                        <th className="w-12 px-4 py-3 text-right"><span className="sr-only">{t('common.actions')}</span></th>
                                     </tr>
                                 </thead>
                                 <tbody className="divide-y divide-[color:var(--border)]">
@@ -1393,21 +1393,20 @@ export default function CasesShow({
                                                 </div>
                                             </td>
                                             <td className="px-4 py-3">
-                                                <div className="flex flex-wrap gap-2">
-                                                    <InlineActionButton label={t('common.view')} onClick={() => {
-                                                        setSelectedComment(comment);
-                                                        setCommentModalMode('view');
-                                                    }} />
-                                                    {comment.can_update ? (
-                                                        <InlineActionButton label={t('common.edit')} onClick={() => openEditComment(comment)} />
-                                                    ) : null}
-                                                    {comment.can_delete ? (
-                                                        <InlineActionButton
-                                                            label={t('common.delete')}
-                                                            tone="danger"
-                                                            onClick={() => setCommentToDelete(comment)}
-                                                        />
-                                                    ) : null}
+                                                <div className="flex justify-end">
+                                                    <ActionMenu
+                                                        items={[
+                                                            {
+                                                                label: t('common.view'),
+                                                                onClick: () => {
+                                                                    setSelectedComment(comment);
+                                                                    setCommentModalMode('view');
+                                                                },
+                                                            },
+                                                            { label: t('common.edit'), onClick: () => openEditComment(comment), show: Boolean(comment.can_update) },
+                                                            { label: t('common.delete'), onClick: () => setCommentToDelete(comment), tone: 'danger', show: Boolean(comment.can_delete) },
+                                                        ]}
+                                                    />
                                                 </div>
                                             </td>
                                         </tr>
@@ -1423,7 +1422,7 @@ export default function CasesShow({
                 <SurfaceCard className="space-y-6 p-6">
                     <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                         <div className="space-y-1">
-                            <h3 className="text-lg font-semibold text-[color:var(--text)]">
+                            <h3 className="text-base font-semibold text-[color:var(--app-foreground)]">
                                 {t('common.attachments')}
                             </h3>
                             <p className="text-sm text-[color:var(--muted-strong)]">
@@ -1465,7 +1464,7 @@ export default function CasesShow({
                                         <th className="px-4 py-3">{t('common.type')}</th>
                                         <th className="px-4 py-3">{t('common.actor')}</th>
                                         <th className="px-4 py-3">{t('common.date')}</th>
-                                        <th className="px-4 py-3">{t('common.actions')}</th>
+                                        <th className="w-12 px-4 py-3 text-right"><span className="sr-only">{t('common.actions')}</span></th>
                                     </tr>
                                 </thead>
                                 <tbody className="divide-y divide-[color:var(--border)]">
@@ -1477,25 +1476,14 @@ export default function CasesShow({
                                             <td className="px-4 py-3">{attachment.uploaded_by ?? t('common.not_available')}</td>
                                             <td className="px-4 py-3">{formatDateTime(attachment.created_at)}</td>
                                             <td className="px-4 py-3">
-                                                <div className="flex flex-wrap gap-2">
-                                                    <a
-                                                        href={attachment.view_url}
-                                                        target="_blank"
-                                                        rel="noreferrer"
-                                                        className="btn-base bg-[color:var(--surface-muted)] text-[color:var(--text)]"
-                                                    >
-                                                        {t('common.view')}
-                                                    </a>
-                                                    {attachment.can_update ? (
-                                                        <InlineActionButton label={t('common.edit')} onClick={() => openEditAttachment(attachment)} />
-                                                    ) : null}
-                                                    {attachment.can_delete ? (
-                                                        <InlineActionButton
-                                                            label={t('common.delete')}
-                                                            tone="danger"
-                                                            onClick={() => setAttachmentToDelete(attachment)}
-                                                        />
-                                                    ) : null}
+                                                <div className="flex justify-end">
+                                                    <ActionMenu
+                                                        items={[
+                                                            { label: t('common.view'), href: attachment.view_url, external: true },
+                                                            { label: t('common.edit'), onClick: () => openEditAttachment(attachment), show: Boolean(attachment.can_update) },
+                                                            { label: t('common.delete'), onClick: () => setAttachmentToDelete(attachment), tone: 'danger', show: Boolean(attachment.can_delete) },
+                                                        ]}
+                                                    />
                                                 </div>
                                             </td>
                                         </tr>
@@ -1548,7 +1536,7 @@ export default function CasesShow({
             >
                 <div className="space-y-6 p-6">
                     <div className="space-y-1">
-                        <h3 className="text-lg font-semibold text-[color:var(--text)]">
+                        <h3 className="text-base font-semibold text-[color:var(--app-foreground)]">
                             {hearingModalMode === 'edit'
                                 ? t('common.edit')
                                 : hearingModalMode === 'view'
@@ -1797,7 +1785,7 @@ export default function CasesShow({
             >
                 <div className="space-y-6 p-6">
                     <div className="space-y-1">
-                        <h3 className="text-lg font-semibold text-[color:var(--text)]">
+                        <h3 className="text-base font-semibold text-[color:var(--app-foreground)]">
                             {commentModalMode === 'edit'
                                 ? t('common.edit')
                                 : commentModalMode === 'view'
@@ -1888,7 +1876,7 @@ export default function CasesShow({
             >
                 <div className="space-y-6 p-6">
                     <div className="space-y-1">
-                        <h3 className="text-lg font-semibold text-[color:var(--text)]">
+                        <h3 className="text-base font-semibold text-[color:var(--app-foreground)]">
                             {attachmentModalMode === 'edit'
                                 ? t('common.edit')
                                 : attachmentModalMode === 'view'

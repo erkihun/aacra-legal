@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
+use App\Models\User;
 use App\Support\NotificationFingerprint;
 use App\Support\LocalizedDateFormatter;
 use App\Support\SafeUrl;
@@ -83,6 +84,21 @@ class NotificationController extends Controller
     /**
      * @return array<string, mixed>
      */
+    /**
+     * The newest notifications for the top bar's bell panel, deduplicated like
+     * the full list and shaped the same way.
+     *
+     * @return list<array<string, mixed>>
+     */
+    public function recentFor(User $user, int $limit = 6): array
+    {
+        return NotificationFingerprint::deduplicate($user->notifications()->latest()->limit(50)->get())
+            ->take($limit)
+            ->values()
+            ->map(fn (DatabaseNotification $notification) => $this->transformNotification($notification))
+            ->all();
+    }
+
     private function transformNotification(DatabaseNotification $notification): array
     {
         $type = (string) ($notification->data['type'] ?? $notification->type);

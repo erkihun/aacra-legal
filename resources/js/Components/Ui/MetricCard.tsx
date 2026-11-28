@@ -1,34 +1,50 @@
 import { ReactNode } from 'react';
 
-type Tone = 'primary' | 'success' | 'warning' | 'neutral';
+type Tone = 'primary' | 'success' | 'warning' | 'critical' | 'neutral';
 
 type MetricCardProps = {
     label: string;
     value: number | string;
-    hint?: string;
+    hint?: ReactNode;
     icon?: ReactNode;
     tone?: Tone;
 };
 
-const toneChip: Record<Tone, string> = {
-    primary: 'bg-primary-50 text-primary dark:bg-primary-900/30 dark:text-primary-300',
-    success: 'bg-emerald-50 text-emerald-600 dark:bg-emerald-900/30 dark:text-emerald-300',
-    warning: 'bg-amber-50 text-amber-600 dark:bg-amber-900/30 dark:text-amber-300',
-    neutral: 'bg-[color:var(--app-surface-muted)] text-[color:var(--app-muted-foreground)]',
+/*
+ * EUISIS dashboard KpiCard: `card` is the light-theme tint with the tone's
+ * 3px start stripe (card-tone-* in euisis-theme.css); icon tiles are solid in
+ * light so they read on the tint.
+ */
+const toneStyles: Record<Tone, { card: string; icon: string }> = {
+    primary: { card: 'card-tone-info', icon: 'bg-primary text-white dark:bg-primary/10 dark:text-primary' },
+    success: { card: 'card-tone-success', icon: 'bg-emerald-700 text-white dark:bg-emerald-950/60 dark:text-emerald-400' },
+    warning: { card: 'card-tone-warning', icon: 'bg-amber-700 text-white dark:bg-amber-950/60 dark:text-amber-400' },
+    critical: { card: 'card-tone-danger', icon: 'bg-red-700 text-white dark:bg-red-950/60 dark:text-red-400' },
+    neutral: {
+        card: 'card-tone-neutral',
+        icon: 'bg-[color:var(--app-muted-foreground)] text-white dark:bg-[color:var(--app-surface-muted)] dark:text-[color:var(--app-muted-foreground)]',
+    },
 };
 
-/** EUISIS StatCard: a flat KPI tile. The value stays neutral; the tone accents only the icon chip. */
 export default function MetricCard({ label, value, hint, icon, tone = 'primary' }: MetricCardProps) {
+    const style = toneStyles[tone] ?? toneStyles.neutral;
+
     return (
-        <div className="rounded-card border border-[color:var(--app-border)] bg-[color:var(--app-surface)] p-5">
-            <div className="flex items-start justify-between gap-3">
-                <p className="truncate text-sm font-medium text-[color:var(--app-muted-foreground)]">{label}</p>
-                {icon ? (
-                    <div className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg [&_svg]:h-[18px] [&_svg]:w-[18px] ${toneChip[tone]}`}>{icon}</div>
-                ) : null}
+        <div className={`relative h-full min-h-[112px] min-w-0 overflow-hidden rounded-panel border border-[color:var(--app-border)] bg-[color:var(--app-surface)] p-4 transition-colors ${style.card}`}>
+            <div className="relative z-[1] flex h-full flex-col">
+                <div className="flex items-start justify-between gap-4">
+                    <p className="min-w-0 whitespace-normal break-words text-xs font-medium leading-relaxed text-[color:var(--app-muted-foreground)] sm:text-sm">{label}</p>
+                    {icon ? (
+                        <span className={`hidden h-7 w-7 shrink-0 place-items-center rounded-md sm:grid [&_svg]:h-4 [&_svg]:w-4 ${style.icon}`} aria-hidden="true">
+                            {icon}
+                        </span>
+                    ) : null}
+                </div>
+                <div className="flex items-end justify-between gap-3 pt-3">
+                    <p className="break-words text-2xl font-semibold leading-tight tabular-nums tracking-tight text-gray-950 dark:text-white sm:text-3xl">{value}</p>
+                </div>
+                {hint ? <div className="mt-auto pt-3 text-xs text-[color:var(--app-muted-foreground)]">{hint}</div> : null}
             </div>
-            <p className="mt-2 text-2xl font-semibold tabular-nums text-[color:var(--app-foreground)]">{value}</p>
-            {hint ? <div className="mt-1 text-xs text-[color:var(--app-muted-foreground)]">{hint}</div> : null}
         </div>
     );
 }

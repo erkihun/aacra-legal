@@ -50,7 +50,7 @@ export function WorkspacePanel({
                                 {eyebrow}
                             </p>
                         ) : null}
-                        <h2 className="mt-1 text-lg font-semibold text-[color:var(--text)]">{title}</h2>
+                        <h2 className="mt-1 text-base font-semibold text-[color:var(--app-foreground)]">{title}</h2>
                         {description ? (
                             <p className="mt-2 max-w-3xl text-sm leading-6 text-[color:var(--muted-strong)]">
                                 {description}

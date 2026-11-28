@@ -1,5 +1,6 @@
 import ConfirmationDialog from '@/Components/Ui/ConfirmationDialog';
 import BackButton from '@/Components/Ui/BackButton';
+import { ActionMenu } from '@/Components/Ui/DataTable';
 import EmptyState from '@/Components/Ui/EmptyState';
 import FileAttachmentCard from '@/Components/Ui/FileAttachmentCard';
 import FormField from '@/Components/Ui/FormField';
@@ -152,7 +153,7 @@ export default function AdvisoryShow({
                         <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[color:var(--muted)]">
                             {t('common.workspace')}
                         </p>
-                        <h2 className="text-lg font-semibold text-[color:var(--text)]">
+                        <h2 className="text-base font-semibold text-[color:var(--app-foreground)]">
                             {t('navigation.advisory_requests')}
                         </h2>
                         <p className="text-sm text-[color:var(--muted-strong)]">{requestItem.subject}</p>
@@ -194,7 +195,7 @@ export default function AdvisoryShow({
                 {currentPanel === 'overview' ? (
                     <SurfaceCard className="space-y-5 p-6">
                         <div className="space-y-1">
-                            <h2 className="text-lg font-semibold text-[color:var(--text)]">
+                            <h2 className="text-base font-semibold text-[color:var(--app-foreground)]">
                                 {t('common.overview')}
                             </h2>
                         </div>
@@ -439,7 +440,7 @@ export default function AdvisoryShow({
                     <SurfaceCard className="space-y-6 p-6">
                         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
                             <div className="space-y-1">
-                                <h2 className="text-lg font-semibold text-[color:var(--text)]">
+                                <h2 className="text-base font-semibold text-[color:var(--app-foreground)]">
                                     {responses.length > 0 ? t('advisory.response') : t('advisory.add_response')}
                                 </h2>
                             </div>
@@ -468,7 +469,7 @@ export default function AdvisoryShow({
                                             <th className="px-4 py-3">{t('advisory.department')}</th>
                                             <th className="px-4 py-3">{t('audit.actor')}</th>
                                             <th className="px-4 py-3">{t('advisory.response_approval_status')}</th>
-                                            <th className="px-4 py-3">{t('common.actions')}</th>
+                                            <th className="w-12 px-4 py-3 text-right"><span className="sr-only">{t('common.actions')}</span></th>
                                         </tr>
                                     </thead>
                                     <tbody className="divide-y divide-[color:var(--border)] bg-[color:var(--surface)]">
@@ -498,49 +499,41 @@ export default function AdvisoryShow({
                                                     <StatusBadge value={response.approval_status ?? 'pending'} />
                                                 </td>
                                                 <td className="px-4 py-4">
-                                                    <div className="flex flex-wrap gap-2">
-                                                        <Link
-                                                            href={route('advisory.responses.show', {
-                                                                advisoryRequest: requestItem.id,
-                                                                advisoryResponse: response.id,
-                                                            })}
-                                                            className="btn-base btn-secondary focus-ring"
-                                                        >
-                                                            {t('common.view')}
-                                                        </Link>
-                                                        {response.can_approve ? (
-                                                            <Link
-                                                                href={route('advisory.responses.approve', {
-                                                                    advisoryRequest: requestItem.id,
-                                                                    advisoryResponse: response.id,
-                                                                })}
-                                                                method="patch"
-                                                                as="button"
-                                                                className="btn-base btn-primary focus-ring"
-                                                            >
-                                                                {t('advisory.approve_response')}
-                                                            </Link>
-                                                        ) : null}
-                                                        {response.can_update ? (
-                                                            <Link
-                                                                href={route('advisory.responses.edit', {
-                                                                    advisoryRequest: requestItem.id,
-                                                                    advisoryResponse: response.id,
-                                                                })}
-                                                                className="btn-base btn-secondary focus-ring"
-                                                            >
-                                                                {t('common.edit')}
-                                                            </Link>
-                                                        ) : null}
-                                                        {response.can_delete ? (
-                                                            <button
-                                                                type="button"
-                                                                onClick={() => setResponseToDelete(response)}
-                                                                className="btn-base btn-danger focus-ring"
-                                                            >
-                                                                {t('common.delete')}
-                                                            </button>
-                                                        ) : null}
+                                                    <div className="flex justify-end">
+                                                        <ActionMenu
+                                                            items={[
+                                                                {
+                                                                    label: t('common.view'),
+                                                                    href: route('advisory.responses.show', {
+                                                                        advisoryRequest: requestItem.id,
+                                                                        advisoryResponse: response.id,
+                                                                    }),
+                                                                },
+                                                                {
+                                                                    label: t('advisory.approve_response'),
+                                                                    href: route('advisory.responses.approve', {
+                                                                        advisoryRequest: requestItem.id,
+                                                                        advisoryResponse: response.id,
+                                                                    }),
+                                                                    method: 'patch',
+                                                                    show: Boolean(response.can_approve),
+                                                                },
+                                                                {
+                                                                    label: t('common.edit'),
+                                                                    href: route('advisory.responses.edit', {
+                                                                        advisoryRequest: requestItem.id,
+                                                                        advisoryResponse: response.id,
+                                                                    }),
+                                                                    show: Boolean(response.can_update),
+                                                                },
+                                                                {
+                                                                    label: t('common.delete'),
+                                                                    onClick: () => setResponseToDelete(response),
+                                                                    tone: 'danger',
+                                                                    show: Boolean(response.can_delete),
+                                                                },
+                                                            ]}
+                                                        />
                                                     </div>
                                                 </td>
                                             </tr>
@@ -560,7 +553,7 @@ export default function AdvisoryShow({
                 {currentPanel === 'attachments' && attachmentSectionEnabled ? (
                     <SurfaceCard className="space-y-6 p-6">
                         <div className="space-y-1">
-                            <h2 className="text-lg font-semibold text-[color:var(--text)]">
+                            <h2 className="text-base font-semibold text-[color:var(--app-foreground)]">
                                 {t('common.attachments')}
                             </h2>
                         </div>

@@ -87,7 +87,7 @@ export default function UsersShow({ userItem, can }: any) {
 
                     <div className="grid gap-4">
                         <SurfaceCard>
-                            <h2 className="text-lg font-semibold text-[color:var(--text)]">{t('users.media_assets')}</h2>
+                            <h2 className="text-base font-semibold text-[color:var(--app-foreground)]">{t('users.media_assets')}</h2>
                             <div className="mt-4 grid gap-4 md:grid-cols-2">
                                 <ImageDetail label={t('users.signature')} src={userItem.signature_url} />
                                 <ImageDetail label={t('users.stamp')} src={userItem.stamp_url} />
@@ -95,7 +95,7 @@ export default function UsersShow({ userItem, can }: any) {
                         </SurfaceCard>
 
                         <SurfaceCard>
-                            <h2 className="text-lg font-semibold text-[color:var(--text)]">{t('roles.permissions')}</h2>
+                            <h2 className="text-base font-semibold text-[color:var(--app-foreground)]">{t('roles.permissions')}</h2>
                             <div className="mt-4 flex flex-wrap gap-2">
                                 {userItem.permissions.length === 0 ? (
                                     <p className="text-sm text-[color:var(--muted)]">{t('roles.no_permissions')}</p>
@@ -113,7 +113,7 @@ export default function UsersShow({ userItem, can }: any) {
                         </SurfaceCard>
 
                         <SurfaceCard>
-                            <h2 className="text-lg font-semibold text-[color:var(--text)]">{t('users.work_summary')}</h2>
+                            <h2 className="text-base font-semibold text-[color:var(--app-foreground)]">{t('users.work_summary')}</h2>
                             <div className="mt-4 grid gap-3 sm:grid-cols-2">
                                 <Detail label={t('users.requested_advisories')} value={String(userItem.stats.requested_advisories)} />
                                 <Detail label={t('users.assigned_advisories')} value={String(userItem.stats.assigned_advisories)} />

@@ -150,7 +150,7 @@ export default function ComplaintReports({ filters, metrics, by_status, by_depar
 function SimpleTable({ title, rows, emptyLabel }: { title: string; rows: SummaryRow[]; emptyLabel: string }) {
     return (
         <SurfaceCard>
-            <h2 className="text-lg font-semibold text-[color:var(--text)]">{title}</h2>
+            <h2 className="text-base font-semibold text-[color:var(--app-foreground)]">{title}</h2>
             <div className="mt-4 space-y-2">
                 {rows.length === 0 ? <p className="text-sm text-[color:var(--muted)]">{emptyLabel}</p> : null}
                 {rows.map((row) => (

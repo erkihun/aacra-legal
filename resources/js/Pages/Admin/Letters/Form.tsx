@@ -191,7 +191,7 @@ export default function LetterForm({ letterItem, selectedTemplate, templateOptio
                 {!isEditing ? (
                     <SurfaceCard className="space-y-4">
                         <div>
-                            <h2 className="text-lg font-semibold text-[color:var(--text)]">{t('letters.sections.template_selection')}</h2>
+                            <h2 className="text-base font-semibold text-[color:var(--app-foreground)]">{t('letters.sections.template_selection')}</h2>
                             <p className="mt-1 text-sm text-[color:var(--muted)]">{t('letters.section_help.template_selection')}</p>
                         </div>
                         <div className="grid gap-4 md:grid-cols-[1fr,auto]">
@@ -234,7 +234,7 @@ export default function LetterForm({ letterItem, selectedTemplate, templateOptio
                         className="space-y-4"
                     >
                         <SurfaceCard className="space-y-4">
-                            <h2 className="text-lg font-semibold text-[color:var(--text)]">{t('letters.sections.template_selection')}</h2>
+                            <h2 className="text-base font-semibold text-[color:var(--app-foreground)]">{t('letters.sections.template_selection')}</h2>
                             <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
                                 <InfoPill label={t('letters.fields.template')} value={selectedTemplate?.name ?? letterItem?.template?.name ?? '-'} />
                                 <InfoPill label={t('common.code')} value={selectedTemplate?.code ?? letterItem?.template?.code ?? '-'} />
@@ -244,7 +244,7 @@ export default function LetterForm({ letterItem, selectedTemplate, templateOptio
                         </SurfaceCard>
 
                         <SurfaceCard className="space-y-4">
-                            <h2 className="text-lg font-semibold text-[color:var(--text)]">{t('letters.sections.letter_metadata')}</h2>
+                            <h2 className="text-base font-semibold text-[color:var(--app-foreground)]">{t('letters.sections.letter_metadata')}</h2>
                             <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
                                 <FormField label={t('letters.fields.reference_number')} required error={form.errors.reference_number}>
                                     <input value={form.data.reference_number} onChange={(event) => form.setData('reference_number', event.target.value)} className="input-ui" />
@@ -272,7 +272,7 @@ export default function LetterForm({ letterItem, selectedTemplate, templateOptio
                         </SurfaceCard>
 
                         <SurfaceCard className="space-y-4">
-                            <h2 className="text-lg font-semibold text-[color:var(--text)]">{t('letters.sections.recipient_information')}</h2>
+                            <h2 className="text-base font-semibold text-[color:var(--app-foreground)]">{t('letters.sections.recipient_information')}</h2>
                             <div className="grid gap-4 xl:grid-cols-2">
                                 <FormField
                                     label={t('letters.fields.recipient_name')}
@@ -338,7 +338,7 @@ export default function LetterForm({ letterItem, selectedTemplate, templateOptio
                         </SurfaceCard>
 
                         <SurfaceCard className="space-y-4">
-                            <h2 className="text-lg font-semibold text-[color:var(--text)]">{t('letters.sections.subject_and_salutation')}</h2>
+                            <h2 className="text-base font-semibold text-[color:var(--app-foreground)]">{t('letters.sections.subject_and_salutation')}</h2>
                             <div className="grid gap-4 xl:grid-cols-2">
                                 <FormField label={t('letters.fields.subject')} optional error={form.errors.subject}>
                                     <input value={form.data.subject} onChange={(event) => form.setData('subject', event.target.value)} className="input-ui" />
@@ -350,7 +350,7 @@ export default function LetterForm({ letterItem, selectedTemplate, templateOptio
                         </SurfaceCard>
 
                         <SurfaceCard className="space-y-4">
-                            <h2 className="text-lg font-semibold text-[color:var(--text)]">{t('letters.sections.main_body')}</h2>
+                            <h2 className="text-base font-semibold text-[color:var(--app-foreground)]">{t('letters.sections.main_body')}</h2>
                             <div className="mx-auto w-full max-w-[820px]">
                                 <FormField label={t('letters.fields.body_content')} required error={form.errors.body_content}>
                                     <RichTextEditor
@@ -365,7 +365,7 @@ export default function LetterForm({ letterItem, selectedTemplate, templateOptio
                         </SurfaceCard>
 
                         <SurfaceCard className="space-y-4">
-                            <h2 className="text-lg font-semibold text-[color:var(--text)]">{t('letters.sections.closing_signature')}</h2>
+                            <h2 className="text-base font-semibold text-[color:var(--app-foreground)]">{t('letters.sections.closing_signature')}</h2>
                             <div className="grid gap-4 md:grid-cols-3">
                                 <InfoPill label={t('letters.fields.signature_image')} value={effectiveSigner.signatureUrl ? t('letters.signature_available') : t('common.not_available')} />
                                 <InfoPill label={t('letters.fields.signer_full_name')} value={effectiveSigner.name || t('common.not_available')} />
@@ -388,7 +388,7 @@ export default function LetterForm({ letterItem, selectedTemplate, templateOptio
                         </SurfaceCard>
 
                         <SurfaceCard className="space-y-4">
-                            <h2 className="text-lg font-semibold text-[color:var(--text)]">{t('letters.sections.optional_sections')}</h2>
+                            <h2 className="text-base font-semibold text-[color:var(--app-foreground)]">{t('letters.sections.optional_sections')}</h2>
                             <div className="grid gap-4 xl:grid-cols-2">
                                 <FormField label={t('letters.fields.cc_content')} optional error={form.errors.cc_content}>
                                     <textarea value={form.data.cc_content} onChange={(event) => form.setData('cc_content', event.target.value)} className="textarea-ui min-h-24" />
@@ -404,7 +404,7 @@ export default function LetterForm({ letterItem, selectedTemplate, templateOptio
 
                         <SurfaceCard className="space-y-4 overflow-hidden">
                             <div>
-                                <h2 className="text-lg font-semibold text-[color:var(--text)]">{t('letters.sections.preview')}</h2>
+                                <h2 className="text-base font-semibold text-[color:var(--app-foreground)]">{t('letters.sections.preview')}</h2>
                                 <p className="mt-1 text-sm text-[color:var(--muted)]">{t('letters.section_help.preview')}</p>
                             </div>
                             <div className="overflow-x-auto rounded-3xl bg-slate-100 p-4 dark:bg-slate-900">

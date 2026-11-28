@@ -121,7 +121,7 @@ export default function NotificationsIndex({ notifications }: NotificationsPageP
                                 <div className="flex flex-wrap items-start justify-between gap-4">
                                     <div className="space-y-2">
                                         <div className="flex items-center gap-3">
-                                            <h2 className="text-lg font-semibold text-[color:var(--text)]">{item.title}</h2>
+                                            <h2 className="text-base font-semibold text-[color:var(--app-foreground)]">{item.title}</h2>
                                             {!item.read_at ? (
                                                 <span className="rounded-control bg-[var(--primary)] px-2 py-0.5 text-[11px] font-semibold uppercase text-[color:var(--color-on-primary)]">
                                                     {t('notifications.unread')}

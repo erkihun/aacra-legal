@@ -4,6 +4,7 @@ import FiltersToolbar from '@/Components/Ui/FiltersToolbar';
 import PageContainer from '@/Components/Ui/PageContainer';
 import Pagination from '@/Components/Ui/Pagination';
 import SectionHeader from '@/Components/Ui/SectionHeader';
+import { TabStrip } from '@/Components/Ui/Tabs';
 import StatusBadge from '@/Components/Ui/StatusBadge';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { finishSuccessfulSubmission } from '@/lib/form-submission';
@@ -244,31 +245,15 @@ export default function CasesIndex({
                     ) : undefined}
                 />
 
-                <div className="flex flex-wrap gap-3">
-                    <button
-                        type="button"
-                        onClick={() => {
-                            setData('main_case_type', '');
-                            router.get(route('cases.index'), { ...data, main_case_type: '' }, { preserveState: true, replace: true });
-                        }}
-                        className={`btn-base focus-ring ${data.main_case_type === '' ? 'btn-primary' : 'btn-secondary'}`}
-                    >
-                        {t('common.all')}
-                    </button>
-                    {mainCaseTypeOptions.map((option) => (
-                        <button
-                            key={option.value}
-                            type="button"
-                            onClick={() => {
-                                setData('main_case_type', option.value);
-                                router.get(route('cases.index'), { ...data, main_case_type: option.value }, { preserveState: true, replace: true });
-                            }}
-                            className={`btn-base focus-ring ${data.main_case_type === option.value ? 'btn-primary' : 'btn-secondary'}`}
-                        >
-                            {option.label}
-                        </button>
-                    ))}
-                </div>
+                <TabStrip
+                    label={t('navigation.legal_cases')}
+                    current={data.main_case_type}
+                    items={[{ key: '', label: t('common.all') }, ...mainCaseTypeOptions.map((option) => ({ key: option.value, label: option.label }))]}
+                    onSelect={(key) => {
+                        setData('main_case_type', key);
+                        router.get(route('cases.index'), { ...data, main_case_type: key }, { preserveState: true, replace: true });
+                    }}
+                />
 
                 <FiltersToolbar
                     title={t('common.apply_filters')}
@@ -318,34 +303,11 @@ export default function CasesIndex({
                     rowKey={(row) => row.id}
                     emptyTitle={t('cases.empty_title')}
                     emptyDescription={t('cases.empty_description')}
-                    columns={[
-                        ...columns,
-                        {
-                            key: 'actions',
-                            header: t('common.actions'),
-                            className: 'w-72',
-                            cell: (row: CaseRow) => (
-                                <div className="flex flex-wrap gap-2">
-                                    <Link href={route('cases.show', { legalCase: row.id })} className="btn-base btn-secondary focus-ring">
-                                        {t('common.view')}
-                                    </Link>
-                                    {row.can_update ? (
-                                        <Link href={route('cases.edit', { legalCase: row.id })} className="btn-base btn-secondary focus-ring">
-                                            {t('common.edit')}
-                                        </Link>
-                                    ) : null}
-                                    {row.can_delete ? (
-                                        <button
-                                            type="button"
-                                            onClick={() => setCaseToDelete(row)}
-                                            className="btn-base btn-danger focus-ring"
-                                        >
-                                            {t('common.delete')}
-                                        </button>
-                                    ) : null}
-                                </div>
-                            ),
-                        },
+                    columns={columns}
+                    actions={(row: CaseRow) => [
+                        { label: t('common.view'), href: route('cases.show', { legalCase: row.id }) },
+                        { label: t('common.edit'), href: route('cases.edit', { legalCase: row.id }), show: Boolean(row.can_update) },
+                        { label: t('common.delete'), onClick: () => setCaseToDelete(row), tone: 'danger', show: Boolean(row.can_delete) },
                     ]}
                 />
 

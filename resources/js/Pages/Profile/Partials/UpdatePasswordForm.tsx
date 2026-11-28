@@ -60,12 +60,9 @@ export default function UpdatePasswordForm({
 
     return (
         <section className={className}>
-            <header>
-                <h2 className="text-lg font-medium text-[color:var(--text)]">{t('profile.password_title')}</h2>
-                <p className="mt-1 text-sm text-[color:var(--muted-strong)]">{t('profile.password_help')}</p>
-            </header>
-
-            <form onSubmit={updatePassword} className="mt-6 space-y-6">
+            <form onSubmit={updatePassword} className="space-y-5">
+                {/* Current, new and confirm share one row from tablet width up, as in EUISIS. */}
+                <div className="grid gap-5 md:grid-cols-3">
                 <FormField label={t('profile.current_password')} required error={errors.current_password}>
                     <TextInput
                         id="current_password"
@@ -98,8 +95,9 @@ export default function UpdatePasswordForm({
                         autoComplete="new-password"
                     />
                 </FormField>
+                </div>
 
-                <div className="flex flex-wrap items-center gap-4">
+                <div className="mt-5 flex items-center justify-end gap-2 border-t border-[color:var(--app-border)] pt-4">
                     <PrimaryButton disabled={processing}>{t('profile.save')}</PrimaryButton>
                 </div>
             </form>

@@ -66,7 +66,7 @@ export default function PublicPostShow({ postItem, can }: any) {
 
                     <div className="space-y-4">
                         <SurfaceCard className="space-y-4">
-                            <h2 className="text-lg font-semibold text-[color:var(--text)]">{t('public_posts.meta')}</h2>
+                            <h2 className="text-base font-semibold text-[color:var(--app-foreground)]">{t('public_posts.meta')}</h2>
                             <MetaRow label={t('public_posts.fields.author')} value={postItem.author ?? t('common.not_available')} />
                             <MetaRow label={t('public_posts.fields.slug')} value={postItem.slug} />
                             <MetaRow label={t('public_posts.fields.published_at')} value={postItem.published_at ? formatDateTime(postItem.published_at) : t('common.not_set')} />
@@ -79,7 +79,7 @@ export default function PublicPostShow({ postItem, can }: any) {
 
                         {can.publish ? (
                             <SurfaceCard className="space-y-4">
-                                <h2 className="text-lg font-semibold text-[color:var(--text)]">{t('public_posts.publish_actions')}</h2>
+                                <h2 className="text-base font-semibold text-[color:var(--app-foreground)]">{t('public_posts.publish_actions')}</h2>
                                 <div className="grid gap-4">
                                     <label className="space-y-2">
                                         <span className="text-sm font-medium text-[color:var(--text)]">{t('public_posts.fields.published_at')}</span>

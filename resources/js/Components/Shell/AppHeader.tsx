@@ -1,5 +1,5 @@
 import LanguageSwitcher from '@/Components/LanguageSwitcher';
-import { BellIcon, ChevronDown, LogOut, MenuIcon, SearchIcon, SettingsIcon, SidebarIcon } from '@/Components/NavIcons';
+import { ChevronDown, LogOut, MenuIcon, SearchIcon, SettingsIcon, SidebarIcon } from '@/Components/NavIcons';
 import ThemeSwitcher from '@/Components/ThemeSwitcher';
 import UserAvatar from '@/Components/UserAvatar';
 import { useI18n } from '@/lib/i18n';
@@ -8,6 +8,7 @@ import { Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/react';
 import { Link, usePage } from '@inertiajs/react';
 import { useEffect, useState } from 'react';
 import CommandPalette from './CommandPalette';
+import NotificationBell from './NotificationBell';
 
 type Props = {
     onMenuClick: () => void;
@@ -26,7 +27,6 @@ export default function AppHeader({ onMenuClick, onToggleSidebar, sidebarCollaps
     const { t } = useI18n();
     const user = props.auth.user;
     const roles = user?.roles ?? [];
-    const unread = props.notificationSummary?.unread_count ?? 0;
     const allowThemeSwitching = props.appMeta.appearance?.allow_user_theme_switching !== false;
     const [paletteOpen, setPaletteOpen] = useState(false);
     const [shortcut, setShortcut] = useState('Ctrl K');
@@ -95,19 +95,7 @@ export default function AppHeader({ onMenuClick, onToggleSidebar, sidebarCollaps
                 </div>
 
                 <div className="flex shrink-0 items-center gap-1 sm:gap-1.5">
-                    <Link
-                        href={route('notifications.index')}
-                        aria-label={unread > 0 ? `${t('navigation.notifications')} (${unread})` : t('navigation.notifications')}
-                        title={t('navigation.notifications')}
-                        className={`${iconButton} ${focusRing}`}
-                    >
-                        <BellIcon className="h-5 w-5" aria-hidden="true" />
-                        {unread > 0 ? (
-                            <span className="absolute -end-0.5 -top-0.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-accent px-1 text-[10px] font-semibold tabular-nums text-white ring-2 ring-[color:var(--app-surface)]">
-                                {unread > 99 ? '99+' : unread}
-                            </span>
-                        ) : null}
-                    </Link>
+                    <NotificationBell />
                     {allowThemeSwitching ? <ThemeSwitcher variant="toolbar" /> : null}
                     <LanguageSwitcher variant="toolbar" />
                     <span aria-hidden="true" className="mx-1 hidden h-6 w-px bg-[color:var(--app-border)] sm:block" />
@@ -159,15 +147,6 @@ export default function AppHeader({ onMenuClick, onToggleSidebar, sidebarCollaps
                                     <Link href={route('profile.edit')} className="flex min-h-10 items-center gap-3 rounded-md px-3 text-sm data-[focus]:bg-[color:var(--app-surface-muted)]">
                                         <SettingsIcon className="h-[18px] w-[18px] text-[color:var(--app-muted-foreground)]" aria-hidden="true" />
                                         {t('navigation.profile')}
-                                    </Link>
-                                </MenuItem>
-                                <MenuItem>
-                                    <Link
-                                        href={route('notifications.index')}
-                                        className="flex min-h-10 items-center gap-3 rounded-md px-3 text-sm data-[focus]:bg-[color:var(--app-surface-muted)]"
-                                    >
-                                        <BellIcon className="h-[18px] w-[18px] text-[color:var(--app-muted-foreground)]" aria-hidden="true" />
-                                        {t('navigation.notifications')}
                                     </Link>
                                 </MenuItem>
                             </div>

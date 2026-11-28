@@ -68,7 +68,7 @@ export default function RolesIndex({
                         { label: t('common.edit'), href: route('roles.edit', row.id) },
                         ...(row.is_protected
                             ? []
-                            : [{ label: t('common.delete'), onClick: () => setRoleToDelete(row) }]),
+                            : [{ label: t('common.delete'), onClick: () => setRoleToDelete(row), tone: 'danger' as const }]),
                     ]}
                     columns={[
                         {

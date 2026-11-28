@@ -81,7 +81,7 @@ export default function LetterShow({ letterItem, can }: Props) {
 
                 <div className="grid gap-4 xl:grid-cols-[0.92fr,1.08fr]">
                     <SurfaceCard>
-                        <h2 className="text-lg font-semibold text-[color:var(--text)]">{t('common.overview')}</h2>
+                        <h2 className="text-base font-semibold text-[color:var(--app-foreground)]">{t('common.overview')}</h2>
                         <div className="mt-4 grid gap-4 md:grid-cols-2">
                             <Detail label={t('letters.fields.reference_number')} value={letterItem.reference_number} />
                             <Detail label={t('letters.fields.letter_date')} value={formatDate(letterItem.letter_date, '-')} />
@@ -100,7 +100,7 @@ export default function LetterShow({ letterItem, can }: Props) {
                     </SurfaceCard>
 
                     <SurfaceCard className="space-y-4">
-                        <h2 className="text-lg font-semibold text-[color:var(--text)]">{t('letters.fields.template_assets')}</h2>
+                        <h2 className="text-base font-semibold text-[color:var(--app-foreground)]">{t('letters.fields.template_assets')}</h2>
                         <AssetPreview title={t('letter_templates.fields.header_image')} imageUrl={letterItem.header_image_url ?? null} emptyLabel={t('letters.empty_header_image')} />
                         <AssetPreview title={t('letter_templates.fields.footer_image')} imageUrl={letterItem.footer_image_url ?? null} emptyLabel={t('letters.empty_footer_image')} />
                         <AssetPreview title={t('letters.fields.signature_image')} imageUrl={letterItem.signature_image_url ?? null} emptyLabel={t('letters.empty_signature_image')} />
@@ -109,7 +109,7 @@ export default function LetterShow({ letterItem, can }: Props) {
 
                 <SurfaceCard className="space-y-4 overflow-hidden">
                     <div className="flex items-center justify-between gap-3">
-                        <h2 className="text-lg font-semibold text-[color:var(--text)]">{t('letters.sections.preview')}</h2>
+                        <h2 className="text-base font-semibold text-[color:var(--app-foreground)]">{t('letters.sections.preview')}</h2>
                         {can.print ? (
                             <a href={route('letters.print', letterItem.id)} target="_blank" rel="noreferrer" className="btn-base btn-secondary focus-ring">
                                 {t('letters.actions.print_pdf')}

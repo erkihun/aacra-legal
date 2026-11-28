@@ -492,10 +492,11 @@ function SectionTitle({
     linkLabel?: string;
 }) {
     return (
-        <div className="flex items-center justify-between gap-3">
-            <h2 className="text-base font-semibold text-[color:var(--app-foreground)]">{title}</h2>
+        // EUISIS ChartCard header: a band across the top of the panel, divided from its body.
+        <div className="-mx-[var(--card-padding)] -mt-[var(--card-padding)] mb-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b border-[color:var(--app-border)] px-4 py-3 sm:px-5">
+            <h2 className="text-sm font-semibold text-[color:var(--app-foreground)]">{title}</h2>
             {href && linkLabel ? (
-                <Link href={href} className="text-sm font-medium text-[color:var(--primary)]">
+                <Link href={href} className="text-xs font-medium text-primary underline-offset-4 hover:underline">
                     {linkLabel}
                 </Link>
             ) : null}
@@ -526,25 +527,27 @@ function MatterList({
     return (
         <SurfaceCard>
             <SectionTitle title={title} href={href} linkLabel={hrefLabel} />
-
-            <div className="mt-5 space-y-3">
-                {items.length === 0 ? (
-                    <p className="text-sm text-[color:var(--muted)]">{emptyLabel}</p>
-                ) : (
-                    items.map((item) => (
-                        <Link key={item.id} href={item.href} className="surface-muted block px-4 py-4 transition-colors hover:bg-[color:var(--app-card-hover)] hover:border-[color:var(--app-border-strong)]">
-                            <div className="flex items-start justify-between gap-4">
-                                <div>
-                                    <p className="text-xs uppercase text-[color:var(--muted)]">{item.reference}</p>
-                                    <p className="mt-2 font-semibold text-[color:var(--text)]">{item.subject}</p>
-                                    <p className="mt-2 text-sm text-[color:var(--muted)]">{item.secondary}</p>
+            {items.length === 0 ? (
+                <p className="py-6 text-center text-sm text-[color:var(--app-muted-foreground)]">{emptyLabel}</p>
+            ) : (
+                // EUISIS RecentActivityFeed: divided rows inside the panel, a wash on hover.
+                <ul className="-mx-[var(--card-padding)] -mb-[var(--card-padding)] divide-y divide-[color:var(--app-border)] border-t border-[color:var(--app-border)]">
+                    {items.map((item) => (
+                        <li key={item.id}>
+                            <Link href={item.href} className="block px-4 py-3 transition-colors hover:bg-[color:var(--app-surface-muted)] sm:px-5">
+                                <div className="flex items-start justify-between gap-4">
+                                    <div className="min-w-0">
+                                        <p className="text-xs text-[color:var(--app-muted-foreground)]">{item.reference}</p>
+                                        <p className="mt-0.5 truncate text-sm font-medium text-[color:var(--app-foreground)]">{item.subject}</p>
+                                        <p className="mt-0.5 text-xs text-[color:var(--app-muted-foreground)]">{item.secondary}</p>
+                                    </div>
+                                    <StatusBadge value={item.status} />
                                 </div>
-                                <StatusBadge value={item.status} />
-                            </div>
-                        </Link>
-                    ))
-                )}
-            </div>
+                            </Link>
+                        </li>
+                    ))}
+                </ul>
+            )}
         </SurfaceCard>
     );
 }

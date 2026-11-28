@@ -130,7 +130,7 @@ export default function AdvisoryResponseShow({ requestItem, responseItem }: Advi
                 </SurfaceCard>
 
                 <SurfaceCard className="space-y-5 p-6">
-                    <h2 className="text-lg font-semibold text-[color:var(--text)]">
+                    <h2 className="text-base font-semibold text-[color:var(--app-foreground)]">
                         {t('advisory.response_comments')}
                     </h2>
 
@@ -188,7 +188,7 @@ export default function AdvisoryResponseShow({ requestItem, responseItem }: Advi
                 </SurfaceCard>
 
                 <SurfaceCard className="space-y-4 p-6">
-                    <h2 className="text-lg font-semibold text-[color:var(--text)]">
+                    <h2 className="text-base font-semibold text-[color:var(--app-foreground)]">
                         {t('common.attachments')}
                     </h2>
 

@@ -1,3 +1,4 @@
+import { useActionButtonIcons } from '@/lib/actionIcons';
 import AppHeader from '@/Components/Shell/AppHeader';
 import AppSidebar from '@/Components/Shell/AppSidebar';
 import { PageHeadingProvider } from '@/Components/Shell/PageHeadingSlot';
@@ -6,7 +7,7 @@ import { useI18n } from '@/lib/i18n';
 import { PageProps } from '@/types';
 import { Dialog, DialogBackdrop, DialogPanel, DialogTitle } from '@headlessui/react';
 import { usePage } from '@inertiajs/react';
-import { PropsWithChildren, ReactNode, useCallback, useEffect, useMemo, useState } from 'react';
+import { PropsWithChildren, ReactNode, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 const SIDEBAR_STORAGE_KEY = 'ldms-sidebar-collapsed';
 // Page chrome and content share one measure, so titles line up with the content below them.
@@ -26,6 +27,9 @@ export default function AuthenticatedLayout({
     const { t } = useI18n();
     const appMeta = props.appMeta;
     const [sidebarOpen, setSidebarOpen] = useState(false);
+    const shellRef = useRef<HTMLDivElement>(null);
+    useActionButtonIcons(shellRef);
+
     const [collapsed, setCollapsed] = useState<boolean>(() => {
         try {
             const stored = window.localStorage.getItem(SIDEBAR_STORAGE_KEY);
@@ -65,7 +69,7 @@ export default function AuthenticatedLayout({
 
     return (
         <PageHeadingProvider value={slot}>
-            <div className="admin-shell min-h-screen bg-[color:var(--app-background)]">
+            <div ref={shellRef} className="admin-shell min-h-screen bg-[color:var(--app-background)]">
                 <a href="#main-content" className="btn-base btn-primary sr-only fixed left-4 top-4 z-[60] focus:not-sr-only">
                     {t('navigation.skip_to_content')}
                 </a>

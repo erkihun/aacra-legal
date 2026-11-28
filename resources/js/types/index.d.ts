@@ -35,6 +35,14 @@ export type PageProps<
     csrf_token: string;
     notificationSummary: {
         unread_count: number;
+        recent?: Array<{
+            id: string;
+            title: string | null;
+            message: string | null;
+            url: string | null;
+            read_at: string | null;
+            created_at: string | null;
+        }>;
     };
     appMeta: {
         application_name: string;

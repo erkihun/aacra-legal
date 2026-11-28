@@ -1,4 +1,5 @@
 import RequesterLayout from '@/Layouts/RequesterLayout';
+import { ActionMenu } from '@/Components/Ui/DataTable';
 import StatusBadge from '@/Components/Ui/StatusBadge';
 import { useI18n } from '@/lib/i18n';
 import { Head, Link, router, useForm } from '@inertiajs/react';
@@ -94,7 +95,7 @@ export default function RequesterLawsuitIndex({ filters, requests, statusOptions
                                     <th className="px-5 py-3">{t('requester.subject')}</th>
                                     <th className="px-5 py-3">{t('requester.date_submitted')}</th>
                                     <th className="px-5 py-3">{t('common.status')}</th>
-                                    <th className="px-5 py-3 text-right">{t('common.actions')}</th>
+                                    <th className="w-12 px-5 py-3 text-right"><span className="sr-only">{t('common.actions')}</span></th>
                                 </tr>
                             </thead>
                             <tbody className="divide-y divide-[color:var(--border)]">
@@ -108,13 +109,10 @@ export default function RequesterLawsuitIndex({ filters, requests, statusOptions
                                         <td className="px-5 py-3">
                                             <StatusBadge value={item.status} />
                                         </td>
-                                        <td className="px-5 py-3 text-right">
-                                            <Link
-                                                href={route('requester.lawsuit-requests.show', { lawsuitRequest: item.id })}
-                                                className="btn-base btn-secondary focus-ring text-xs"
-                                            >
-                                                {t('common.view')}
-                                            </Link>
+                                        <td className="px-5 py-3">
+                                            <div className="flex justify-end">
+                                                <ActionMenu items={[{ label: t('common.view'), href: route('requester.lawsuit-requests.show', { lawsuitRequest: item.id }) }]} />
+                                            </div>
                                         </td>
                                     </tr>
                                 ))}

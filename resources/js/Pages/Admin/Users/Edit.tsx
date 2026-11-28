@@ -44,7 +44,7 @@ export default function UsersEdit(props: any) {
                     <SurfaceCard className="border-amber-300/30 bg-amber-500/5 dark:border-amber-500/20">
                         <div className="flex flex-wrap items-center justify-between gap-4">
                             <div>
-                                <h2 className="text-lg font-semibold text-[color:var(--text)]">
+                                <h2 className="text-base font-semibold text-[color:var(--app-foreground)]">
                                     {props.userItem.is_active ? t('users.ban_title') : t('users.activate_title')}
                                 </h2>
                                 <p className="mt-1 text-sm text-[color:var(--muted-strong)]">
@@ -66,7 +66,7 @@ export default function UsersEdit(props: any) {
                     <SurfaceCard className="border-rose-300/30 bg-rose-500/5 dark:border-rose-500/20">
                         <div className="flex flex-wrap items-center justify-between gap-4">
                             <div>
-                                <h2 className="text-lg font-semibold text-[color:var(--text)]">{t('users.delete_title')}</h2>
+                                <h2 className="text-base font-semibold text-[color:var(--app-foreground)]">{t('users.delete_title')}</h2>
                                 <p className="mt-1 text-sm text-[color:var(--muted-strong)]">{t('users.delete_description')}</p>
                             </div>
                             <button type="button" className="btn-base btn-danger focus-ring" onClick={() => setDeleteConfirmOpen(true)}>

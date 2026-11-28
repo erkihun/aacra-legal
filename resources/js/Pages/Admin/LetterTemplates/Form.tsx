@@ -214,7 +214,7 @@ export default function LetterTemplateForm({ templateItem, canDelete, placeholde
                 >
                     <SurfaceCard className="space-y-4">
                         <div>
-                            <h2 className="text-lg font-semibold text-[color:var(--text)]">{t('letter_templates.sections.basic_information')}</h2>
+                            <h2 className="text-base font-semibold text-[color:var(--app-foreground)]">{t('letter_templates.sections.basic_information')}</h2>
                             <p className="mt-1 text-sm text-[color:var(--muted)]">{t('letter_templates.section_help.basic_information')}</p>
                         </div>
                         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
@@ -250,7 +250,7 @@ export default function LetterTemplateForm({ templateItem, canDelete, placeholde
 
                     <SurfaceCard className="space-y-4">
                         <div>
-                            <h2 className="text-lg font-semibold text-[color:var(--text)]">{t('letter_templates.sections.layout_settings')}</h2>
+                            <h2 className="text-base font-semibold text-[color:var(--app-foreground)]">{t('letter_templates.sections.layout_settings')}</h2>
                             <p className="mt-1 text-sm text-[color:var(--muted)]">{t('letter_templates.section_help.layout_settings')}</p>
                         </div>
                         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
@@ -323,7 +323,7 @@ export default function LetterTemplateForm({ templateItem, canDelete, placeholde
 
                     <SurfaceCard className="space-y-4">
                         <div>
-                            <h2 className="text-lg font-semibold text-[color:var(--text)]">{t('letter_templates.sections.header_footer_assets')}</h2>
+                            <h2 className="text-base font-semibold text-[color:var(--app-foreground)]">{t('letter_templates.sections.header_footer_assets')}</h2>
                             <p className="mt-1 text-sm text-[color:var(--muted)]">{t('letter_templates.section_help.header_footer_assets')}</p>
                         </div>
                         <div className="grid gap-4 xl:grid-cols-2">
@@ -360,7 +360,7 @@ export default function LetterTemplateForm({ templateItem, canDelete, placeholde
 
                     <SurfaceCard className="space-y-4">
                         <div>
-                            <h2 className="text-lg font-semibold text-[color:var(--text)]">{t('letter_templates.sections.numbering_settings')}</h2>
+                            <h2 className="text-base font-semibold text-[color:var(--app-foreground)]">{t('letter_templates.sections.numbering_settings')}</h2>
                             <p className="mt-1 text-sm text-[color:var(--muted)]">{t('letter_templates.section_help.numbering_settings')}</p>
                         </div>
                         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
@@ -393,7 +393,7 @@ export default function LetterTemplateForm({ templateItem, canDelete, placeholde
 
                     <SurfaceCard className="space-y-4">
                         <div>
-                            <h2 className="text-lg font-semibold text-[color:var(--text)]">{t('letter_templates.sections.placeholders')}</h2>
+                            <h2 className="text-base font-semibold text-[color:var(--app-foreground)]">{t('letter_templates.sections.placeholders')}</h2>
                             <p className="mt-1 text-sm text-[color:var(--muted)]">{t('letter_templates.section_help.placeholders')}</p>
                         </div>
                         <div className="grid gap-4 xl:grid-cols-[0.8fr,1.2fr]">
@@ -435,7 +435,7 @@ export default function LetterTemplateForm({ templateItem, canDelete, placeholde
                     </SurfaceCard>
 
                     <SurfaceCard className="space-y-4">
-                        <h2 className="text-lg font-semibold text-[color:var(--text)]">{t('letter_templates.sections.default_content')}</h2>
+                        <h2 className="text-base font-semibold text-[color:var(--app-foreground)]">{t('letter_templates.sections.default_content')}</h2>
                         <div className="grid gap-4 xl:grid-cols-2">
                             <FormField label={t('letter_templates.fields.recipient_block_template')} optional error={form.errors.recipient_block_template}>
                                 <textarea value={form.data.recipient_block_template} onChange={(event) => form.setData('recipient_block_template', event.target.value)} className="textarea-ui min-h-36" />
@@ -461,7 +461,7 @@ export default function LetterTemplateForm({ templateItem, canDelete, placeholde
                     </SurfaceCard>
 
                     <SurfaceCard className="space-y-4">
-                        <h2 className="text-lg font-semibold text-[color:var(--text)]">{t('letter_templates.sections.signature_and_optional')}</h2>
+                        <h2 className="text-base font-semibold text-[color:var(--app-foreground)]">{t('letter_templates.sections.signature_and_optional')}</h2>
                         <div className="grid gap-4 xl:grid-cols-2">
                             <FormField label={t('letter_templates.fields.closing_template')} optional error={form.errors.closing_content}>
                                 <textarea value={form.data.closing_content} onChange={(event) => form.setData('closing_content', event.target.value)} className="textarea-ui min-h-28" />
@@ -483,7 +483,7 @@ export default function LetterTemplateForm({ templateItem, canDelete, placeholde
 
                     <SurfaceCard className="space-y-4 overflow-hidden">
                         <div>
-                            <h2 className="text-lg font-semibold text-[color:var(--text)]">{t('letter_templates.sections.preview')}</h2>
+                            <h2 className="text-base font-semibold text-[color:var(--app-foreground)]">{t('letter_templates.sections.preview')}</h2>
                             <p className="mt-1 text-sm text-[color:var(--muted)]">{t('letter_templates.section_help.preview')}</p>
                         </div>
                         <div className="overflow-x-auto rounded-3xl bg-slate-100 p-4 dark:bg-slate-900">

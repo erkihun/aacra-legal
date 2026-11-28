@@ -164,38 +164,11 @@ export default function LawsuitRequestIndex({
                             header: t('reports.status'),
                             cell: (row) => <StatusBadge value={row.status} />,
                         },
-                        {
-                            key: 'actions',
-                            header: t('common.actions'),
-                            className: 'w-56',
-                            cell: (row) => (
-                                <div className="flex flex-wrap gap-2">
-                                    <Link
-                                        href={route('lawsuit-requests.show', { lawsuitFilingRequest: row.id })}
-                                        className="btn-base btn-secondary focus-ring"
-                                    >
-                                        {t('common.view')}
-                                    </Link>
-                                    {row.can_update ? (
-                                        <Link
-                                            href={route('lawsuit-requests.edit', { lawsuitFilingRequest: row.id })}
-                                            className="btn-base btn-secondary focus-ring"
-                                        >
-                                            {t('common.edit')}
-                                        </Link>
-                                    ) : null}
-                                    {row.can_delete ? (
-                                        <button
-                                            type="button"
-                                            onClick={() => setRequestToDelete(row)}
-                                            className="btn-base btn-danger focus-ring"
-                                        >
-                                            {t('common.delete')}
-                                        </button>
-                                    ) : null}
-                                </div>
-                            ),
-                        },
+                    ]}
+                    actions={(row) => [
+                        { label: t('common.view'), href: route('lawsuit-requests.show', { lawsuitFilingRequest: row.id }) },
+                        { label: t('common.edit'), href: route('lawsuit-requests.edit', { lawsuitFilingRequest: row.id }), show: Boolean(row.can_update) },
+                        { label: t('common.delete'), onClick: () => setRequestToDelete(row), tone: 'danger', show: Boolean(row.can_delete) },
                     ]}
                 />
             </PageContainer>

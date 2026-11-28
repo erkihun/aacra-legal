@@ -1,7 +1,8 @@
-import BackButton from '@/Components/Ui/BackButton';
+import { KeyIcon } from '@/Components/NavIcons';
 import PageContainer from '@/Components/Ui/PageContainer';
+import SectionCard from '@/Components/Ui/SectionCard';
 import SectionHeader from '@/Components/Ui/SectionHeader';
-import SurfaceCard from '@/Components/Ui/SurfaceCard';
+import Tabs from '@/Components/Ui/Tabs';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { useI18n } from '@/lib/i18n';
 import { PageProps } from '@/types';
@@ -9,6 +10,7 @@ import { Head } from '@inertiajs/react';
 import UpdatePasswordForm from './Partials/UpdatePasswordForm';
 import UpdateProfileInformationForm from './Partials/UpdateProfileInformationForm';
 
+/** EUISIS profile: the page title in the band, then Account and Security tabs of section cards. */
 export default function Edit({
     mustVerifyEmail,
     status,
@@ -25,24 +27,31 @@ export default function Edit({
             <Head title={t('profile.title')} />
 
             <PageContainer>
-                <SectionHeader
-                    eyebrow={t('profile.eyebrow')}
-                    title={t('profile.title')}
-                    description={t('profile.description')}
-                    action={<BackButton fallbackHref={route('dashboard')} />}
+                <SectionHeader title={t('profile.title')} description={t('profile.description')} />
+
+                <Tabs
+                    items={[
+                        {
+                            key: 'account',
+                            label: t('profile.tab_account'),
+                            content: <UpdateProfileInformationForm mustVerifyEmail={mustVerifyEmail} status={status} className="max-w-none" />,
+                        },
+                        {
+                            key: 'security',
+                            label: t('profile.tab_security'),
+                            content: (
+                                <SectionCard
+                                    id="profile-password-title"
+                                    icon={<KeyIcon />}
+                                    title={t('profile.password_title')}
+                                    description={t('profile.password_help')}
+                                >
+                                    <UpdatePasswordForm className="max-w-none" />
+                                </SectionCard>
+                            ),
+                        },
+                    ]}
                 />
-
-                <div className="min-w-0 space-y-4">
-                    <UpdateProfileInformationForm
-                        mustVerifyEmail={mustVerifyEmail}
-                        status={status}
-                        className="max-w-none"
-                    />
-
-                    <SurfaceCard className="p-5 sm:p-6">
-                        <UpdatePasswordForm className="max-w-none" />
-                    </SurfaceCard>
-                </div>
             </PageContainer>
         </AuthenticatedLayout>
     );

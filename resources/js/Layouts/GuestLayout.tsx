@@ -4,7 +4,8 @@ import ThemeSwitcher from '@/Components/ThemeSwitcher';
 import { useI18n } from '@/lib/i18n';
 import { PageProps } from '@/types';
 import { Link, usePage } from '@inertiajs/react';
-import { PropsWithChildren } from 'react';
+import { PropsWithChildren, useRef } from 'react';
+import { useActionButtonIcons } from '@/lib/actionIcons';
 
 /**
  * The EUISIS sign-in layout: the brand above one centred card on the muted
@@ -14,11 +15,13 @@ export default function Guest({ children }: PropsWithChildren) {
     const { t } = useI18n();
     const { props } = usePage<PageProps>();
     const appMeta = props.appMeta;
+    const shellRef = useRef<HTMLDivElement>(null);
+    useActionButtonIcons(shellRef);
     const organizationName = appMeta.legal_department_name || appMeta.organization_name || '';
     const footerText = appMeta.footer_text || appMeta.tagline || '';
 
     return (
-        <div className="relative flex min-h-screen flex-col items-center justify-center bg-[color:var(--app-surface-muted)] px-4 py-12">
+        <div ref={shellRef} className="relative flex min-h-screen flex-col items-center justify-center bg-[color:var(--app-surface-muted)] px-4 py-12">
             <div className="absolute end-4 top-4 flex items-center gap-2">
                 {props.availableLocales.length > 1 ? <LanguageSwitcher /> : null}
                 {appMeta.appearance.allow_user_theme_switching ? <ThemeSwitcher /> : null}

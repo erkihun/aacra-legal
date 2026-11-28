@@ -32,7 +32,8 @@ export default {
             },
             colors: {
                 primary: {
-                    DEFAULT: 'var(--color-primary)',
+                    // <alpha-value> lets `bg-primary/10`, `ring-primary/15` … work on the CSS-variable brand colour.
+                    DEFAULT: 'color-mix(in srgb, var(--color-primary) calc(<alpha-value> * 100%), transparent)',
                     hover: 'var(--color-primary-hover)',
                     light: 'var(--color-primary-light)',
                     ...primaryScale,

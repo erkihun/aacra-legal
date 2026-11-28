@@ -145,7 +145,7 @@ export default function RoleForm({ roleItem, permissionGroups, submit }: RoleFor
                     <SurfaceCard className="space-y-5">
                         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
                             <div className="space-y-1">
-                                <h2 className="text-lg font-semibold text-[color:var(--text)]">
+                                <h2 className="text-base font-semibold text-[color:var(--app-foreground)]">
                                     {t('roles.permissions')}
                                 </h2>
                                 <p className="text-sm text-[color:var(--muted-strong)]">
@@ -257,7 +257,7 @@ export default function RoleForm({ roleItem, permissionGroups, submit }: RoleFor
 
                 <div className="space-y-4">
                     <SurfaceCard className="space-y-4">
-                        <h2 className="text-lg font-semibold text-[color:var(--text)]">{t('roles.role')}</h2>
+                        <h2 className="text-base font-semibold text-[color:var(--app-foreground)]">{t('roles.role')}</h2>
                         <div className="space-y-3">
                             <SummaryRow
                                 label={t('common.name')}
@@ -282,7 +282,7 @@ export default function RoleForm({ roleItem, permissionGroups, submit }: RoleFor
 
                     {roleItem ? (
                         <SurfaceCard>
-                            <h2 className="text-lg font-semibold text-[color:var(--text)]">
+                            <h2 className="text-base font-semibold text-[color:var(--app-foreground)]">
                                 {t('roles.assigned_users')}
                             </h2>
                             <div className="mt-4 space-y-3">
@@ -311,7 +311,7 @@ export default function RoleForm({ roleItem, permissionGroups, submit }: RoleFor
                         <SurfaceCard className="border-rose-300/30 bg-rose-500/5 dark:border-rose-500/20">
                             <div className="flex flex-wrap items-center justify-between gap-4">
                                 <div>
-                                    <h2 className="text-lg font-semibold text-[color:var(--text)]">
+                                    <h2 className="text-base font-semibold text-[color:var(--app-foreground)]">
                                         {t('roles.delete_title')}
                                     </h2>
                                     <p className="mt-1 text-sm text-[color:var(--muted-strong)]">

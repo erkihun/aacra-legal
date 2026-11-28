@@ -112,7 +112,7 @@ export default function PermissionsEdit({
                     </form>
 
                     <SurfaceCard className="space-y-4">
-                        <h2 className="text-lg font-semibold text-[color:var(--text)]">{t('permissions.preview_title')}</h2>
+                        <h2 className="text-base font-semibold text-[color:var(--app-foreground)]">{t('permissions.preview_title')}</h2>
                         <div className="surface-muted space-y-2 px-4 py-4">
                             <p className="text-xs uppercase text-[color:var(--muted)]">{t('permissions.description_en')}</p>
                             <p className="text-sm leading-6 text-[color:var(--text)]">{form.data.description_en}</p>
