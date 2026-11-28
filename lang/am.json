@@ -1921,5 +1921,19 @@
     "audit.events.role_deleted": "ሚና ተሰርዟል",
     "audit.events.roles_synced": "ሚናዎች ተመድበዋል",
     "audit.events.permissions_synced": "ፈቃዶች ተሻሽለዋል",
-    "audit.events.permission_description_updated": "የፈቃድ መግለጫ ተሻሽሏል"
+    "audit.events.permission_description_updated": "የፈቃድ መግለጫ ተሻሽሏል",
+    "dashboard.trend_title": "በየወሩ የቀረቡ ጉዳዮች",
+    "dashboard.trend_description": "ባለፉት ስድስት ወራት የቀረቡ አዲስ የሕግ ምክር ጥያቄዎች፣ የፍርድ ቤት ጉዳዮች እና ቅሬታዎች።",
+    "dashboard.monthly_delivery_description": "በዚህ ወር የተጠናቀቁ ጉዳዮች በዓይነት።",
+    "dashboard.complaints_label": "ቅሬታዎች",
+    "dashboard.advisories_by_status": "የሕግ ምክር ጥያቄዎች በሁኔታ",
+    "dashboard.complaints_by_status": "ቅሬታዎች በሁኔታ",
+    "dashboard.no_advisory_data": "የሕግ ምክር ጥያቄ መረጃ የለም።",
+    "dashboard.no_complaint_data": "የቅሬታ መረጃ የለም።",
+    "dashboard.total": "ጠቅላላ",
+    "dashboard.workload_description": "ለእያንዳንዱ ባለሙያ የተመደቡ የሕግ ምክር ጥያቄዎች እና የፍርድ ቤት ጉዳዮች።",
+    "dashboard.hint.next_14_days": "በሚቀጥሉት 14 ቀናት ውስጥ",
+    "dashboard.response_deadline": "የምላሽ ማብቂያ ቀን",
+    "dashboard.no_response_deadline": "የምላሽ ማብቂያ ቀን አልተወሰነም",
+    "modules.complaint": "ቅሬታ"
 }

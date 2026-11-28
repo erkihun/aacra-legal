@@ -1921,5 +1921,19 @@
     "audit.events.role_deleted": "Role Deleted",
     "audit.events.roles_synced": "Roles Assigned",
     "audit.events.permissions_synced": "Permissions Updated",
-    "audit.events.permission_description_updated": "Permission Description Updated"
+    "audit.events.permission_description_updated": "Permission Description Updated",
+    "dashboard.trend_title": "Matters Received by Month",
+    "dashboard.trend_description": "New legal advice requests, court cases and complaints over the last six months.",
+    "dashboard.monthly_delivery_description": "Matters completed this month, by type.",
+    "dashboard.complaints_label": "Complaints",
+    "dashboard.advisories_by_status": "Legal Advice Requests by Status",
+    "dashboard.complaints_by_status": "Complaints by Status",
+    "dashboard.no_advisory_data": "No legal advice request data.",
+    "dashboard.no_complaint_data": "No complaint data.",
+    "dashboard.total": "Total",
+    "dashboard.workload_description": "Legal advice requests and court cases assigned to each expert.",
+    "dashboard.hint.next_14_days": "In the next 14 days",
+    "dashboard.response_deadline": "Response deadline",
+    "dashboard.no_response_deadline": "No response deadline",
+    "modules.complaint": "Complaint"
 }

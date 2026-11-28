@@ -99,10 +99,14 @@ class BuildDashboardDataAction
                 ->orderBy('status')
                 ->get()
                 ->map(fn (LegalCase $legalCase) => [
+                    'key' => $legalCase->status?->value,
                     'status' => $this->localizedStatus($legalCase->status?->value),
                     'total' => (int) $legalCase->getAttribute('total'),
                 ])
                 ->values(),
+            'advisories_by_status' => $this->countByStatus(clone $advisoryQuery),
+            'complaints_by_status' => $this->countByStatus(clone $complaintQuery),
+            'monthly_trend' => $this->monthlyTrend($advisoryQuery, $caseQuery, $complaintQuery),
             'work_by_expert' => $this->workloadByExpert($user),
             'recent_advisories' => AdvisoryRequest::query()
                 ->visibleTo($user)
@@ -283,7 +287,7 @@ class BuildDashboardDataAction
             ->get()
             ->map(fn (Complaint $complaint) => [
                 'id' => $complaint->id,
-                'module' => 'Complaints',
+                'module' => __('modules.complaint'),
                 'reference' => $complaint->complaint_number,
                 'subject' => $complaint->subject,
                 'status' => $complaint->status?->value,
@@ -297,6 +301,53 @@ class BuildDashboardDataAction
             ->sortByDesc('updated_at')
             ->take(8)
             ->values();
+    }
+
+    /**
+     * Rows per status value, largest first, for the distribution charts.
+     *
+     * @param  \Illuminate\Database\Eloquent\Builder<\Illuminate\Database\Eloquent\Model>  $query
+     * @return list<array{key: string, total: int}>
+     */
+    private function countByStatus($query): array
+    {
+        return $query
+            ->reorder()
+            ->selectRaw('status, COUNT(*) as total')
+            ->groupBy('status')
+            ->get()
+            ->map(fn ($row) => [
+                'key' => (string) ($row->status instanceof \BackedEnum ? $row->status->value : $row->status),
+                'total' => (int) $row->getAttribute('total'),
+            ])
+            ->filter(fn (array $row) => $row['key'] !== '' && $row['total'] > 0)
+            ->sortByDesc('total')
+            ->values()
+            ->all();
+    }
+
+    /**
+     * Matters opened in each of the last six months (oldest first), one count per module.
+     *
+     * @return list<array{month: string, advisory: int, cases: int, complaints: int}>
+     */
+    private function monthlyTrend($advisoryQuery, $caseQuery, $complaintQuery): array
+    {
+        $months = [];
+
+        for ($offset = 5; $offset >= 0; $offset--) {
+            $start = now()->startOfMonth()->subMonthsNoOverflow($offset);
+            $range = [$start, $start->copy()->endOfMonth()];
+
+            $months[] = [
+                'month' => $start->format('Y-m'),
+                'advisory' => (clone $advisoryQuery)->whereBetween('created_at', $range)->count(),
+                'cases' => (clone $caseQuery)->whereBetween('created_at', $range)->count(),
+                'complaints' => (clone $complaintQuery)->whereBetween('created_at', $range)->count(),
+            ];
+        }
+
+        return $months;
     }
 
     private function localizedStatus(?string $status): string
