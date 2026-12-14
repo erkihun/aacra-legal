@@ -1636,5 +1636,13 @@
     "calendar.next_month": "የሚቀጥለው ወር",
     "calendar.month": "ወር",
     "calendar.year": "ዓመት",
-    "calendar.time": "ሰዓት"
+    "calendar.time": "ሰዓት",
+    "app.credit": "ዲዛይንና ልማት፦ Erkihun Bewket",
+    "navigation.section.legal_services": "የሕግ አገልግሎቶች",
+    "navigation.section.correspondence": "የደብዳቤ ሥራዎች",
+    "navigation.section.monitoring": "ሪፖርትና ክትትል",
+    "navigation.section.organization": "ድርጅታዊ መዋቅር",
+    "navigation.section.reference_data": "መሠረታዊ መረጃዎች",
+    "navigation.section.access": "ተጠቃሚዎችና ፈቃዶች",
+    "navigation.section.system": "ሥርዓት"
 }

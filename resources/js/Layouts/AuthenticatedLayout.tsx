@@ -132,9 +132,10 @@ export default function AuthenticatedLayout({
                     </main>
 
                     <footer className="shrink-0 border-t border-[color:var(--app-border)] px-4 py-3 text-xs text-[color:var(--app-muted-foreground)] sm:px-6 lg:px-8">
-                        <p className={CONTENT_WIDTH}>
-                            {appMeta.footer_text || `© ${new Date().getFullYear()} ${appMeta.organization_name || appMeta.application_name}`}
-                        </p>
+                        <div className={`${CONTENT_WIDTH} flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between`}>
+                            <p>{appMeta.footer_text || `© ${new Date().getFullYear()} ${appMeta.organization_name || appMeta.application_name}`}</p>
+                            <p>{t('app.credit')}</p>
+                        </div>
                     </footer>
                 </div>
             </div>

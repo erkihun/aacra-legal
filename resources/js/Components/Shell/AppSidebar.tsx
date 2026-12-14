@@ -20,9 +20,10 @@ type Props = {
 };
 
 /**
- * The EUISIS admin sidebar: brand block, menu filter, a home link, labelled
- * sections with collapsible groups, and the collapse control at the foot.
- * Collapsed, it becomes a 64px icon rail whose groups open as flyouts.
+ * The EUISIS admin sidebar: brand block, menu filter, a home link, one
+ * dropdown per category, and the collapse control at the foot. The category
+ * holding the current page opens by itself; collapsed, the sidebar becomes a
+ * 64px icon rail whose categories open as flyouts.
  */
 export default function AppSidebar({ onClose, collapsed = false, onToggleCollapse }: Props) {
     const { props, url: pageUrl } = usePage<PageProps>();
@@ -39,24 +40,24 @@ export default function AppSidebar({ onClose, collapsed = false, onToggleCollaps
     const permissions = user?.permissions ?? [];
 
     const home = useMemo(() => filterNavItem(homeItem, permissions), [permissions]);
-    const sections = useMemo(
+    // Each category becomes a dropdown group whose children are its pages.
+    const categories = useMemo(
         () =>
             navSections
-                .map((section) => ({
-                    ...section,
-                    items: section.items
+                .map<NavItem>((section) => ({
+                    key: `section-${section.key}`,
+                    labelKey: section.labelKey,
+                    icon: section.icon,
+                    children: section.items
                         .map((item) => filterNavItem(item, permissions))
                         .filter((item): item is NavItem => item !== null)
                         .map((item) => (item.key === 'notifications' && unread > 0 ? { ...item, badge: unread } : item)),
                 }))
-                .filter((section) => section.items.length > 0),
+                .filter((category) => (category.children ?? []).length > 0),
         [permissions, unread],
     );
 
-    const activeGroupKeys = sections
-        .flatMap((section) => section.items)
-        .filter((item) => item.children && isItemActive(item))
-        .map((item) => item.key);
+    const activeGroupKeys = categories.filter((category) => isItemActive(category)).map((category) => category.key);
     const activeSignature = activeGroupKeys.join(',');
 
     const [openGroups, setOpenGroups] = useState<Record<string, boolean>>(() => {
@@ -255,6 +256,9 @@ export default function AppSidebar({ onClose, collapsed = false, onToggleCollaps
                 >
                     <Icon className={['h-[18px] w-[18px] shrink-0', selected ? 'text-[color:var(--sidebar-accent)]' : ''].join(' ')} aria-hidden="true" />
                     <span className="min-w-0 flex-1 whitespace-normal break-words leading-snug">{highlight(label)}</span>
+                    {!isOpen && children.some((child) => child.badge) ? (
+                        <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full bg-accent" />
+                    ) : null}
                     <ChevronDown
                         className={['h-3.5 w-3.5 shrink-0 text-[color:var(--sidebar-muted)] transition-transform', isOpen ? '' : '-rotate-90'].join(' ')}
                         aria-hidden="true"
@@ -269,7 +273,7 @@ export default function AppSidebar({ onClose, collapsed = false, onToggleCollaps
         );
     }
 
-    const visibleSections = sections.filter((section) => section.items.some(itemVisible));
+    const visibleCategories = categories.filter(itemVisible);
     const homeVisible = home !== null && (!normalizedQuery || matches(home));
     const appName = appMeta.application_name;
     const orgName = appMeta.legal_department_name || appMeta.organization_name || '';
@@ -377,22 +381,15 @@ export default function AppSidebar({ onClose, collapsed = false, onToggleCollaps
                 className="sidebar-scroll min-h-0 flex-1 overflow-y-auto overscroll-contain px-2 pb-6 pt-3 [-webkit-mask-image:linear-gradient(to_bottom,transparent,#000_12px,#000_94%,transparent)] [mask-image:linear-gradient(to_bottom,transparent,#000_12px,#000_94%,transparent)]"
                 aria-label={t('navigation.main_navigation')}
             >
-                {homeVisible && home && <ul className="mb-4 space-y-px">{renderLink(home)}</ul>}
+                {homeVisible && home && <ul className="mb-2 space-y-px">{renderLink(home)}</ul>}
 
-                {visibleSections.map((section) => (
-                    <div key={section.key} className="mb-4 last:mb-0">
-                        {collapsed ? (
-                            <div className="mx-3 my-2 border-t border-[color:var(--sidebar-border)]" />
-                        ) : (
-                            <p className="px-2.5 pb-1.5 pt-1 text-[11px] font-semibold uppercase leading-relaxed tracking-[0.08em] text-[color:var(--sidebar-muted)]">
-                                {t(section.labelKey)}
-                            </p>
-                        )}
-                        <div className="space-y-0.5">{section.items.map(renderGroup)}</div>
+                {visibleCategories.length > 0 && (
+                    <div className={collapsed ? 'space-y-1 border-t border-[color:var(--sidebar-border)] pt-2' : 'space-y-0.5'}>
+                        {visibleCategories.map(renderGroup)}
                     </div>
-                ))}
+                )}
 
-                {normalizedQuery && !visibleSections.length && !homeVisible && (
+                {normalizedQuery && !visibleCategories.length && !homeVisible && (
                     <p role="status" className="px-3 py-5 text-sm leading-relaxed text-[color:var(--sidebar-muted)]">
                         {t('navigation.no_results')}
                     </p>

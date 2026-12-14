@@ -1636,5 +1636,13 @@
     "calendar.next_month": "Next month",
     "calendar.month": "Month",
     "calendar.year": "Year",
-    "calendar.time": "Time"
+    "calendar.time": "Time",
+    "app.credit": "Designed and developed by Erkihun Bewket",
+    "navigation.section.legal_services": "Legal services",
+    "navigation.section.correspondence": "Correspondence",
+    "navigation.section.monitoring": "Reports and monitoring",
+    "navigation.section.organization": "Organisation",
+    "navigation.section.reference_data": "Reference data",
+    "navigation.section.access": "Users and access",
+    "navigation.section.system": "System"
 }

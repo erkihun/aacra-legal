@@ -4,21 +4,27 @@ import {
     Building2,
     ChartIcon,
     CityIcon,
+    DatabaseIcon,
     DocumentsIcon,
     FilePenIcon,
+    GavelIcon,
     HistoryIcon,
     LayoutDashboard,
     ListCheckIcon,
     MailIcon,
     MegaphoneIcon,
     MessageSquareIcon,
+    NetworkIcon,
+    PieChartIcon,
     ScaleIcon,
     ScrollText,
     SettingsIcon,
     ShieldCheck,
+    ShieldUserIcon,
     TagsIcon,
     Users,
     UsersTwoIcon,
+    WidgetsIcon,
     type NavIcon,
 } from '@/Components/NavIcons';
 
@@ -36,6 +42,8 @@ export type NavItem = {
 export type NavSection = {
     key: string;
     labelKey: string;
+    /** Shown on the category's dropdown button and in the collapsed rail. */
+    icon: NavIcon;
     items: NavItem[];
 };
 
@@ -49,13 +57,16 @@ export const homeItem: NavItem = {
 };
 
 /**
- * ACLCMS navigation. Routes, route patterns and permissions are unchanged
- * from the previous sidebar; only the grouping labels and icons follow EUISIS.
+ * ACLCMS navigation, grouped by what the work is: legal services first, then
+ * letters, monitoring, the organisation and its reference data, and finally
+ * access and system settings. Routes, route patterns and permissions are
+ * unchanged.
  */
 export const navSections: NavSection[] = [
     {
-        key: 'workspace',
-        labelKey: 'common.workspace',
+        key: 'legal-services',
+        labelKey: 'navigation.section.legal_services',
+        icon: GavelIcon,
         items: [
             {
                 key: 'advisory',
@@ -81,43 +92,50 @@ export const navSections: NavSection[] = [
                 permissions: ['cases.view_any', 'cases.view_own', 'legal-cases.view'],
                 icon: Briefcase,
             },
+        ],
+    },
+    {
+        key: 'correspondence',
+        labelKey: 'navigation.section.correspondence',
+        icon: MailIcon,
+        items: [
             {
-                key: 'letter',
-                labelKey: 'navigation.letter',
-                icon: MailIcon,
-                children: [
-                    {
-                        key: 'letters',
-                        labelKey: 'navigation.letters',
-                        routeName: 'letters.index',
-                        routePatterns: ['letters.*'],
-                        permissions: ['letters.view', 'letters.create', 'letters.update', 'letters.delete', 'letters.preview', 'letters.print'],
-                        icon: DocumentsIcon,
-                    },
-                    {
-                        key: 'letter-templates',
-                        labelKey: 'navigation.letter_templates',
-                        routeName: 'letter-templates.index',
-                        routePatterns: [
-                            'letter-templates.index',
-                            'letter-templates.create',
-                            'letter-templates.show',
-                            'letter-templates.edit',
-                            'letter-templates.preview',
-                            'letter-templates.print',
-                        ],
-                        permissions: [
-                            'letter_templates.view',
-                            'letter_templates.create',
-                            'letter_templates.update',
-                            'letter_templates.delete',
-                            'letter_templates.preview',
-                            'letter_templates.print',
-                        ],
-                        icon: ScrollText,
-                    },
-                ],
+                key: 'letters',
+                labelKey: 'navigation.letters',
+                routeName: 'letters.index',
+                routePatterns: ['letters.*'],
+                permissions: ['letters.view', 'letters.create', 'letters.update', 'letters.delete', 'letters.preview', 'letters.print'],
+                icon: DocumentsIcon,
             },
+            {
+                key: 'letter-templates',
+                labelKey: 'navigation.letter_templates',
+                routeName: 'letter-templates.index',
+                routePatterns: [
+                    'letter-templates.index',
+                    'letter-templates.create',
+                    'letter-templates.show',
+                    'letter-templates.edit',
+                    'letter-templates.preview',
+                    'letter-templates.print',
+                ],
+                permissions: [
+                    'letter_templates.view',
+                    'letter_templates.create',
+                    'letter_templates.update',
+                    'letter_templates.delete',
+                    'letter_templates.preview',
+                    'letter_templates.print',
+                ],
+                icon: ScrollText,
+            },
+        ],
+    },
+    {
+        key: 'monitoring',
+        labelKey: 'navigation.section.monitoring',
+        icon: PieChartIcon,
+        items: [
             {
                 key: 'reports',
                 labelKey: 'navigation.reports',
@@ -144,46 +162,9 @@ export const navSections: NavSection[] = [
         ],
     },
     {
-        key: 'administration',
-        labelKey: 'navigation.administration',
-        items: [
-            {
-                key: 'users',
-                labelKey: 'navigation.users',
-                routeName: 'users.index',
-                routePatterns: ['users.*'],
-                permissions: ['users.view'],
-                icon: Users,
-            },
-            {
-                key: 'roles',
-                labelKey: 'navigation.roles',
-                routeName: 'roles.index',
-                routePatterns: ['roles.*', 'permissions.*'],
-                permissions: ['roles.manage', 'users.assign_roles'],
-                icon: ShieldCheck,
-            },
-            {
-                key: 'system-settings',
-                labelKey: 'navigation.system_settings',
-                routeName: 'settings.index',
-                routePatterns: ['settings.*'],
-                permissions: ['settings.manage'],
-                icon: SettingsIcon,
-            },
-            {
-                key: 'public-posts',
-                labelKey: 'navigation.public_posts',
-                routeName: 'public-posts.index',
-                routePatterns: ['public-posts.*'],
-                permissions: ['public-posts.view', 'public-posts.manage'],
-                icon: MegaphoneIcon,
-            },
-        ],
-    },
-    {
-        key: 'master-data',
-        labelKey: 'navigation.master_data',
+        key: 'organization',
+        labelKey: 'navigation.section.organization',
+        icon: NetworkIcon,
         items: [
             {
                 key: 'branches',
@@ -209,6 +190,13 @@ export const navSections: NavSection[] = [
                 permissions: ['teams.view', 'teams.manage'],
                 icon: UsersTwoIcon,
             },
+        ],
+    },
+    {
+        key: 'reference-data',
+        labelKey: 'navigation.section.reference_data',
+        icon: DatabaseIcon,
+        items: [
             {
                 key: 'advisory-categories',
                 labelKey: 'navigation.advisory_categories',
@@ -232,6 +220,52 @@ export const navSections: NavSection[] = [
                 routePatterns: ['legal-case-types.*'],
                 permissions: ['legal-case-types.view', 'legal-case-types.manage'],
                 icon: ListCheckIcon,
+            },
+        ],
+    },
+    {
+        key: 'access',
+        labelKey: 'navigation.section.access',
+        icon: ShieldUserIcon,
+        items: [
+            {
+                key: 'users',
+                labelKey: 'navigation.users',
+                routeName: 'users.index',
+                routePatterns: ['users.*'],
+                permissions: ['users.view'],
+                icon: Users,
+            },
+            {
+                key: 'roles',
+                labelKey: 'navigation.roles',
+                routeName: 'roles.index',
+                routePatterns: ['roles.*', 'permissions.*'],
+                permissions: ['roles.manage', 'users.assign_roles'],
+                icon: ShieldCheck,
+            },
+        ],
+    },
+    {
+        key: 'system',
+        labelKey: 'navigation.section.system',
+        icon: WidgetsIcon,
+        items: [
+            {
+                key: 'public-posts',
+                labelKey: 'navigation.public_posts',
+                routeName: 'public-posts.index',
+                routePatterns: ['public-posts.*'],
+                permissions: ['public-posts.view', 'public-posts.manage'],
+                icon: MegaphoneIcon,
+            },
+            {
+                key: 'system-settings',
+                labelKey: 'navigation.system_settings',
+                routeName: 'settings.index',
+                routePatterns: ['settings.*'],
+                permissions: ['settings.manage'],
+                icon: SettingsIcon,
             },
         ],
     },

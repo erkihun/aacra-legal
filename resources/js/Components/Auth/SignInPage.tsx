@@ -184,6 +184,7 @@ export default function SignInPage({ headTitle, subtitle, status, action, resetH
 
                 <p className="relative hidden px-12 pb-8 text-xs text-white/45 lg:block">
                     © {new Date().getFullYear()} {orgName}
+                    <span className="mt-1 block">{t('app.credit')}</span>
                 </p>
             </aside>
 

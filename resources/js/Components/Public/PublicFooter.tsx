@@ -97,6 +97,7 @@ export default function PublicFooter({ navigation }: { navigation: PublicNavItem
                 <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-4 text-xs text-white/70 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
                     <p>{`© ${new Date().getFullYear()} ${organization}`}</p>
                     {appMeta.tagline ? <p>{appMeta.tagline}</p> : null}
+                    <p>{t('app.credit')}</p>
                 </div>
             </div>
         </footer>
