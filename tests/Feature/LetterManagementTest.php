@@ -873,6 +873,76 @@ it('generates pdf safely for older letters with missing snapshot assets', functi
     expect($response->getContent())->toStartWith('%PDF');
 });
 
+it('creates and updates a letter when the template sets no header or footer edge margins', function (): void {
+    $user = createLetterUser(['letters.view', 'letters.create', 'letters.update']);
+    $template = createLetterTemplateForLetters([
+        'layout_config' => [
+            'margin_top_mm' => 20,
+            'margin_right_mm' => 18,
+            'margin_bottom_mm' => 20,
+            'margin_left_mm' => 18,
+        ],
+    ]);
+    $payload = letterPayload($template, [
+        'header_top_margin_mm' => '',
+        'footer_bottom_margin_mm' => '',
+    ]);
+
+    $this->actingAs($user)
+        ->post(route('letters.store'), $payload)
+        ->assertSessionHasNoErrors()
+        ->assertRedirect();
+
+    $letter = Letter::query()->latest('created_at')->firstOrFail();
+
+    $this->actingAs($user)
+        ->patch(route('letters.update', $letter), [...$payload, 'reference_number' => $letter->reference_number])
+        ->assertSessionHasNoErrors()
+        ->assertRedirect(route('letters.show', $letter));
+
+    // The form has no margin fields, so an unset margin must go out blank rather than as a rejected 0.
+    expect(file_get_contents(resource_path('js/Pages/Admin/Letters/Form.tsx')))
+        ->not->toContain('header_top_margin_mm ?? 0')
+        ->not->toContain('footer_bottom_margin_mm ?? 0');
+});
+
+it('opens letter pdf files from the list as files instead of page visits', function (): void {
+    expect(file_get_contents(resource_path('js/Pages/Admin/Letters/Index.tsx')))
+        ->toContain("href: route('letters.print', row.id), external: true")
+        ->toContain("href: route('letters.download-pdf', row.id), download: true");
+});
+
+it('fills template placeholders in the letter pdf and escapes them inside html content', function (): void {
+    $template = createLetterTemplateForLetters();
+    $letter = createLetterForTesting($template, [
+        'reference_number' => 'PLH/2026/0001',
+        'language' => 'en',
+        'recipient_name' => 'Smith <Partners> & Co',
+        'recipients' => [['recipient_type' => 'text', 'recipient_name' => 'Smith <Partners> & Co']],
+        'subject' => 'Notice to {recipient_name}',
+        'body_content' => '<p>{reference_number} on {date}: {subject}. Keep {unknown}.</p>',
+    ]);
+
+    $html = app(RenderLetterPdfAction::class)->html($letter);
+
+    expect($html)
+        ->toContain('<p class="subject-value">Notice to Smith &lt;Partners&gt; &amp; Co</p>')
+        ->toContain('<p>PLH/2026/0001 on '.$letter->letter_date->toDateString().': Notice to Smith &lt;Partners&gt; &amp; Co. Keep {unknown}.</p>')
+        ->not->toContain('white-space: pre-line');
+});
+
+it('keeps the proportions of header and footer images in the letter pdf', function (): void {
+    Storage::fake('public');
+    Storage::disk('public')->putFileAs('letter-templates', \Illuminate\Http\UploadedFile::fake()->image('square.png', 300, 300), 'square.png');
+
+    $letter = createLetterForTesting(createLetterTemplateForLetters(), [
+        'header_image_path_snapshot' => 'letter-templates/square.png',
+    ]);
+
+    expect(app(RenderLetterPdfAction::class)->html($letter))
+        ->toMatch('/header img \{\s+display: block;\s+width: 30mm;\s+height: 30mm;/');
+});
+
 it('denies unauthorized users from letter routes', function (): void {
     $user = User::factory()->create();
     $template = createLetterTemplateForLetters();

@@ -22,6 +22,8 @@ export type RowAction = {
     separatorBefore?: boolean;
     /** Open the link in a new tab (printable views). */
     external?: boolean;
+    /** The link returns a file: a plain anchor saves it, where an Inertia visit would show its raw bytes. */
+    download?: boolean;
 };
 
 type Column<T> = {
@@ -176,6 +178,11 @@ export function ActionMenu({ items, label }: { items: RowAction[]; label?: strin
                             <MenuItem disabled={item.disabled}>
                                 {item.href && item.external ? (
                                     <a href={item.href} target="_blank" rel="noreferrer" className={itemClass} title={item.title}>
+                                        {glyph}
+                                        {item.label}
+                                    </a>
+                                ) : item.href && item.download ? (
+                                    <a href={item.href} download className={itemClass} title={item.title}>
                                         {glyph}
                                         {item.label}
                                     </a>

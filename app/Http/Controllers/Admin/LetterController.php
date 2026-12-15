@@ -353,6 +353,7 @@ class LetterController extends Controller
                 'id' => $letter->template->id,
                 'name' => $letter->template->name,
                 'code' => $letter->template->code,
+                'reference_label' => $letter->template->reference_label,
             ] : null,
         ];
     }

@@ -9,7 +9,7 @@ import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { useDateFormatter } from '@/lib/dates';
 import { useI18n } from '@/lib/i18n';
 import { PageProps } from '@/types';
-import { Head, Link, router, useForm, usePage } from '@inertiajs/react';
+import { Head, router, useForm, usePage } from '@inertiajs/react';
 import { useState } from 'react';
 
 type Row = Record<string, string | number | null>;
@@ -115,9 +115,10 @@ function ReportSection({
             <div className="mb-5 flex items-center justify-between gap-3">
                 <h2 className="text-base font-semibold text-[color:var(--app-foreground)]">{title}</h2>
                 {canExport ? (
-                    <Link href={route('reports.export', exportType)} data={filters} className="btn-base btn-secondary focus-ring">
+                    // A plain anchor: the export is a file, which an Inertia visit would show as raw bytes.
+                    <a href={route('reports.export', { ...filters, reportType: exportType })} className="btn-base btn-secondary focus-ring">
                         {t('reports.export_excel')}
-                    </Link>
+                    </a>
                 ) : null}
             </div>
 

@@ -27,6 +27,7 @@ export default function LetterShow({ letterItem, can }: Props) {
     const { t } = useI18n();
     const { formatDateTime, formatDate } = useDateFormatter();
     const [approveOpen, setApproveOpen] = useState(false);
+    const [approving, setApproving] = useState(false);
 
     return (
         <AuthenticatedLayout
@@ -129,13 +130,21 @@ export default function LetterShow({ letterItem, can }: Props) {
                 title={t('letters.approve_title')}
                 description={t('letters.approve_confirm')}
                 confirmLabel={t('letters.actions.approve')}
+                processing={approving}
                 onCancel={() => setApproveOpen(false)}
                 onConfirm={() => {
                     if (!letterItem.id) {
                         return;
                     }
 
-                    router.patch(route('letters.approve', letterItem.id));
+                    router.patch(route('letters.approve', letterItem.id), {}, {
+                        preserveScroll: true,
+                        onStart: () => setApproving(true),
+                        onFinish: () => {
+                            setApproving(false);
+                            setApproveOpen(false);
+                        },
+                    });
                 }}
             />
         </AuthenticatedLayout>

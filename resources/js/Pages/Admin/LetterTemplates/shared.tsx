@@ -99,7 +99,7 @@ export type LetterItem = {
     status?: 'draft' | 'final' | 'archived' | string | null;
     layout_config?: LayoutConfig | null;
     notes?: string | null;
-    template?: { id: string; name: string; code: string } | null;
+    template?: { id: string; name: string; code: string; reference_label?: string | null } | null;
     created_at?: string | null;
     updated_at?: string | null;
     creator?: { name: string } | null;
@@ -227,6 +227,9 @@ type LetterLayoutMetrics = {
     blockGapPx: number;
 };
 
+/** Rich text keeps its list markers, as it does in the PDF; the base styles strip them. */
+const LETTER_LIST_CLASSES = '[&_ol]:list-decimal [&_ol]:pl-6 [&_ul]:list-disc [&_ul]:pl-6';
+
 const LETTER_NYALA_FONT_FAMILY = "'LetterNyala', 'Nyala', serif";
 
 export const defaultPreviewData: PreviewData = {
@@ -311,7 +314,41 @@ export function buildTemplateRenderable(templateItem: LetterTemplateItem, previe
     };
 }
 
+/** The values behind the template editor's tokens for one letter; mirrors Letter::previewPlaceholders() used by the PDF. */
+function letterPlaceholders(letterItem: LetterItem): PreviewData {
+    const recipient = letterItem.recipients?.[0];
+    const english = recipient?.recipient_department_name_en || '';
+    const amharic = recipient?.recipient_department_name_am || '';
+    const department = letterItem.language === 'am' ? amharic || english : english || amharic;
+    const signerName = letterItem.signer_full_name ?? '';
+    const signerTitle = letterItem.signer_title ?? '';
+    const values: PreviewData = {
+        date: formatDocumentDateValue(letterItem.letter_date, letterItem.language, ''),
+        reference_number: letterItem.reference_number ?? '',
+        recipient_name: recipient?.recipient_name || letterItem.recipient_name || '',
+        recipient_title: letterItem.recipient_title ?? '',
+        recipient_organization: department || (recipient ? '' : letterItem.recipient_organization ?? ''),
+        sender_name: signerName,
+        sender_title: signerTitle,
+        department_name: department || (recipient ? '' : letterItem.recipient_organization ?? ''),
+        organization_name: typeof document === 'undefined' ? '' : document.body.dataset.organizationName ?? '',
+        signature_name: signerName,
+        signature_title: signerTitle,
+    };
+
+    return { ...values, subject: mergeTemplatePlaceholders(letterItem.subject, values) };
+}
+
 export function buildLetterRenderable(letterItem: LetterItem): LetterRenderable {
+    const placeholders = letterPlaceholders(letterItem);
+    const fill = (value?: string | null) => {
+        const isHtml = contentIsHtml(value ?? '');
+
+        return mergeTemplatePlaceholders(
+            value,
+            isHtml ? Object.fromEntries(Object.entries(placeholders).map(([key, item]) => [key, escapeHtml(item)])) : placeholders,
+        );
+    };
     const recipientItems = buildRecipientDisplayItems(letterItem);
     const hasStructuredRecipients = Array.isArray(letterItem.recipients) && letterItem.recipients.length > 0;
     const recipientBlock = !hasStructuredRecipients
@@ -328,20 +365,21 @@ export function buildLetterRenderable(letterItem: LetterItem): LetterRenderable 
         orientation: letterItem.orientation,
         language: letterItem.language,
         layout_config: letterItem.layout_config,
+        reference_label: letterItem.template?.reference_label,
         reference_number: letterItem.reference_number,
         date: letterItem.letter_date,
         recipient_block: recipientBlock,
         recipient_items: hasStructuredRecipients ? recipientItems : null,
-        subject: letterItem.subject,
-        salutation: letterItem.salutation,
-        body_content: letterItem.body_content,
-        closing_content: letterItem.closing_content,
-        signature_block_content: letterItem.signature_block_content,
+        subject: fill(letterItem.subject),
+        salutation: fill(letterItem.salutation),
+        body_content: fill(letterItem.body_content),
+        closing_content: fill(letterItem.closing_content),
+        signature_block_content: fill(letterItem.signature_block_content),
         signature_image_url: letterItem.signature_image_url,
         signer_full_name: letterItem.signer_full_name,
         signer_title: letterItem.signer_title,
-        cc_content: letterItem.cc_content,
-        enclosure_content: letterItem.enclosure_content,
+        cc_content: fill(letterItem.cc_content),
+        enclosure_content: fill(letterItem.enclosure_content),
         header_image_url: letterItem.header_image_url,
         footer_image_url: letterItem.footer_image_url,
     };
@@ -988,7 +1026,7 @@ function RenderBlock({ block, useNyala }: { block: PageBlock; useNyala: boolean 
         case 'body':
             return (
                 <Section useNyala={useNyala}>
-                    <ContentBlock value={block.value} className="prose prose-slate max-w-none text-sm leading-7" allowFontSize allowLineHeight />
+                    <ContentBlock value={block.value} className={`prose prose-slate max-w-none text-sm leading-7 ${LETTER_LIST_CLASSES}`} allowFontSize allowLineHeight />
                 </Section>
             );
         case 'closing':
@@ -1027,7 +1065,7 @@ function RenderBlock({ block, useNyala }: { block: PageBlock; useNyala: boolean 
         case 'enclosure':
             return (
                 <Section title={block.title} useNyala={useNyala}>
-                    <ContentBlock value={block.value} className="whitespace-pre-line text-sm leading-7" allowFontSize allowLineHeight />
+                    <ContentBlock value={block.value} className={`whitespace-pre-line text-sm leading-7 ${LETTER_LIST_CLASSES}`} allowFontSize allowLineHeight />
                 </Section>
             );
     }

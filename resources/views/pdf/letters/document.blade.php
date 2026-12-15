@@ -40,10 +40,9 @@
 
         header img {
             display: block;
-            width: 100%;
-            height: {{ $headerHeightMm }}mm;
-            object-fit: contain;
-            object-position: top center;
+            width: {{ $headerImageSize['width'] }}mm;
+            height: {{ $headerImageSize['height'] }}mm;
+            margin-left: {{ $headerImageSize['left'] }}mm;
         }
 
         footer {
@@ -65,10 +64,10 @@
 
         footer img {
             display: block;
-            width: 100%;
-            height: {{ $footerHeightMm }}mm;
-            object-fit: contain;
-            object-position: bottom center;
+            width: {{ $footerImageSize['width'] }}mm;
+            height: {{ $footerImageSize['height'] }}mm;
+            margin-top: {{ $footerHeightMm - $footerImageSize['height'] }}mm;
+            margin-left: {{ $footerImageSize['left'] }}mm;
         }
 
         .reference-table {
@@ -90,12 +89,6 @@
             margin: 0;
             font-weight: 700;
             color: #0f172a;
-        }
-
-        .recipient-block,
-        .salutation-block,
-        .closing-block {
-            white-space: pre-line;
         }
 
         .recipient-block,

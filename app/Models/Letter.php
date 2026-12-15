@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace App\Models;
 
 use App\Concerns\HasUuidPrimaryKey;
+use App\Services\SystemSettingsService;
+use App\Support\LocalizedDateFormatter;
 use App\Support\SafeUrl;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -215,6 +217,33 @@ class Letter extends Model
             ->all();
     }
 
+    /**
+     * Fills the tokens the template editor offers ({date}, {recipient_name}, ...) with this letter's values.
+     */
+    public function fillPlaceholders(?string $value): ?string
+    {
+        if ($value === null || ! str_contains($value, '{')) {
+            return $value;
+        }
+
+        $tokens = [];
+
+        foreach ($this->previewPlaceholders() as $key => $replacement) {
+            $tokens['{'.$key.'}'] = trim((string) $replacement);
+        }
+
+        $tokens['{subject}'] = strtr($tokens['{subject}'], Arr::except($tokens, '{subject}'));
+
+        if (preg_match('/<\/?[a-z][\s\S]*>/i', $value) === 1) {
+            $tokens = array_map(static fn (string $replacement): string => e($replacement), $tokens);
+        }
+
+        return strtr($value, $tokens);
+    }
+
+    /**
+     * @return array<string, string|null>
+     */
     public function previewPlaceholders(): array
     {
         $primaryRecipient = $this->resolvedRecipients()[0] ?? null;
@@ -223,7 +252,7 @@ class Letter extends Model
             : ($primaryRecipient['recipient_department_name_en'] ?? $primaryRecipient['recipient_department_name_am'] ?? '');
 
         return [
-            'date' => $this->letter_date?->toDateString() ?? now()->toDateString(),
+            'date' => app(LocalizedDateFormatter::class)->formatDate($this->letter_date ?? now(), $this->language),
             'reference_number' => $this->reference_number,
             'recipient_name' => $primaryRecipient['recipient_name'] ?? $this->recipient_name,
             'recipient_title' => $this->recipient_title ?? '',
@@ -232,7 +261,7 @@ class Letter extends Model
             'sender_name' => $this->signerFullName() ?? $this->creator?->name ?? '',
             'sender_title' => $this->signerTitle() ?? $this->creator?->job_title ?? '',
             'department_name' => $recipientDepartmentName,
-            'organization_name' => config('app.name'),
+            'organization_name' => app(SystemSettingsService::class)->appMeta()['organization_name'],
             'signature_name' => $this->signerFullName() ?? '',
             'signature_title' => $this->signerTitle() ?? '',
         ];

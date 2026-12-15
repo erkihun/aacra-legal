@@ -129,6 +129,9 @@ class RenderLetterPdfAction
 
         $headerHeight = $headerImage ? 30 : 0;
         $footerHeight = $footerImage ? 22 : 0;
+        $pageWidth = $letter->orientation === 'landscape' ? 297 : 210;
+        $headerImageSize = $this->containedImageSize($headerImage, $pageWidth - $leftMargin - $rightMargin, $headerHeight);
+        $footerImageSize = $this->containedImageSize($footerImage, $pageWidth - $footerLeftMargin - $footerRightMargin, $footerHeight);
         $headerSlotHeight = $headerTopMargin + $headerHeight + $headerBottomSpacing;
         $footerSlotHeight = $footerTopSpacing + $footerHeight + $footerBottomMargin;
         $pageTopMargin = $headerSlotHeight + $contentTopMargin;
@@ -179,18 +182,20 @@ class RenderLetterPdfAction
             'footerSlotHeightMm' => $footerSlotHeight,
             'headerHeightMm' => $headerHeight,
             'footerHeightMm' => $footerHeight,
+            'headerImageSize' => $headerImageSize,
+            'footerImageSize' => $footerImageSize,
             'headerImage' => $headerImage,
             'footerImage' => $footerImage,
             'signatureImage' => $signatureImage,
             'recipientBlock' => $recipientBlock,
             'recipientItems' => $recipientItems,
-            'bodyHtml' => $this->richContentHtml($letter->body_content),
-            'salutationHtml' => $this->textOrHtml($letter->salutation),
-            'closingHtml' => $this->textOrHtml($letter->closing_content),
-            'signatureBlockHtml' => $this->textOrHtml($letter->signature_block_content),
-            'enclosureHtml' => $this->textOrHtml($letter->enclosure_content),
-            'ccItems' => $this->bulletItems($letter->cc_content),
-            'subject' => $this->displaySubject($letter->subject),
+            'bodyHtml' => $this->richContentHtml($letter->fillPlaceholders($letter->body_content)),
+            'salutationHtml' => $this->textOrHtml($letter->fillPlaceholders($letter->salutation)),
+            'closingHtml' => $this->textOrHtml($letter->fillPlaceholders($letter->closing_content)),
+            'signatureBlockHtml' => $this->textOrHtml($letter->fillPlaceholders($letter->signature_block_content)),
+            'enclosureHtml' => $this->textOrHtml($letter->fillPlaceholders($letter->enclosure_content)),
+            'ccItems' => $this->bulletItems($letter->fillPlaceholders($letter->cc_content)),
+            'subject' => $this->displaySubject($letter->fillPlaceholders($letter->subject)),
             'referenceNumber' => $letter->reference_number,
             'letterDate' => $this->localizedDateFormatter->formatDate($letter->letter_date, $locale, fallback: '-'),
             'signerName' => $letter->signerFullName(),
@@ -324,6 +329,29 @@ CSS;
         self::$assetSourceCache[$normalizedPath] = null;
 
         return null;
+    }
+
+    /**
+     * The largest size in mm that fits the box without distorting the image, and the left offset that
+     * centers it; dompdf ignores both object-fit and auto margins on images.
+     *
+     * @return array{width: float|int, height: float|int, left: float|int}
+     */
+    private function containedImageSize(?string $source, int $boxWidth, int $boxHeight): array
+    {
+        $dimensions = $source !== null ? @getimagesize(Str::after($source, 'file://')) : false;
+
+        if ($dimensions === false || $dimensions[0] < 1 || $dimensions[1] < 1) {
+            return ['width' => $boxWidth, 'height' => $boxHeight, 'left' => 0];
+        }
+
+        $scale = min($boxWidth / $dimensions[0], $boxHeight / $dimensions[1]);
+
+        return [
+            'width' => round($dimensions[0] * $scale, 2),
+            'height' => round($dimensions[1] * $scale, 2),
+            'left' => round(($boxWidth - $dimensions[0] * $scale) / 2, 2),
+        ];
     }
 
     private function localFileUri(string $path): string
