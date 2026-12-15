@@ -1,3 +1,4 @@
+import UserAvatar from '@/Components/UserAvatar';
 import { Area, AreaChart, Bar, BarChart, CartesianGrid, Cell, Legend, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 
 /*
@@ -144,13 +145,39 @@ export function DonutChart({ data, totalLabel, emptyLabel }: { data: Slice[]; to
     );
 }
 
-/** Horizontal stacked bars: one row per person, one segment per module. */
-export function StackedBarsChart({ data, series, emptyLabel }: { data: Array<Record<string, number | string>>; series: Series[]; emptyLabel: string }) {
+export type PersonRow = { id: string; name: string; avatarUrl?: string | null; [series: string]: number | string | null | undefined };
+
+const PERSON_AXIS_WIDTH = 192;
+const PERSON_ROW_HEIGHT = 44;
+const AVATAR_SIZE = 30;
+
+/** The axis label of one row: the person's photo (or initials) and name. */
+function PersonTick({ x = 0, y = 0, payload, data }: { x?: number | string; y?: number | string; payload?: { value: string }; data: PersonRow[] }) {
+    const person = data.find((row) => row.id === payload?.value);
+
+    if (!person) {
+        return null;
+    }
+
+    return (
+        <foreignObject x={Number(x) - PERSON_AXIS_WIDTH + 8} y={Number(y) - PERSON_ROW_HEIGHT / 2} width={PERSON_AXIS_WIDTH - 8} height={PERSON_ROW_HEIGHT}>
+            <div className="flex h-full items-center gap-2.5 pe-1" title={person.name}>
+                <span className="flex shrink-0" aria-hidden="true">
+                    <UserAvatar key={person.avatarUrl ?? 'initials'} src={person.avatarUrl} name={person.name} size={AVATAR_SIZE} />
+                </span>
+                <span className="line-clamp-2 min-w-0 text-xs leading-tight text-[color:var(--app-foreground)]">{person.name}</span>
+            </div>
+        </foreignObject>
+    );
+}
+
+/** Horizontal stacked bars: one row per person with their photo, one segment per module. */
+export function PeopleBarsChart({ data, series, emptyLabel }: { data: PersonRow[]; series: Series[]; emptyLabel: string }) {
     if (data.length === 0) {
         return <EmptyChart label={emptyLabel} />;
     }
 
-    const height = Math.max(140, data.length * 36 + 56);
+    const height = Math.max(140, data.length * PERSON_ROW_HEIGHT + 56);
 
     return (
         <ResponsiveContainer width="100%" height={height}>
@@ -159,14 +186,14 @@ export function StackedBarsChart({ data, series, emptyLabel }: { data: Array<Rec
                 <XAxis type="number" allowDecimals={false} tick={{ fontSize: 12, fill: AXIS }} axisLine={false} tickLine={false} />
                 <YAxis
                     type="category"
-                    dataKey="name"
-                    width={156}
-                    tick={{ fontSize: 12, fill: 'var(--app-foreground)' }}
+                    dataKey="id"
+                    width={PERSON_AXIS_WIDTH}
+                    interval={0}
+                    tick={<PersonTick data={data} />}
                     axisLine={false}
                     tickLine={false}
-                    tickFormatter={(value: string) => (value.length > 22 ? `${value.slice(0, 21)}…` : value)}
                 />
-                <Tooltip {...tooltipStyle} />
+                <Tooltip {...tooltipStyle} labelFormatter={(id) => data.find((row) => row.id === id)?.name ?? ''} />
                 <Legend iconType="circle" iconSize={8} wrapperStyle={legendStyle} />
                 {series.map((s, index) => (
                     <Bar

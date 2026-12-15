@@ -1,5 +1,5 @@
 import ChartCard from '@/Components/Dashboard/ChartCard';
-import { ColumnChart, DonutChart, SERIES, StackedBarsChart, TrendChart } from '@/Components/Dashboard/Charts';
+import { ColumnChart, DonutChart, SERIES, PeopleBarsChart, TrendChart } from '@/Components/Dashboard/Charts';
 import MetricCard from '@/Components/Ui/MetricCard';
 import PageContainer from '@/Components/Ui/PageContainer';
 import SectionHeader from '@/Components/Ui/SectionHeader';
@@ -45,6 +45,7 @@ type DashboardProps = {
     work_by_expert: Array<{
         id: string;
         name: string;
+        avatar_url?: string | null;
         advisory: number;
         cases: number;
     }>;
@@ -113,7 +114,13 @@ export default function Dashboard({
     const statusLabel = (key?: string | null) => (key ? t(`status.${key}`) : t('common.not_available'));
     const toSlices = (rows: Array<{ key?: string | null; total: number }>) =>
         rows.map((row, index) => ({ key: row.key ?? `unknown-${index}`, label: statusLabel(row.key), value: row.total }));
-    const workloadData = work_by_expert.slice(0, 8).map((expert) => ({ name: expert.name, advisory: expert.advisory, cases: expert.cases }));
+    const workloadData = work_by_expert.slice(0, 8).map((expert) => ({
+        id: expert.id,
+        name: expert.name,
+        avatarUrl: expert.avatar_url,
+        advisory: expert.advisory,
+        cases: expert.cases,
+    }));
     const completions = [
         canViewAdvisory && { key: 'advisory', label: t('dashboard.advisory_label'), value: metrics.monthly_completions.advisory, color: SERIES.advisory },
         canViewCases && { key: 'cases', label: t('dashboard.cases_label'), value: metrics.monthly_completions.cases, color: SERIES.cases },
@@ -270,7 +277,7 @@ export default function Dashboard({
                         href={canViewReports ? route('reports.index') : undefined}
                         linkLabel={canViewReports ? t('dashboard.open_reports') : undefined}
                     >
-                        <StackedBarsChart
+                        <PeopleBarsChart
                             data={workloadData}
                             series={[
                                 { key: 'advisory', label: t('dashboard.advisory_label'), color: SERIES.advisory },

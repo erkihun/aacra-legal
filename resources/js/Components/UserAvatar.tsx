@@ -39,7 +39,7 @@ export default function UserAvatar({ src, name = 'U', size = 32, className = '' 
         <span
             aria-label={name}
             style={style}
-            className={`inline-flex shrink-0 items-center justify-center rounded-full bg-primary font-semibold text-white ${className}`}
+            className={`inline-flex shrink-0 items-center justify-center rounded-full bg-primary font-semibold text-[color:var(--color-on-primary)] ${className}`}
         >
             {initials || '?'}
         </span>

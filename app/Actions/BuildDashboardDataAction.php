@@ -189,7 +189,7 @@ class BuildDashboardDataAction
     }
 
     /**
-     * @return Collection<int, array<string, int|string>>
+     * @return Collection<int, array<string, int|string|null>>
      */
     private function workloadByExpert(User $user): Collection
     {
@@ -215,6 +215,7 @@ class BuildDashboardDataAction
             ->map(fn (User $expert) => [
                 'id' => $expert->id,
                 'name' => $expert->name,
+                'avatar_url' => $expert->avatarUrl(),
                 'advisory' => AdvisoryRequest::query()->where('assigned_legal_expert_id', $expert->getKey())->count(),
                 'cases' => LegalCase::query()->where('assigned_legal_expert_id', $expert->getKey())->count(),
             ])

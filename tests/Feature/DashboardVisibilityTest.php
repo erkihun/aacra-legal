@@ -78,3 +78,16 @@ it('renders the dashboard when recent cases have nullable party names', function
             ->component('Dashboard')
             ->has('recently_updated_matters'));
 });
+
+it('sends each expert photo with the workload chart', function (): void {
+    $expert = User::query()->where('email', 'expert.one@ldms.test')->firstOrFail();
+    $expert->update(['avatar_path' => 'users/expert-one.png']);
+
+    $this->actingAs($expert)
+        ->get(route('dashboard'))
+        ->assertOk()
+        ->assertInertia(fn (AssertableInertia $page) => $page
+            ->has('work_by_expert', 1)
+            ->where('work_by_expert.0.id', $expert->id)
+            ->where('work_by_expert.0.avatar_url', route('branding-assets.show', ['path' => 'users/expert-one.png'])));
+});
