@@ -145,15 +145,16 @@ class BuildDashboardDataAction
                 'label' => __('dashboard.role.super_admin'),
                 'description' => __('dashboard.role_description.super_admin'),
             ],
-            $user->can('audit.view') => [
-                'key' => 'auditor',
-                'label' => __('dashboard.role.auditor'),
-                'description' => __('dashboard.role_description.auditor'),
-            ],
+            // Directors can view audit logs too, so their role is matched before the auditor.
             $user->hasAdvisoryAdministrativeAccess() || $user->hasCaseAdministrativeAccess() => [
                 'key' => 'legal_director',
                 'label' => __('dashboard.role.legal_director'),
                 'description' => __('dashboard.role_description.legal_director'),
+            ],
+            $user->can('audit.view') => [
+                'key' => 'auditor',
+                'label' => __('dashboard.role.auditor'),
+                'description' => __('dashboard.role_description.auditor'),
             ],
             $user->canLeadLitigationWorkflow() => [
                 'key' => 'litigation_team_leader',
