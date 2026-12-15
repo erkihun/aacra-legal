@@ -21,7 +21,7 @@ export default function Guest({ children }: PropsWithChildren) {
     const footerText = appMeta.footer_text || appMeta.tagline || '';
 
     return (
-        <div ref={shellRef} className="relative flex min-h-screen flex-col items-center justify-center bg-[color:var(--app-surface-muted)] px-4 py-12">
+        <div ref={shellRef} className="public-theme relative flex min-h-screen flex-col items-center justify-center bg-[color:var(--app-surface-muted)] px-4 py-12">
             <div className="absolute end-4 top-4 flex items-center gap-2">
                 {props.availableLocales.length > 1 ? <LanguageSwitcher /> : null}
                 {appMeta.appearance.allow_user_theme_switching ? <ThemeSwitcher /> : null}
@@ -47,7 +47,7 @@ export default function Guest({ children }: PropsWithChildren) {
                 </div>
             ) : null}
 
-            <div className="w-full max-w-sm rounded-panel border has-[.grid]:max-w-2xl border-[color:var(--app-border)] bg-[color:var(--app-surface)] px-8 py-8">{children}</div>
+            <div className="w-full max-w-sm rounded-panel border has-[.grid]:max-w-2xl border-[color:var(--app-border)] bg-[color:var(--app-surface)] px-8 py-8 shadow-md">{children}</div>
 
             <div className="mt-8 space-y-1 text-center">
                 {organizationName ? <p className="text-xs text-[color:var(--app-muted-foreground)]">{organizationName}</p> : null}

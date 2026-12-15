@@ -146,7 +146,7 @@ export default function Register({ departments }: RegisterProps) {
                 <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[color:var(--border)] pt-5">
                     <Link
                         href={route('login')}
-                        className="focus-ring rounded-md text-sm font-medium text-[color:var(--primary)] underline"
+                        className="focus-ring rounded-md text-sm font-medium text-primary underline"
                     >
                         {t('auth.already_registered')}
                     </Link>

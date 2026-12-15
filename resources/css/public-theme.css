@@ -1,0 +1,51 @@
+/*
+ * System Settings › Appearance on every public page: the public site
+ * (PublicLayout), the account pages (GuestLayout) and both sign-in pages
+ * (SignInPage). Each puts `public-theme` on its root.
+ *
+ * lib/brand.ts derives the band colours from the configured primary and
+ * secondary colours; the values here are the defaults before it runs. The
+ * button and card shapes match the preview in System Settings
+ * (Components/Settings/SettingsPreviews.tsx).
+ */
+:root {
+    --color-band: #122170;
+    --color-band-deep: #0e1954;
+    --color-band-end: #1d3084;
+    --color-accent-on-band: #ea9c8c;
+    --color-primary-ink-strong: #122170;
+    --color-primary-ink: var(--color-primary-ink-strong);
+    --public-button-radius: 999px;
+    --public-card-radius: 1.75rem;
+}
+html.dark {
+    --color-primary-ink: var(--color-primary-soft);
+}
+
+body[data-button-style='rounded'] { --public-button-radius: 0.9rem; }
+body[data-button-style='square'] { --public-button-radius: 0.35rem; }
+body[data-card-radius='rounded'] { --public-card-radius: 1.35rem; }
+body[data-card-radius='square'] { --public-card-radius: 0.45rem; }
+
+.public-theme {
+    --radius-panel: var(--public-card-radius);
+    --radius-card: calc(var(--public-card-radius) * 0.6);
+}
+
+/* Outside the `public-theme` scope too: the mobile menu is portalled to <body>. */
+.public-button,
+.public-theme .btn-base {
+    border-radius: var(--public-button-radius);
+}
+
+/* Brand-coloured text stays readable when a bright primary is chosen. */
+.public-theme .text-primary,
+#public-mobile-menu .text-primary {
+    color: var(--color-primary-ink);
+}
+
+/* A filled panel in the brand colour, carrying white text. */
+.public-band {
+    background-color: var(--color-band);
+    color: #ffffff;
+}

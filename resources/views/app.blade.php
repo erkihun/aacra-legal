@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
-    @php($appMeta = app(\App\Services\SystemSettingsService::class)->appMeta())
+@php($appMeta = app(\App\Services\SystemSettingsService::class)->appMeta())
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" data-ui-style="{{ $appMeta['appearance']['ui_style'] ?? 'swiss' }}">
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">

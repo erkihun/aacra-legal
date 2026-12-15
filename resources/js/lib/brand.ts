@@ -1,5 +1,4 @@
-import { useEffect } from 'react';
-import { darkThemeVariant, hoverVariant, isLight, readableForeground, sidebarAccent } from '@/lib/brandColor';
+import { accentOnBand, bandColor, darken, darkThemeVariant, hoverVariant, inkColor, isLight, readableForeground, sidebarAccent } from '@/lib/brandColor';
 
 /** EUISIS interface style presets (resources/css/ui-styles.css); swiss is the base tokens. */
 export const UI_STYLES = ['swiss', 'classic', 'soft', 'contrast'] as const;
@@ -47,6 +46,11 @@ const ROOT_PROPERTIES = [
     '--color-secondary',
     '--color-accent-strong',
     '--color-accent-soft',
+    '--color-band',
+    '--color-band-deep',
+    '--color-band-end',
+    '--color-accent-on-band',
+    '--color-primary-ink-strong',
     '--primary',
     '--secondary',
     '--accent',
@@ -92,6 +96,17 @@ export function applyBrandColors(appearance?: {
     root.setProperty('--color-accent-strong', accent);
     root.setProperty('--color-accent-soft', darkThemeVariant(accent));
 
+    // The public pages' coloured bands and brand-coloured text (resources/css/public-theme.css).
+    const band = bandColor(primary);
+    root.setProperty('--color-band', band);
+    root.setProperty('--color-band-deep', darken(band, 0.25));
+    root.setProperty('--color-band-end', bandColor(secondary));
+    root.setProperty('--color-accent-on-band', accentOnBand(accent, band));
+    root.setProperty('--color-primary-ink-strong', inkColor(primary));
+
+    // The interface style covers every page, public and signed-in alike.
+    document.documentElement.dataset.uiStyle = resolveUiStyle(appearance?.ui_style);
+
     /*
      * Sidebar surface, per theme, as EUISIS's AuthenticatedLayout writes it.
      * Light mode uses the configured colour as chosen. Dark mode only honours
@@ -111,21 +126,4 @@ export function applyBrandColors(appearance?: {
 
 export function resolveUiStyle(value?: string | null): UiStyle {
     return UI_STYLES.includes(value as UiStyle) ? (value as UiStyle) : 'swiss';
-}
-
-/**
- * Puts the organisation's interface style on <html> while a signed-in shell is
- * mounted, and takes it off again when the shell goes (signing out lands on
- * the public site, which keeps the base look), as EUISIS's layout does.
- */
-export function useUiStyle(value?: string | null) {
-    const style = resolveUiStyle(value);
-
-    useEffect(() => {
-        const root = document.documentElement;
-        root.dataset.uiStyle = style;
-        return () => {
-            delete root.dataset.uiStyle;
-        };
-    }, [style]);
 }

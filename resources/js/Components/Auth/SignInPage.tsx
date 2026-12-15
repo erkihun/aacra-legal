@@ -7,7 +7,7 @@ import { Head, Link, useForm, usePage } from '@inertiajs/react';
 import { FormEventHandler, KeyboardEvent, ReactNode, useRef, useState } from 'react';
 
 /**
- * The sign-in page: a navy brand panel on the left (on phones, a compact band on top) and a calm
+ * The sign-in page: a brand-coloured panel on the left (on phones, a compact band on top) and a calm
  * form on the right. Motion is kept simple and every bit of it explains something: the page rises
  * in once, the emblem floats, a rejected attempt shakes the form, and a bar runs while signing in.
  * All of it stops under the reduced-motion preference (resources/css/sign-in.css).
@@ -123,14 +123,14 @@ export default function SignInPage({ headTitle, subtitle, status, action, resetH
         }`;
 
     return (
-        <div className="flex min-h-screen flex-col bg-[color:var(--app-background)] lg:flex-row">
+        <div className="public-theme flex min-h-screen flex-col bg-[color:var(--app-background)] lg:flex-row">
             <Head title={headTitle} />
 
             {/* ── Brand panel ─────────────────────────────────────────────── */}
-            <aside className="si-panel relative isolate overflow-hidden bg-[#0e1a5c] text-white lg:flex lg:w-[46%] lg:max-w-[640px] lg:flex-col">
+            <aside className="si-panel relative isolate overflow-hidden text-white lg:flex lg:w-[46%] lg:max-w-[640px] lg:flex-col">
                 {/* A soft glow drifting slowly behind everything. */}
-                <div className="si-drift pointer-events-none absolute -left-24 -top-24 -z-10 h-[28rem] w-[28rem] rounded-full bg-[radial-gradient(closest-side,rgba(96,165,250,0.35),transparent)]" aria-hidden="true" />
-                <div className="si-drift pointer-events-none absolute -bottom-32 -right-24 -z-10 h-[24rem] w-[24rem] rounded-full bg-[radial-gradient(closest-side,rgba(209,41,8,0.28),transparent)]" style={{ animationDelay: '-8s' }} aria-hidden="true" />
+                <div className="si-drift pointer-events-none absolute -left-24 -top-24 -z-10 h-[28rem] w-[28rem] rounded-full bg-[radial-gradient(closest-side,rgba(255,255,255,0.16),transparent)]" aria-hidden="true" />
+                <div className="si-drift pointer-events-none absolute -bottom-32 -right-24 -z-10 h-[24rem] w-[24rem] rounded-full bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--color-accent-strong)_28%,transparent),transparent)]" style={{ animationDelay: '-8s' }} aria-hidden="true" />
 
                 <div className="relative flex items-center gap-3 px-6 py-5 lg:px-12 lg:pt-10">
                     <Link href={route('home')} className="flex min-w-0 items-center gap-3 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60">
@@ -159,7 +159,7 @@ export default function SignInPage({ headTitle, subtitle, status, action, resetH
                     <Rise delay={160}>
                         <h1 className="max-w-md text-[2.1rem] font-bold leading-[1.12] tracking-tight xl:text-[2.4rem]">
                             {t('auth.stage.headline')}{' '}
-                            <span className="text-[#fdba74]">{t('auth.stage.headline_accent')}</span>
+                            <span className="text-[color:var(--color-accent-on-band)]">{t('auth.stage.headline_accent')}</span>
                         </h1>
                     </Rise>
                     {about ? (
@@ -171,8 +171,8 @@ export default function SignInPage({ headTitle, subtitle, status, action, resetH
                     <ul className="mt-9 w-full max-w-sm space-y-3 text-left">
                         {services.map((service, i) => (
                             <li key={service.key}>
-                                <Rise delay={320 + i * 90} className="flex items-center gap-3 rounded-lg bg-white/[0.06] px-4 py-3 ring-1 ring-white/10">
-                                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-white/10 text-[#fdba74]">
+                                <Rise delay={320 + i * 90} className="flex items-center gap-3 rounded-card bg-white/[0.06] px-4 py-3 ring-1 ring-white/10">
+                                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-white/10 text-[color:var(--color-accent-on-band)]">
                                         <Icon d={ICONS[service.key]} className="h-4 w-4" />
                                     </span>
                                     <span className="text-sm font-medium text-white/90">{service.label}</span>
@@ -327,7 +327,7 @@ export default function SignInPage({ headTitle, subtitle, status, action, resetH
                                     type="submit"
                                     data-no-icon
                                     disabled={processing}
-                                    className="group flex h-11 w-full items-center justify-center gap-2 rounded-control bg-primary px-4 text-sm font-semibold text-[color:var(--color-on-primary)] transition-colors hover:bg-primary-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-[color:var(--app-background)] disabled:cursor-wait disabled:opacity-80"
+                                    className="public-button group flex h-11 w-full items-center justify-center gap-2 bg-primary px-4 text-sm font-semibold text-[color:var(--color-on-primary)] transition-colors hover:bg-primary-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-[color:var(--app-background)] disabled:cursor-wait disabled:opacity-80"
                                 >
                                     {processing ? (
                                         <>

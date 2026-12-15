@@ -30,7 +30,7 @@ export default function VerifyEmail({ status: _status }: { status?: string }) {
                         href={route('logout')}
                         method="post"
                         as="button"
-                        className="focus-ring rounded-md text-sm font-medium text-[color:var(--primary)] underline"
+                        className="focus-ring rounded-md text-sm font-medium text-primary underline"
                     >
                         {t('common.logout')}
                     </Link>

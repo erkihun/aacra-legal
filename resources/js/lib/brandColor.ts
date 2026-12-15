@@ -136,3 +136,40 @@ export function contrastRatio(a: string, b: string): number {
 export function sidebarAccent(brand: string, background: string): string {
     return contrastRatio(brand, background) >= 4.5 ? brand : readableForeground(background);
 }
+
+/** Mixes `hex` toward black by `amount` (0 = unchanged, 1 = black). */
+export function darken(hex: string, amount: number): string {
+    const rgb = parseHex(hex);
+    if (!rgb) return hex;
+
+    return toHex(rgb.map((c) => c * (1 - amount)) as [number, number, number]);
+}
+
+/** Steps `hex` with `step` until it reaches `ratio` against `against`. */
+function untilContrast(hex: string, against: string, ratio: number, step: (hex: string, amount: number) => string): string {
+    for (let amount = 0; amount < 1; amount += 0.04) {
+        const candidate = step(hex, amount);
+        if (contrastRatio(candidate, against) >= ratio) return candidate;
+    }
+
+    return step(hex, 1);
+}
+
+/**
+ * A brand colour as a full-width band behind white text (public hero, footer,
+ * sign-in panel). A dark brand is used as chosen; a bright one is darkened
+ * until white reads on it, with room for the softer white of secondary text.
+ */
+export function bandColor(hex: string): string {
+    return untilContrast(hex, '#ffffff', 7, darken);
+}
+
+/** The accent as text on a band: lightened until it reads. */
+export function accentOnBand(accent: string, band: string): string {
+    return untilContrast(accent, band, 4.5, lighten);
+}
+
+/** The brand colour as text on a light surface: darkened until it reads. */
+export function inkColor(hex: string): string {
+    return untilContrast(hex, '#ffffff', 5.5, darken);
+}

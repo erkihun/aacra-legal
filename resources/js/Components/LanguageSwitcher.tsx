@@ -63,7 +63,7 @@ export default function LanguageSwitcher({ variant = 'default' }: { variant?: 'd
                             active
                                 ? variant === 'toolbar'
                                     ? 'bg-[color:var(--app-surface)] text-[color:var(--app-foreground)] shadow-sm'
-                                    : 'bg-primary text-white'
+                                    : 'bg-primary text-[color:var(--color-on-primary)]'
                                 : 'text-[color:var(--app-muted-foreground)] hover:text-[color:var(--app-foreground)]',
                         ].join(' ')}
                     >

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
+use App\Models\AdvisoryCategory;
 use App\Models\Department;
 use App\Models\PublicPost;
 use App\Services\SystemSettingsService;
@@ -27,7 +28,7 @@ class PublicHomeController extends Controller
             'featuredPosts' => $this->featuredPosts(),
             'stats' => [
                 'departments' => $this->activeDepartmentCount(),
-                'workflows' => 2,
+                'advisory_categories' => $this->activeAdvisoryCategoryCount(),
                 'locales' => count($this->settings->supportedLocales()),
             ],
         ]);
@@ -72,6 +73,17 @@ class PublicHomeController extends Controller
             report($exception);
 
             return [];
+        }
+    }
+
+    private function activeAdvisoryCategoryCount(): int
+    {
+        try {
+            return AdvisoryCategory::query()->where('is_active', true)->count();
+        } catch (Throwable $exception) {
+            report($exception);
+
+            return 0;
         }
     }
 

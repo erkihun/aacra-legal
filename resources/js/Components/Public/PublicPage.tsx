@@ -28,13 +28,13 @@ export function PublicBreadcrumbs({ items, onDark = false }: { items: Crumb[]; o
     const { t } = useI18n();
 
     const linkClass = onDark
-        ? 'text-blue-100 hover:text-white hover:underline'
-        : 'hover:text-gray-900 hover:underline dark:hover:text-white';
-    const currentClass = onDark ? 'truncate text-white' : 'truncate text-gray-700 dark:text-slate-300';
+        ? 'text-white/85 hover:text-white hover:underline'
+        : 'hover:text-[color:var(--app-foreground)] hover:underline';
+    const currentClass = onDark ? 'truncate text-white' : 'truncate text-[color:var(--app-foreground)]';
 
     return (
         <nav aria-label={t('public.breadcrumb')} className="mb-4">
-            <ol className={`flex flex-wrap items-center gap-1 text-sm ${onDark ? 'text-blue-200' : 'text-gray-500 dark:text-slate-400'}`}>
+            <ol className={`flex flex-wrap items-center gap-1 text-sm ${onDark ? 'text-white/75' : 'text-[color:var(--app-muted-foreground)]'}`}>
                 <li>
                     <Link href={route('home')} className={linkClass}>{t('public.nav.home')}</Link>
                 </li>
@@ -42,7 +42,7 @@ export function PublicBreadcrumbs({ items, onDark = false }: { items: Crumb[]; o
                     const last = index === items.length - 1;
                     return (
                         <li key={`${item.label}-${index}`} className="flex min-w-0 items-center gap-1">
-                            <span aria-hidden="true" className={onDark ? 'text-blue-300/60' : 'text-gray-300 dark:text-slate-600'}>/</span>
+                            <span aria-hidden="true" className={onDark ? 'text-white/50' : 'text-[color:var(--app-border-strong)]'}>/</span>
                             {item.href && !last ? (
                                 <Link href={item.href} className={linkClass}>{item.label}</Link>
                             ) : (
@@ -85,7 +85,7 @@ export function PublicPageHeader({ title, description, breadcrumbs, actions, met
                 <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
                     <div className="min-w-0 max-w-3xl">
                         {eyebrow && (
-                            <span className="public-hero-enter mb-4 inline-block rounded-full border border-orange-400/30 bg-orange-500/20 px-3 py-1 text-xs font-semibold text-orange-200">
+                            <span className="public-hero-enter mb-4 inline-block rounded-full border border-[color:color-mix(in_srgb,var(--color-accent-on-band)_35%,transparent)] bg-[color:color-mix(in_srgb,var(--color-accent-on-band)_14%,transparent)] px-3 py-1 text-xs font-semibold text-[color:var(--color-accent-on-band)]">
                                 {eyebrow}
                             </span>
                         )}
@@ -95,8 +95,8 @@ export function PublicPageHeader({ title, description, breadcrumbs, actions, met
                         >
                             {title}
                         </h1>
-                        {meta && <div className="public-hero-enter mt-3 text-sm text-blue-200">{meta}</div>}
-                        {description && <p className="public-hero-enter mt-3 text-base leading-relaxed text-blue-100 sm:mt-4 sm:text-lg">{description}</p>}
+                        {meta && <div className="public-hero-enter mt-3 text-sm text-white/75">{meta}</div>}
+                        {description && <p className="public-hero-enter mt-3 text-base leading-relaxed text-white/85 sm:mt-4 sm:text-lg">{description}</p>}
                     </div>
                     {actions && <div className="public-hero-enter flex shrink-0 flex-wrap gap-3">{actions}</div>}
                 </div>
@@ -106,10 +106,10 @@ export function PublicPageHeader({ title, description, breadcrumbs, actions, met
 }
 
 /** The small label above a section heading. */
-export const publicEyebrowClass = 'mb-2 text-sm font-bold text-primary dark:text-blue-300';
+export const publicEyebrowClass = 'mb-2 text-sm font-bold text-primary';
 
 /** Section heading, at the home page's size and weight, with its accent bar. */
-export const publicHeadingClass = 'public-heading-accent text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl dark:text-slate-100';
+export const publicHeadingClass = 'public-heading-accent text-2xl font-bold tracking-tight text-[color:var(--app-foreground)] sm:text-3xl';
 
 /**
  * A band of content, at the home page's rhythm. Bands alternate `default`
@@ -130,13 +130,13 @@ export function PublicSection({ title, eyebrow, description, action, children, i
     className?: string;
 }) {
     const headingId = id ? `${id}-heading` : undefined;
-    const background = tone === 'muted' ? 'bg-gray-50 dark:bg-slate-900' : 'bg-white dark:bg-slate-950';
+    const background = tone === 'muted' ? 'bg-[color:var(--app-background)]' : 'bg-[color:var(--app-surface)]';
 
     return (
         <section
             id={id}
             aria-labelledby={title ? headingId : undefined}
-            className={`${background} border-b border-slate-400/10 py-12 sm:py-20 ${className}`}
+            className={`${background} border-b border-[color:var(--app-border)] py-12 sm:py-20 ${className}`}
         >
             <PublicContainer>
                 {(title || action) && (
@@ -145,7 +145,7 @@ export function PublicSection({ title, eyebrow, description, action, children, i
                             <div className="min-w-0 max-w-3xl">
                                 {eyebrow && <p className={publicEyebrowClass}>{eyebrow}</p>}
                                 {title && <h2 id={headingId} className={publicHeadingClass}>{title}</h2>}
-                                {description && <p className="mt-3 text-base text-gray-500 dark:text-slate-400">{description}</p>}
+                                {description && <p className="mt-3 text-base text-[color:var(--app-muted-foreground)]">{description}</p>}
                             </div>
                             {action}
                         </div>
@@ -153,7 +153,7 @@ export function PublicSection({ title, eyebrow, description, action, children, i
                         <div className="mx-auto mb-10 max-w-3xl text-center sm:mb-12">
                             {eyebrow && <p className={publicEyebrowClass}>{eyebrow}</p>}
                             {title && <h2 id={headingId} className={publicHeadingClass}>{title}</h2>}
-                            {description && <p className="mt-3 text-base text-gray-500 dark:text-slate-400">{description}</p>}
+                            {description && <p className="mt-3 text-base text-[color:var(--app-muted-foreground)]">{description}</p>}
                         </div>
                     )
                 )}
@@ -169,11 +169,11 @@ export function PublicSection({ title, eyebrow, description, action, children, i
  * a lift on hover. Every card on the public site is this card.
  */
 export const publicCardClass =
-    'public-card group relative min-w-0 overflow-hidden border border-gray-200/80 bg-white/95 p-5 [overflow-wrap:anywhere] dark:border-slate-800/80 dark:bg-slate-900/95';
+    'public-card group relative min-w-0 overflow-hidden border border-[color:var(--app-card-border)] bg-[color:var(--app-card)] p-5 [overflow-wrap:anywhere]';
 
 /** The same card as a link: it lifts and its border darkens on hover. */
 export const publicCardInteractiveClass =
-    `${publicCardClass} hover:border-gray-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:hover:border-slate-700`;
+    `${publicCardClass} hover:border-[color:var(--app-border-strong)] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary`;
 
 /** The decoration inside a public card. Render first among its children. */
 export function PublicCardDecor({ glow = true }: { glow?: boolean }) {
@@ -203,17 +203,17 @@ export const publicIconTileClass =
  * white-on-navy pair used inside the hero. At least 44px tall for touch.
  */
 const publicButtonBase =
-    'inline-flex min-h-[44px] items-center justify-center gap-2 rounded-card px-6 py-3 text-sm font-bold transition-all focus-visible:outline-none focus-visible:ring-2 disabled:pointer-events-none disabled:opacity-50';
+    'public-button inline-flex min-h-[44px] items-center justify-center gap-2 px-6 py-3 text-sm font-bold transition-all focus-visible:outline-none focus-visible:ring-2 disabled:pointer-events-none disabled:opacity-50';
 
 export const publicButtonPrimary =
-    `${publicButtonBase} bg-primary text-white shadow-md hover:bg-primary-hover focus-visible:ring-primary`;
+    `${publicButtonBase} bg-primary text-[color:var(--color-on-primary)] shadow-md hover:bg-primary-hover focus-visible:ring-primary`;
 
 export const publicButtonSecondary =
-    `${publicButtonBase} border border-gray-300 bg-white font-semibold text-gray-700 hover:bg-gray-50 focus-visible:ring-primary dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800`;
+    `${publicButtonBase} border border-[color:var(--app-border-strong)] bg-[color:var(--app-surface)] font-semibold text-[color:var(--app-foreground)] hover:bg-[color:var(--app-surface-muted)] focus-visible:ring-primary`;
 
 /** Filled white button, for use on the hero band. */
 export const publicButtonOnDark =
-    `${publicButtonBase} bg-white text-primary-700 shadow-lg hover:bg-blue-50 focus-visible:ring-white`;
+    `${publicButtonBase} bg-white text-[color:var(--color-band)] shadow-[0_8px_20px_-10px_rgb(0_0_0_/_0.5)] hover:bg-white/90 focus-visible:ring-white`;
 
 /** Outlined button, for use on the hero band. */
 export const publicButtonOnDarkGhost =
@@ -228,9 +228,9 @@ export const publicLinkClass =
  * 32px tall, control radius, used in the sticky header and mobile menu.
  */
 const headerButtonBase =
-    'inline-flex h-8 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-control px-3 text-[13px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1';
+    'public-button inline-flex h-8 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap px-3 text-[13px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1';
 
-export const headerButtonPrimary = `${headerButtonBase} bg-primary text-white hover:bg-primary-hover`;
+export const headerButtonPrimary = `${headerButtonBase} bg-primary text-[color:var(--color-on-primary)] hover:bg-primary-hover`;
 export const headerButtonOutline =
     `${headerButtonBase} border border-[color:var(--app-border-strong)] bg-[color:var(--app-surface)] text-[color:var(--app-foreground)] hover:bg-[color:var(--app-surface-muted)]`;
 export const headerButtonGhost =

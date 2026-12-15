@@ -6,6 +6,7 @@
 @import './euisis-theme.css';
 @import './ui-styles.css';
 @import './sign-in.css';
+@import './public-theme.css';
 @font-face {
     font-family: 'LetterNyala';
     src: url('../fonts/pdf/Nyala.ttf') format('truetype');

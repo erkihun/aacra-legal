@@ -1,3 +1,4 @@
+import { BellIcon, GavelIcon, HomeIcon, PhoneIcon } from '@/Components/NavIcons';
 import PublicFooter from '@/Components/Public/PublicFooter';
 import PublicHeader, { type PublicNavItem } from '@/Components/Public/PublicHeader';
 import { useI18n } from '@/lib/i18n';
@@ -25,10 +26,10 @@ export default function PublicLayout({ title, description, headerAction, childre
 
     const navigation = useMemo<PublicNavItem[]>(
         () => [
-            { href: route('home'), label: t('public.nav.home'), activePath: '/' },
-            { href: `${route('home')}#services`, label: t('public.nav.services') },
-            { href: route('posts.index'), label: t('public.nav.updates'), activePath: route('posts.index', undefined, false) },
-            { href: `${route('home')}#contact`, label: t('public.nav.contact') },
+            { href: route('home'), label: t('public.nav.home'), icon: HomeIcon, activePath: '/' },
+            { href: `${route('home')}#services`, label: t('public.nav.services'), icon: GavelIcon },
+            { href: route('posts.index'), label: t('public.nav.updates'), icon: BellIcon, activePath: route('posts.index', undefined, false) },
+            { href: `${route('home')}#contact`, label: t('public.nav.contact'), icon: PhoneIcon },
         ],
         [t],
     );
@@ -41,7 +42,7 @@ export default function PublicLayout({ title, description, headerAction, childre
                 {description ? <meta head-key="og:description" property="og:description" content={description} /> : null}
             </Head>
 
-            <div className="public-site flex min-h-screen flex-col bg-[color:var(--app-background)] text-[color:var(--app-foreground)]" data-motion="on">
+            <div className="public-theme public-site flex min-h-screen flex-col bg-[color:var(--app-background)] text-[color:var(--app-foreground)]" data-motion="on">
                 <a
                     href="#main-content"
                     className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-control focus:bg-[color:var(--app-surface)] focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-[color:var(--app-foreground)] focus:shadow-sm focus:outline-none focus:ring-2 focus:ring-primary"

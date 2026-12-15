@@ -9,6 +9,7 @@ use App\Models\AdvisoryRequest;
 use App\Models\Department;
 use App\Models\PublicPost;
 use App\Models\User;
+use App\Services\SystemSettingsService;
 use Database\Seeders\DemoUserSeeder;
 use Database\Seeders\PermissionSeeder;
 use Database\Seeders\ReferenceDataSeeder;
@@ -200,4 +201,21 @@ it('allows a requester to create and track an advisory request', function (): vo
             ->has('can')
             ->has('teamLeaders')
             ->has('experts'));
+});
+
+it('shows real figures and falls back to the organization contact details on the homepage', function (): void {
+    $settings = app(SystemSettingsService::class);
+    $settings->updateGroup('general', [...$settings->group('general'), 'support_email' => '', 'support_phone' => '']);
+    $settings->updateGroup('organization', [
+        ...$settings->group('organization'),
+        'contact_email' => 'legal@office.test',
+        'contact_phone' => '+251111000000',
+    ]);
+
+    $this->get(route('home'))
+        ->assertOk()
+        ->assertInertia(fn (AssertableInertia $page) => $page
+            ->where('stats.advisory_categories', AdvisoryCategory::query()->where('is_active', true)->count())
+            ->where('appMeta.support.email', 'legal@office.test')
+            ->where('appMeta.support.phone', '+251111000000'));
 });

@@ -49,7 +49,7 @@ html:has(.public-site) {
     overflow: hidden;
     color: #ffffff;
     background: radial-gradient(ellipse at 85% 15%, #ffffff18, transparent 50%),
-        linear-gradient(120deg, #101b50 0%, var(--color-primary-700, #122170) 60%, #244487 100%);
+        linear-gradient(120deg, var(--color-band-deep) 0%, var(--color-band) 60%, var(--color-band-end) 100%);
     border-bottom: 1px solid #ffffff20;
 }
 .public-site .public-hero::after {
@@ -108,15 +108,24 @@ html:has(.public-site) {
 
 /* Cards: the home trust/module card. */
 .public-site .public-card {
-    border-radius: 16px;
+    border-radius: var(--public-card-radius);
     box-shadow: 0 5px 20px -12px rgb(15 23 42 / 25%);
     transition: box-shadow 200ms ease, border-color 200ms ease, translate 200ms ease;
+}
+
+/* The soft and high-contrast interface styles carry their own elevation. */
+html[data-ui-style='soft'] .public-site .public-card {
+    box-shadow: var(--neu-raised);
+}
+html[data-ui-style='contrast'] .public-site .public-card {
+    box-shadow: none;
+    border-width: 2px;
 }
 
 /* Home hero: the glass "platform" panel on the right. */
 .public-site .public-hero-panel {
     background: linear-gradient(145deg, #ffffff16, #ffffff08);
-    box-shadow: 0 28px 70px -28px #030a2a99, inset 0 1px 0 #ffffff30;
+    box-shadow: 0 28px 70px -28px rgb(0 0 0 / 60%), inset 0 1px 0 #ffffff30;
 }
 .public-site .public-hero-tile {
     border: 1px solid #ffffff12;

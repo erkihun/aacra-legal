@@ -5,6 +5,7 @@
  * Add an icon here, never from the package directly, so the shell stays on one weight.
  */
 import type { JSX, SVGProps } from 'react';
+import { HomeIcon as SolarHomeIcon } from '@solar-icons/react/linear/home';
 import { ChatRoundDotsIcon as SolarChatRoundDotsIcon } from '@solar-icons/react/linear/chat-round-dots';
 import { StarsMinimalisticIcon as SolarStarsMinimalisticIcon } from '@solar-icons/react/linear/stars-minimalistic';
 import { PaperclipIcon as SolarPaperclipIcon } from '@solar-icons/react/linear/paperclip';
@@ -206,6 +207,7 @@ function adapt(Icon: typeof SolarWidget5Icon): NavIcon {
     };
 }
 
+export const HomeIcon = adapt(SolarHomeIcon);
 export const LayoutDashboard = adapt(SolarWidget5Icon);
 export const Building2 = adapt(SolarBuildings2Icon);
 export const Users = adapt(SolarUsersGroupRoundedIcon);

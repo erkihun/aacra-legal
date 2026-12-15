@@ -130,7 +130,7 @@ export default function RequesterRegister({ departments }: RegisterProps) {
 
                 <p className="text-center text-sm text-[color:var(--muted)]">
                     {t('requester.have_account')}{' '}
-                    <a href={route('requester.login')} className="font-medium text-[color:var(--primary)] hover:underline">
+                    <a href={route('requester.login')} className="font-medium text-primary hover:underline">
                         {t('common.sign_in')}
                     </a>
                 </p>

@@ -103,7 +103,7 @@ export default function HeroSlider({
                 <div className="grid min-w-0 grid-cols-1 items-center gap-8 sm:gap-12 lg:grid-cols-2">
                     <div className="min-w-0 text-center lg:text-left">
                         {eyebrow ? (
-                            <span className="public-hero-enter inline-block rounded-full border border-orange-400/30 bg-orange-500/20 px-3 py-1 text-xs font-semibold text-orange-200">
+                            <span className="public-hero-enter inline-block rounded-full border border-[color:color-mix(in_srgb,var(--color-accent-on-band)_35%,transparent)] bg-[color:color-mix(in_srgb,var(--color-accent-on-band)_14%,transparent)] px-3 py-1 text-xs font-semibold text-[color:var(--color-accent-on-band)]">
                                 {eyebrow}
                             </span>
                         ) : null}
@@ -129,7 +129,7 @@ export default function HeroSlider({
                                             {slide.title}
                                         </h1>
                                         {slide.subtitle ? (
-                                            <p className="mt-4 text-base leading-relaxed text-blue-100 sm:mt-5 sm:text-xl">{slide.subtitle}</p>
+                                            <p className="mt-4 text-base leading-relaxed text-white/85 sm:mt-5 sm:text-xl">{slide.subtitle}</p>
                                         ) : null}
                                     </div>
                                 );
@@ -198,7 +198,7 @@ export default function HeroSlider({
 
                     {/* The platform panel: slide image and the service figures. */}
                     <div className="public-hero-panel-enter mx-auto w-full max-w-sm sm:max-w-md lg:max-w-none">
-                        <div className="public-hero-panel rounded-panel border border-white/20 bg-white/10 p-4 shadow-2xl backdrop-blur-sm sm:p-6">
+                        <div className="public-hero-panel rounded-panel border border-white/20 bg-white/10 p-4 backdrop-blur-sm sm:p-6">
                             {hasImages ? (
                                 <div className="mb-4 grid overflow-hidden rounded-card border border-white/15 bg-white/5">
                                     {safeSlides.map((slide, index) => (
@@ -222,7 +222,7 @@ export default function HeroSlider({
                                     {metrics.map((metric) => (
                                         <div key={metric.label} className="public-hero-tile flex min-w-0 flex-col items-center gap-1.5 rounded-card bg-white/10 px-2 py-4 text-center">
                                             <span className="text-lg font-extrabold leading-tight text-white sm:text-xl">{metric.value}</span>
-                                            <span className="text-[11px] font-medium leading-snug text-blue-100">{metric.label}</span>
+                                            <span className="text-[11px] font-medium leading-snug text-white/85">{metric.label}</span>
                                         </div>
                                     ))}
                                 </div>
@@ -230,7 +230,7 @@ export default function HeroSlider({
 
                             {eyebrow ? (
                                 <div className="mt-4 flex items-center justify-between gap-3 rounded-lg bg-white/10 px-3 py-2">
-                                    <span className="truncate text-xs text-blue-200">{eyebrow}</span>
+                                    <span className="truncate text-xs text-white/75">{eyebrow}</span>
                                     <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
                                         <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-400 opacity-75 motion-reduce:hidden" />
                                         <span className="relative inline-flex h-2 w-2 rounded-full bg-green-400" />

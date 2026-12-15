@@ -1,5 +1,4 @@
 import { useActionButtonIcons } from '@/lib/actionIcons';
-import { useUiStyle } from '@/lib/brand';
 import AppHeader from '@/Components/Shell/AppHeader';
 import AppSidebar from '@/Components/Shell/AppSidebar';
 import { PageHeadingProvider } from '@/Components/Shell/PageHeadingSlot';
@@ -30,7 +29,6 @@ export default function AuthenticatedLayout({
     const [sidebarOpen, setSidebarOpen] = useState(false);
     const shellRef = useRef<HTMLDivElement>(null);
     useActionButtonIcons(shellRef);
-    useUiStyle(appMeta.appearance?.ui_style);
 
     const [collapsed, setCollapsed] = useState<boolean>(() => {
         try {

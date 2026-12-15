@@ -35,19 +35,19 @@ export function PostItem({ post }: { post: PostSummary }) {
                         height={360}
                         loading="lazy"
                         decoding="async"
-                        className="aspect-video w-full rounded-card border border-gray-200 object-cover dark:border-slate-800"
+                        className="aspect-video w-full rounded-card border border-[color:var(--app-border)] object-cover"
                     />
                 ) : null}
                 <div className="flex min-w-0 flex-1 flex-col">
-                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-gray-500 dark:text-slate-400">
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[color:var(--app-muted-foreground)]">
                         {post.published_at ? <span>{formatDate(post.published_at)}</span> : null}
                         {post.author ? <span>{post.author}</span> : null}
                     </div>
-                    <h3 className="mt-2 text-base font-semibold leading-snug text-gray-900 [overflow-wrap:anywhere] group-hover:text-primary dark:text-slate-100">
+                    <h3 className="mt-2 text-base font-semibold leading-snug text-[color:var(--app-foreground)] [overflow-wrap:anywhere] group-hover:text-primary">
                         {post.title}
                     </h3>
                     {post.summary ? (
-                        <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-gray-600 dark:text-slate-400">{post.summary}</p>
+                        <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-[color:var(--app-muted-foreground)]">{post.summary}</p>
                     ) : null}
                     <span className="mt-auto inline-block pt-3 text-sm font-semibold text-primary">
                         {t('public.read_more')}
@@ -77,10 +77,10 @@ export function InfoCard({ title, description, icon: IconComponent, footer, mute
             <PublicCardDecor />
             <div className="relative flex flex-1 items-start justify-between gap-3">
                 <div className="min-w-0">
-                    <h3 className={`text-[15px] ${muted ? 'font-medium text-gray-600 dark:text-slate-300' : 'font-semibold text-gray-900 dark:text-slate-100'}`}>
+                    <h3 className={`text-[15px] ${muted ? 'font-medium text-[color:var(--app-muted-foreground)]' : 'font-semibold text-[color:var(--app-foreground)]'}`}>
                         {title}
                     </h3>
-                    <p className={`${muted ? 'mt-3 text-gray-600 dark:text-slate-300' : 'mt-2 text-gray-600 dark:text-slate-400'} text-[13px] leading-relaxed`}>
+                    <p className={`${muted ? 'mt-3 text-[color:var(--app-muted-foreground)]' : 'mt-2 text-[color:var(--app-muted-foreground)]'} text-[13px] leading-relaxed`}>
                         {description}
                     </p>
                 </div>
@@ -100,8 +100,8 @@ export function StatCard({ label, value }: { label: string; value: string }) {
     return (
         <div className={publicCardClass}>
             <PublicCardDecor glow={false} />
-            <p className="relative text-xs font-semibold text-gray-500 dark:text-slate-400">{label}</p>
-            <p className="relative mt-2 text-2xl font-extrabold tracking-tight text-gray-900 tabular-nums dark:text-slate-100">{value}</p>
+            <p className="relative text-xs font-semibold text-[color:var(--app-muted-foreground)]">{label}</p>
+            <p className="relative mt-2 text-2xl font-extrabold tracking-tight text-[color:var(--app-foreground)] tabular-nums">{value}</p>
         </div>
     );
 }

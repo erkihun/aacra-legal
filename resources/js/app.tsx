@@ -245,6 +245,6 @@ createInertiaApp({
         root.render(<AppShell App={App} appProps={props} initialPageProps={initialProps} />);
     },
     progress: {
-        color: '#122170',
+        color: 'var(--color-primary)',
     },
 });

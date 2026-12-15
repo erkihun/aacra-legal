@@ -57,22 +57,22 @@ export default function PostsShow({ post, relatedPosts }: PostsShowProps) {
                 }
             />
 
-            <div className="bg-white py-12 sm:py-20 dark:bg-slate-950">
+            <div className="bg-[color:var(--app-surface)] py-12 sm:py-20">
                 <PublicContainer className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_320px]">
                     <article className="min-w-0 max-w-3xl">
                         {post.cover_image_url ? (
                             <img
                                 src={post.cover_image_url}
                                 alt={post.title}
-                                className="mb-6 max-h-96 w-full rounded-card border border-gray-200 object-cover dark:border-slate-800"
+                                className="mb-6 max-h-96 w-full rounded-card border border-[color:var(--app-border)] object-cover"
                             />
                         ) : null}
 
-                        <div className="public-prose whitespace-pre-wrap text-base leading-8 text-gray-800 [overflow-wrap:anywhere] dark:text-slate-200">
+                        <div className="public-prose whitespace-pre-wrap text-base leading-8 text-[color:var(--app-foreground)] [overflow-wrap:anywhere]">
                             {post.body}
                         </div>
 
-                        <div className="mt-10 border-t border-gray-200 pt-6 dark:border-slate-800">
+                        <div className="mt-10 border-t border-[color:var(--app-border)] pt-6">
                             <Link href={route('posts.index')} className={publicButtonSecondary}>
                                 {t('public.posts.back_to_updates')}
                             </Link>
@@ -82,9 +82,9 @@ export default function PostsShow({ post, relatedPosts }: PostsShowProps) {
                     <aside className="min-w-0 space-y-4 self-start">
                         <div className={publicCardClass}>
                             <PublicCardDecor />
-                            <p className="relative text-xs font-semibold text-primary dark:text-blue-300">{t('public.cta.eyebrow')}</p>
-                            <h2 className="relative mt-2 text-lg font-bold text-gray-900 dark:text-slate-100">{t('public.cta.side_title')}</h2>
-                            <p className="relative mt-2 text-sm leading-relaxed text-gray-600 dark:text-slate-400">{t('public.cta.side_description')}</p>
+                            <p className="relative text-xs font-semibold text-primary">{t('public.cta.eyebrow')}</p>
+                            <h2 className="relative mt-2 text-lg font-bold text-[color:var(--app-foreground)]">{t('public.cta.side_title')}</h2>
+                            <p className="relative mt-2 text-sm leading-relaxed text-[color:var(--app-muted-foreground)]">{t('public.cta.side_description')}</p>
                             <div className="relative mt-5 grid gap-3">
                                 {isAuthenticated ? (
                                     <>
@@ -97,11 +97,11 @@ export default function PostsShow({ post, relatedPosts }: PostsShowProps) {
                                     </>
                                 ) : (
                                     <>
-                                        <Link href={route('posts.index')} className={`${publicButtonPrimary} w-full`}>
-                                            {t('public.actions.read_updates')}
+                                        <Link href={route('register')} className={`${publicButtonPrimary} w-full`}>
+                                            {t('public.actions.create_account')}
                                         </Link>
-                                        <Link href={`${route('home')}#contact`} className={`${publicButtonSecondary} w-full`}>
-                                            {t('public.nav.contact')}
+                                        <Link href={route('login')} className={`${publicButtonSecondary} w-full`}>
+                                            {t('auth.login')}
                                         </Link>
                                     </>
                                 )}
@@ -110,26 +110,26 @@ export default function PostsShow({ post, relatedPosts }: PostsShowProps) {
 
                         <section aria-labelledby="related-heading" className={publicCardClass}>
                             <PublicCardDecor glow={false} />
-                            <h2 id="related-heading" className="relative text-lg font-bold text-gray-900 dark:text-slate-100">
+                            <h2 id="related-heading" className="relative text-lg font-bold text-[color:var(--app-foreground)]">
                                 {t('public.posts.related_title')}
                             </h2>
                             {relatedPosts.length === 0 ? (
-                                <p className="relative mt-3 text-sm text-gray-500 dark:text-slate-400">{t('public.posts.empty')}</p>
+                                <p className="relative mt-3 text-sm text-[color:var(--app-muted-foreground)]">{t('public.posts.empty')}</p>
                             ) : (
-                                <ul className="relative mt-3 divide-y divide-gray-200 dark:divide-slate-800">
+                                <ul className="relative mt-3 divide-y divide-[color:var(--app-border)]">
                                     {relatedPosts.map((item) => (
                                         <li key={item.id} className="py-3">
                                             {item.published_at ? (
-                                                <p className="text-xs text-gray-500 dark:text-slate-400">{formatDate(item.published_at)}</p>
+                                                <p className="text-xs text-[color:var(--app-muted-foreground)]">{formatDate(item.published_at)}</p>
                                             ) : null}
                                             <Link
                                                 href={item.url}
-                                                className="mt-0.5 block text-sm font-semibold text-gray-900 [overflow-wrap:anywhere] hover:text-primary hover:underline dark:text-slate-100"
+                                                className="mt-0.5 block text-sm font-semibold text-[color:var(--app-foreground)] [overflow-wrap:anywhere] hover:text-primary hover:underline"
                                             >
                                                 {item.title}
                                             </Link>
                                             {item.summary ? (
-                                                <p className="mt-1 line-clamp-2 text-sm text-gray-600 dark:text-slate-400">{item.summary}</p>
+                                                <p className="mt-1 line-clamp-2 text-sm text-[color:var(--app-muted-foreground)]">{item.summary}</p>
                                             ) : null}
                                         </li>
                                     ))}

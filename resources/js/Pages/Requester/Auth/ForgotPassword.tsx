@@ -65,7 +65,7 @@ export default function RequesterForgotPassword({ status }: { status?: string })
                 <p className="text-center text-sm">
                     <a
                         href={route('requester.login')}
-                        className="font-medium text-[color:var(--primary)] hover:underline"
+                        className="font-medium text-primary hover:underline"
                     >
                         {t('requester.back_to_login')}
                     </a>
